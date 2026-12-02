@@ -1,0 +1,114 @@
+import {artDefinitions,worldArt} from './art.js';
+const regions=['Europe','Asia','Africa','North America','South America','Oceania'];
+const regionPositions={'Europe':[19,54],'Asia':[91,42],'Africa':[18,7],'North America':[-108,42],'South America':[-61,-16],'Oceania':[137,-27]};
+const regionBounds={'Europe':[-25,29,48,72],'Asia':[40,-13,151,65],'Africa':[-24,-37,55,38],'North America':[-169,5,-48,75],'South America':[-85,-57,-32,14],'Oceania':[104,-49,179,4]};
+const worldView={x:0,y:20,w:1200,h:530};
+const project=(lon,lat)=>({x:(lon+180)*1200/360,y:(90-lat)*600/180});
+const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=html=>{const d=document.createElement('textarea');d.innerHTML=html.replace(/<[^>]*>/g,' ');return d.value;};
+export async function mountAtlas({app,posts,media,nav,book,cta,footer}){
+ const responses=await Promise.all(['land','places'].map(name=>fetch(`map/${name}.json`)));
+ if(responses.some(r=>!r.ok))throw Error('Map data could not load');
+ const [land,catalog]=await Promise.all(responses.map(r=>r.json()));
+ const places=catalog.places;
+ const state={region:null,country:null,place:null,collection:'all',query:'',view:{...worldView},zoom:1};
+ const postPlaces=new Map(posts.map(p=>[p.id,places.filter(loc=>loc.posts.includes(p.id))]));
+ const searchText=new Map(posts.map(p=>[p.id,[p.displayTitle,plain(p.content.rendered),...postPlaces.get(p.id).flatMap(l=>[l.name,l.country,l.region])].join(' ').toLowerCase()]));
+ const readerPosts=new Set([2662,2631,2587,2572,2506]);
+ app.innerHTML=`${nav()}<main id="main" class="atlas-main">
+ <section class="atlas-intro"><div><p class="eyebrow">PSYCHO-GEOGRAPHY. ANTHROPOLOGY. PINTS.</p><h1>The world’s <em>a local.</em></h1></div><p>An Irish pub around every corner of the earth.<br>Pick a continent. Follow a story. Pull up a chair.</p></section>
+ <section class="atlas" aria-label="Interactive world story map"><div class="atlas-toolbar"><div class="atlas-breadcrumb"><button id="world-reset" aria-label="Show the whole world">◎ <span>The whole world</span></button><span id="map-trail"></span></div><div class="atlas-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view" aria-label="Reset map view">↺</button></div></div>
+ <div class="atlas-layout"><div class="map-column"><div class="map-stage" id="map-stage"><svg id="world-map" viewBox="0 20 1200 530" preserveAspectRatio="xMidYMid meet" aria-label="Illustrated world map"><title>Publican Enemy’s world of Irish pub stories</title>${artDefinitions}<rect x="-2000" y="-2000" width="6000" height="5000" fill="url(#sea-grain)"/><g class="land">${land.map(p=>`<path d="${p.d}" data-region="${p.region}"/>`).join('')}</g>${worldArt}<g id="marker-lines"></g></svg><svg class="pin-connectors" aria-hidden="true"></svg><div id="map-markers" aria-label="Map destinations"></div><div class="map-hint" id="map-hint">↗ Choose a continent to get closer</div><div class="atlas-scale">A WORLD OF STORIES <span>✳</span> NOT TO SCALE</div></div>
+ <nav class="continent-tabs" aria-label="Browse by continent">${regions.map(r=>`<button data-region-select="${r}">${r}<span>${uniquePosts(places.filter(p=>p.region===r)).size}</span></button>`).join('')}</nav></div>
+ <aside class="atlas-panel" aria-label="Stories in this area"><div class="panel-heading"><p class="eyebrow" id="panel-kicker">POSTCARDS FROM EVERYWHERE</p><h2 id="panel-title" aria-live="polite" tabindex="-1">Pick your first stop.</h2><p id="panel-description">The places, the people, and the occasional questionable pint.</p></div><label class="atlas-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="atlas-query" type="search" placeholder="Find a place or a story…" aria-label="Search all stories"></label><div class="archive-tabs" aria-label="Story collection"><button data-collection="all" aria-pressed="true">All stories</button><button data-collection="global" aria-pressed="false">Around the world</button></div><div id="location-options"></div><p id="atlas-count" role="status"></p><div id="atlas-results"></div><div class="panel-footnote">Pins show story locations, not individual pub addresses.</div></aside></div>
+ </section><section class="atlas-book" id="book"><div class="atlas-book-cover">${book()}</div><div><p class="eyebrow">THE ADVENTURE, NOW IN PRINT</p><h2>One for the <em>bookshelf.</em></h2><p><strong>Stout of this World</strong> — Colm Dalton’s global search for the greatest Irish pubs. Coming March 2027.</p></div>${cta()}</section><section class="atlas-about" id="about"><span class="atlas-signature">Sláinte, Colm.</span><p>A Kerryman attempting to visit every Irish pub on earth.<br>Somewhere between a travel journal and a very long pub crawl.</p><a href="?concept=atlas&page=about" class="text-link">Meet Publican Enemy ↗</a></section></main>${footer}`;
+ const stage=document.querySelector('#map-stage'),svg=document.querySelector('#world-map'),markerLayer=document.querySelector('#map-markers'),results=document.querySelector('#atlas-results');
+ function activePlaces(){return places.filter(p=>(!state.region||p.region===state.region)&&(!state.country||p.country===state.country)&&(!state.place||p.id===state.place));}
+ function computeView(){
+  if(!state.region)return {...worldView};
+  let bounds=regionBounds[state.region];
+  if(state.country){const pts=activePlaces();const lons=pts.map(p=>p.lon),lats=pts.map(p=>p.lat);bounds=[Math.min(...lons)-4,Math.min(...lats)-3,Math.max(...lons)+4,Math.max(...lats)+3];}
+  if(state.place){const p=places.find(p=>p.id===state.place);bounds=[p.lon-3,p.lat-2,p.lon+3,p.lat+2];}
+  const nw=project(bounds[0],bounds[3]),se=project(bounds[2],bounds[1]);
+  let w=se.x-nw.x,h=se.y-nw.y;const aspect=stage.clientWidth/stage.clientHeight;
+  if(w/h>aspect)h=w/aspect;else w=h*aspect;
+  const cx=(nw.x+se.x)/2,cy=(nw.y+se.y)/2;return {x:cx-w/2,y:cy-h/2,w,h};
+ }
+ let animation;
+ function setView(view,animate=true){
+  cancelAnimationFrame(animation);const from={...state.view};const start=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now){const t=animate&&!reduced?Math.min((now-start)/500,1):1;const ease=1-Math.pow(1-t,3);for(const k of ['x','y','w','h'])state.view[k]=from[k]+(view[k]-from[k])*ease;svg.setAttribute('viewBox',`${state.view.x} ${state.view.y} ${state.view.w} ${state.view.h}`);positionMarkers();if(t<1)animation=requestAnimationFrame(frame);}
+  frame(start);
+ }
+ function screenPoint(lon,lat){const p=project(lon,lat),v=state.view,scale=Math.min(stage.clientWidth/v.w,stage.clientHeight/v.h);return {x:(p.x-v.x)*scale+(stage.clientWidth-v.w*scale)/2,y:(p.y-v.y)*scale+(stage.clientHeight-v.h*scale)/2};}
+ function markerData(){
+  if(!state.region)return regions.map(region=>({name:region,lon:regionPositions[region][0],lat:regionPositions[region][1],count:uniquePosts(places.filter(p=>p.region===region)).size,type:'region',key:region}));
+  if(!state.country){const grouped=new Map();for(const p of activePlaces()){if(!grouped.has(p.country))grouped.set(p.country,[]);grouped.get(p.country).push(p);}return [...grouped].map(([name,group])=>({name,lon:group.reduce((a,p)=>a+p.lon,0)/group.length,lat:group.reduce((a,p)=>a+p.lat,0)/group.length,count:uniquePosts(group).size,type:'country',key:name}));}
+  return activePlaces().map(p=>({name:p.name,lon:p.lon,lat:p.lat,count:p.posts.length,type:'place',key:p.id}));
+ }
+ let markers=[];
+ function drawMarkers(){markers=markerData();markerLayer.innerHTML=markers.map((m,i)=>`<button class="atlas-marker ${m.type==='region'?'region-marker':'pin-marker'} ${m.count?'':'no-stories'}" data-marker="${i}" aria-label="${escape(m.name)}, ${m.count} ${m.count===1?'story':'stories'}${m.type==='region'?', zoom into continent':', show stories'}"><span class="marker-name">${escape(m.name)}</span><span class="marker-count">${m.count}</span></button>`).join('');markerLayer.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const m=markers[+button.dataset.marker];if(m.type==='region')selectRegion(m.key);else if(m.type==='country'){state.country=m.key;state.place=null;refresh();}else{state.place=m.key;refresh();}document.querySelector('#panel-title').focus({preventScroll:true});}));positionMarkers();}
+ function positionMarkers(){
+  const nodes=[...markerLayer.children];const rects=[];const lines=[];
+  nodes.forEach((node,i)=>{const m=markers[i],p=screenPoint(m.lon,m.lat);let x=p.x,y=p.y;const w=node.offsetWidth||100,h=node.offsetHeight||35;
+   // Fan nearby destinations out, with connector lines back to geographic anchors.
+   if(state.region){
+    const clamp=(x,y)=>({x:Math.max(w/2+10,Math.min(stage.clientWidth-w/2-10,x)),y:Math.max(h/2+48,Math.min(stage.clientHeight-h/2-35,y))});
+    const free=c=>!rects.some(r=>Math.abs(r.x-c.x)<(r.w+w)/2+6&&Math.abs(r.y-c.y)<(r.h+h)/2+6);
+    let candidate=clamp(p.x,p.y),found=free(candidate);
+    for(let radius=16;radius<650&&!found;radius+=12){
+     for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8){const c=clamp(p.x+Math.cos(angle)*radius,p.y+Math.sin(angle)*radius);if(free(c)){candidate=c;found=true;break;}}
+    }
+    x=candidate.x;y=candidate.y;
+   }
+   if(state.region)lines.push(`<line x1="${p.x}" y1="${p.y}" x2="${x}" y2="${y}"/><circle cx="${p.x}" cy="${p.y}" r="3"/>`);
+   rects.push({x,y,w,h});node.style.left=x+'px';node.style.top=y+'px';node.style.setProperty('--pin-x',(p.x-x)+'px');node.style.setProperty('--pin-y',(p.y-y)+'px');
+  });
+  document.querySelector('.pin-connectors').innerHTML=lines.join('');
+ }
+ function renderResults(){
+  const q=state.query.trim().toLowerCase();let allowed=state.collection==='global'?new Set(catalog.globalPosts):state.region?uniquePosts(activePlaces()):new Set(posts.map(p=>p.id));
+  let found=posts.filter(p=>allowed.has(p.id));
+  if(q){found=posts.filter(p=>searchText.get(p.id).includes(q));}
+  document.querySelector('#atlas-count').textContent=`${found.length} ${found.length===1?'story':'stories'}${q?' matching “'+state.query+'”':''}`;
+  results.innerHTML=found.length?found.map(p=>{const locs=postPlaces.get(p.id),image=media[p.featured_media]?.local;const label=readerPosts.has(p.id)?'READER SUGGESTIONS':locs.some(l=>l.kind==='culture')?'CULTURE & GUINNESS':locs.length?locs.length>1?'MULTIPLE DESTINATIONS':locs[0].name.toUpperCase():'AROUND THE WORLD';return `<a class="atlas-story" href="?concept=atlas&post=${encodeURIComponent(p.slug)}">${image?`<img src="${escape(image)}" alt="" loading="lazy">`:'<span class="story-monogram" aria-hidden="true">PE.</span>'}<span><small>${escape(label)}</small><h3>${escape(p.displayTitle)}</h3><span class="read-story">Read the story ↗</span></span></a>`;}).join(''):`<div class="atlas-empty"><span>Still on the list.</span><p>${q?'No matching stories. Try a country, a pub or a different spelling.':'No mapped public stories here yet. There’s plenty to explore elsewhere.'}</p><button id="empty-reset">Explore all 88 stories ↗</button></div>`;
+  document.querySelector('#empty-reset')?.addEventListener('click',reset);
+ }
+ function renderPanel(){
+  const locs=activePlaces(),place=places.find(p=>p.id===state.place);
+  const title=state.collection==='global'?'Beyond the map.':place?place.name:state.country||state.region||'Pick your first stop.';
+  document.querySelector('#panel-title').textContent=title;
+  document.querySelector('#panel-kicker').textContent=state.collection==='global'?'ROUNDUPS, RAMBLINGS & OTHER DETOURS':state.region?'FOLLOWING THE PINTS':'POSTCARDS FROM EVERYWHERE';
+  document.querySelector('#panel-description').textContent=state.collection==='global'?'Awards, playlists, book news and stories that belong to more than one place.':place?(place.kind==='reader'?'A reader-submitted pub suggestion, featured in a roundup.':place.kind==='culture'?'A cultural detour from the Homebrew series.':`Stories from ${place.name}, ${place.country}.`):state.country?'Choose a destination below, or read your way through the country.':state.region?'Zoom into a country to find the stories within.':'The places, the people, and the occasional questionable pint.';
+  const options=state.region&&!state.place?(state.country?locs.map(p=>({label:p.name,key:p.id,type:'place'})):[...new Set(locs.map(p=>p.country))].sort().map(country=>({label:country,key:country,type:'country'}))):[];
+  document.querySelector('#location-options').innerHTML=options.map(o=>`<button data-location-type="${o.type}" data-location="${escape(o.key)}">${escape(o.label)} ↗</button>`).join('');
+  document.querySelectorAll('[data-location]').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.locationType]=b.dataset.location;refresh();document.querySelector('#panel-title').focus({preventScroll:true});}));
+  document.querySelectorAll('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.collection===state.collection));
+  renderResults();results.scrollTop=0;
+ }
+ function refresh(animate=true){
+  state.zoom=1;state.query='';document.querySelector('#atlas-query').value='';
+  document.querySelector('#map-trail').innerHTML=state.region?`<span>/</span><button id="region-back">${escape(state.region)}</button>${state.country?`<span>/</span><button id="country-back">${escape(state.country)}</button>`:''}`:'';
+  document.querySelector('#region-back')?.addEventListener('click',()=>selectRegion(state.region));
+  document.querySelector('#country-back')?.addEventListener('click',()=>{state.place=null;refresh();});
+  stage.classList.toggle('is-zoomed',!!state.region);
+  svg.querySelectorAll('.land path').forEach(p=>p.classList.toggle('outside',!!state.region&&p.dataset.region!==state.region));
+  document.querySelectorAll('[data-region-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSelect===state.region));
+  document.querySelector('#map-hint').textContent=state.place?'City-level location · read the stories →':state.country?'Choose a destination to see its stories':state.region?'Choose a country · or browse the list →':'↗ Choose a continent to get closer';
+  drawMarkers();setView(computeView(),animate);renderPanel();updateZoomButtons();
+ }
+ function selectRegion(region){state.region=region;state.country=null;state.place=null;state.collection='all';refresh();}
+ function reset(){Object.assign(state,{region:null,country:null,place:null,collection:'all',query:''});refresh();}
+ function updateZoomButtons(){document.querySelector('#zoom-out').disabled=state.zoom<=1;document.querySelector('#zoom-in').disabled=state.zoom>=3;}
+ function zoom(direction){state.zoom=Math.max(1,Math.min(3,state.zoom+direction*.5));const base=computeView();const w=base.w/state.zoom,h=base.h/state.zoom;setView({x:base.x+(base.w-w)/2,y:base.y+(base.h-h)/2,w,h});updateZoomButtons();}
+ document.querySelectorAll('[data-region-select]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.regionSelect)));
+ document.querySelectorAll('[data-collection]').forEach(b=>b.addEventListener('click',()=>{state.collection=b.dataset.collection;state.region=null;state.country=null;state.place=null;refresh();}));
+ document.querySelector('#world-reset').addEventListener('click',reset);
+ document.querySelector('#reset-view').addEventListener('click',()=>refresh());
+ document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1));document.querySelector('#zoom-out').addEventListener('click',()=>zoom(-1));
+ const searchNav=document.querySelector('.site-header .search-icon');searchNav.removeAttribute('data-search');searchNav.addEventListener('click',()=>document.querySelector('#atlas-query').focus());
+ document.querySelector('#atlas-query').addEventListener('input',e=>{state.query=e.target.value;renderResults();});
+ new ResizeObserver(()=>{setView(computeView(),false);state.zoom=1;updateZoomButtons();}).observe(stage);
+ refresh(false);
+}

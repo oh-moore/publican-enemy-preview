@@ -1,0 +1,596 @@
+{
+  "places": [
+    {
+      "id": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lon": -0.12,
+      "lat": 51.5,
+      "posts": [
+        10110,
+        8657,
+        6550,
+        6408,
+        5834,
+        5783,
+        5629,
+        5297,
+        4585,
+        4294,
+        4209,
+        4074,
+        3996,
+        3982,
+        3968,
+        3949,
+        3926,
+        3909,
+        3893,
+        3522,
+        3484,
+        3463,
+        3425,
+        2829,
+        2294,
+        2631,
+        2587,
+        2506
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "annascaul",
+      "name": "Annascaul",
+      "country": "Ireland",
+      "region": "Europe",
+      "lon": -10.06,
+      "lat": 52.15,
+      "posts": [
+        5909
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "galway",
+      "name": "Galway",
+      "country": "Ireland",
+      "region": "Europe",
+      "lon": -9.05,
+      "lat": 53.27,
+      "posts": [
+        3138
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "ardfert",
+      "name": "Ardfert",
+      "country": "Ireland",
+      "region": "Europe",
+      "lon": -9.78,
+      "lat": 52.32,
+      "posts": [
+        2572
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "country": "Japan",
+      "region": "Asia",
+      "lon": 135.5,
+      "lat": 34.7,
+      "posts": [
+        8848
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "region": "Asia",
+      "lon": 139.69,
+      "lat": 35.68,
+      "posts": [
+        8843
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "hokkaido",
+      "name": "Hokkaido",
+      "country": "Japan",
+      "region": "Asia",
+      "lon": 142.86,
+      "lat": 43.22,
+      "posts": [
+        2587
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "bergen",
+      "name": "Bergen",
+      "country": "Norway",
+      "region": "Europe",
+      "lon": 5.32,
+      "lat": 60.39,
+      "posts": [
+        8316
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "tallinn",
+      "name": "Tallinn",
+      "country": "Estonia",
+      "region": "Europe",
+      "lon": 24.75,
+      "lat": 59.44,
+      "posts": [
+        4515
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "country": "Portugal",
+      "region": "Europe",
+      "lon": -9.14,
+      "lat": 38.72,
+      "posts": [
+        4009
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia",
+      "country": "Bulgaria",
+      "region": "Europe",
+      "lon": 23.32,
+      "lat": 42.7,
+      "posts": [
+        2704
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "country": "Italy",
+      "region": "Europe",
+      "lon": 12.5,
+      "lat": 41.9,
+      "posts": [
+        2369
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "country": "Italy",
+      "region": "Europe",
+      "lon": 11.34,
+      "lat": 44.49,
+      "posts": [
+        2369
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "corsica",
+      "name": "Corsica",
+      "country": "France",
+      "region": "Europe",
+      "lon": 9.0,
+      "lat": 42.0,
+      "posts": [
+        2369
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "krakow",
+      "name": "Krak\u00f3w",
+      "country": "Poland",
+      "region": "Europe",
+      "lon": 19.94,
+      "lat": 50.06,
+      "posts": [
+        2061
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "country": "Netherlands",
+      "region": "Europe",
+      "lon": 4.9,
+      "lat": 52.37,
+      "posts": [
+        1744
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus",
+      "country": "Cyprus",
+      "region": "Europe",
+      "lon": 33.43,
+      "lat": 35.12,
+      "posts": [
+        1470
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "rhodes",
+      "name": "Rhodes",
+      "country": "Greece",
+      "region": "Europe",
+      "lon": 28.22,
+      "lat": 36.44,
+      "posts": [
+        1219
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "granada",
+      "name": "Granada",
+      "country": "Spain",
+      "region": "Europe",
+      "lon": -3.6,
+      "lat": 37.18,
+      "posts": [
+        1081
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "sarajevo",
+      "name": "Sarajevo",
+      "country": "Bosnia & Herzegovina",
+      "region": "Europe",
+      "lon": 18.41,
+      "lat": 43.85,
+      "posts": [
+        888
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "belgrade",
+      "name": "Belgrade",
+      "country": "Serbia",
+      "region": "Europe",
+      "lon": 20.45,
+      "lat": 44.79,
+      "posts": [
+        888
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "sicily",
+      "name": "Sicily",
+      "country": "Italy",
+      "region": "Europe",
+      "lon": 13.36,
+      "lat": 38.11,
+      "posts": [
+        822
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "cologne",
+      "name": "Cologne",
+      "country": "Germany",
+      "region": "Europe",
+      "lon": 6.96,
+      "lat": 50.94,
+      "posts": [
+        780
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "country": "Singapore",
+      "region": "Asia",
+      "lon": 103.82,
+      "lat": 1.35,
+      "posts": [
+        718
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "jakarta",
+      "name": "Jakarta",
+      "country": "Indonesia",
+      "region": "Asia",
+      "lon": 106.85,
+      "lat": -6.21,
+      "posts": [
+        718
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "bali",
+      "name": "Bali",
+      "country": "Indonesia",
+      "region": "Asia",
+      "lon": 115.19,
+      "lat": -8.41,
+      "posts": [
+        718
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "malta",
+      "name": "Malta",
+      "country": "Malta",
+      "region": "Europe",
+      "lon": 14.51,
+      "lat": 35.9,
+      "posts": [
+        633
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "malmo",
+      "name": "Malm\u00f6",
+      "country": "Sweden",
+      "region": "Europe",
+      "lon": 13.0,
+      "lat": 55.6,
+      "posts": [
+        577
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "country": "Greece",
+      "region": "Europe",
+      "lon": 23.73,
+      "lat": 37.98,
+      "posts": [
+        281
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "bilbao",
+      "name": "Bilbao",
+      "country": "Spain",
+      "region": "Europe",
+      "lon": -2.94,
+      "lat": 43.26,
+      "posts": [
+        38
+      ],
+      "kind": "story"
+    },
+    {
+      "id": "tashkent",
+      "name": "Tashkent",
+      "country": "Uzbekistan",
+      "region": "Asia",
+      "lon": 69.24,
+      "lat": 41.3,
+      "posts": [
+        2662
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "lijiang",
+      "name": "Lijiang",
+      "country": "China",
+      "region": "Asia",
+      "lon": 100.23,
+      "lat": 26.87,
+      "posts": [
+        2662
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "dominican",
+      "name": "Dominican Republic",
+      "country": "Dominican Republic",
+      "region": "North America",
+      "lon": -70.16,
+      "lat": 18.73,
+      "posts": [
+        2662
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "lon": 126.98,
+      "lat": 37.57,
+      "posts": [
+        2631
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "vang-vieng",
+      "name": "Vang Vieng",
+      "country": "Laos",
+      "region": "Asia",
+      "lon": 102.45,
+      "lat": 18.92,
+      "posts": [
+        2587
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "guatemala",
+      "name": "Guatemala",
+      "country": "Guatemala",
+      "region": "North America",
+      "lon": -90.23,
+      "lat": 15.78,
+      "posts": [
+        2587
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "gili",
+      "name": "Gili Trawangan",
+      "country": "Indonesia",
+      "region": "Asia",
+      "lon": 116.04,
+      "lat": -8.35,
+      "posts": [
+        2587
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "phnom-penh",
+      "name": "Phnom Penh",
+      "country": "Cambodia",
+      "region": "Asia",
+      "lon": 104.92,
+      "lat": 11.56,
+      "posts": [
+        2572
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "country": "Peru",
+      "region": "South America",
+      "lon": -71.97,
+      "lat": -13.53,
+      "posts": [
+        2572
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "ulaanbaatar",
+      "name": "Ulaanbaatar",
+      "country": "Mongolia",
+      "region": "Asia",
+      "lon": 106.92,
+      "lat": 47.92,
+      "posts": [
+        2572
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "annecy",
+      "name": "Annecy",
+      "country": "France",
+      "region": "Europe",
+      "lon": 6.13,
+      "lat": 45.9,
+      "posts": [
+        2506
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia",
+      "country": "Colombia",
+      "region": "South America",
+      "lon": -74.3,
+      "lat": 4.57,
+      "posts": [
+        2506
+      ],
+      "kind": "reader"
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia",
+      "country": "Malaysia",
+      "region": "Asia",
+      "lon": 102.0,
+      "lat": 4.21,
+      "posts": [
+        1211
+      ],
+      "kind": "culture"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria",
+      "country": "Nigeria",
+      "region": "Africa",
+      "lon": 8.67,
+      "lat": 9.08,
+      "posts": [
+        1204
+      ],
+      "kind": "culture"
+    }
+  ],
+  "globalPosts": [
+    4,
+    574,
+    775,
+    1047,
+    1376,
+    1393,
+    1444,
+    1685,
+    1697,
+    1990,
+    1994,
+    2300,
+    2641,
+    2685,
+    2866,
+    2907,
+    2944,
+    2962,
+    2997,
+    3010,
+    3231,
+    4192,
+    4232,
+    4271,
+    4311,
+    4354,
+    4623,
+    5715,
+    6570,
+    6639,
+    6762,
+    7706,
+    10843,
+    11331
+  ],
+  "notes": "Editorial prototype mapping from published titles and article text. City/region markers are approximate, not pub addresses. Reader suggestions and culture articles are labelled. Multi-destination posts may occur in more than one place."
+}

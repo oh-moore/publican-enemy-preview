@@ -1,0 +1,20 @@
+body:has(.about-page){background:#f5f2e9;color:#173f33}
+body:has(.about-page) .site-header{background:#173f33;color:#f7f0de;max-width:none;padding-top:20px;padding-bottom:20px}
+.about-page{max-width:1160px;margin:auto;padding:40px 32px 0}
+.about-page h1,.about-page h2{font-family:var(--sans);font-weight:600;letter-spacing:-.04em}
+.about-intro{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center;padding-bottom:40px;border-bottom:1px solid #c9cdbf}
+.about-intro h1{font-size:clamp(40px,4.5vw,64px);line-height:1.08}
+.about-intro p{font-size:21px;line-height:1.5;margin:24px 0;max-width:480px}
+.about-intro figure{margin:0;transform:rotate(2deg);background:#e8e1cf;padding:10px 10px 0}
+.about-intro img{width:100%;height:auto}.about-intro figcaption{font-size:12px;text-align:right;padding:8px 0}
+.about-page .button{background:#173f33;color:#f7f0de}.about-page .text-link{font-size:13px}
+.about-columns{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;padding:40px 0}
+.about-page h2{font-size:28px;line-height:1.2;margin-bottom:24px}
+.about-biography p{font-size:18px;line-height:1.8;max-width:none;margin-bottom:24px;white-space:pre-line}
+.about-biography p:first-of-type{font-size:23px;line-height:1.5;padding-left:20px;border-left:3px solid #b69251}
+.about-connect section{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid #c9cdbf;scroll-margin-top:80px}
+.about-connect h2{font-size:22px;margin-bottom:16px}.about-connect p{margin-bottom:20px;font-size:15px;line-height:1.7}.about-connect small{display:block;font-size:11px;margin-top:12px;color:#62675e}
+.about-connect section:last-child>a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d5d6c8;font-size:14px}
+.about-book{background:#173f33;color:#f7f0de;display:flex;align-items:center;gap:40px;padding:32px 40px;margin:8px 0 48px}.about-book>div:first-child{width:120px;flex-shrink:0}.about-book p{margin-bottom:24px}.about-book .button{background:#f7f0de;color:#173f33}
+@media(max-width:800px){.about-intro{gap:28px;grid-template-columns:1fr 220px}.about-columns{gap:32px;grid-template-columns:minmax(0,1fr) 240px}.about-intro .actions{gap:18px}}
+@media(max-width:600px){.about-page{padding:28px 20px 0}.about-intro{grid-template-columns:1fr;gap:28px}.about-intro h1{font-size:42px}.about-intro p{font-size:18px}.about-intro figure{width:210px;justify-self:end}.about-columns{grid-template-columns:1fr;gap:24px;padding:32px 0}.about-biography p{font-size:17px}.about-book{padding:24px;gap:24px;flex-wrap:wrap}.about-book h2{font-size:26px}}
