@@ -33,6 +33,7 @@ try {
  else if(mode==='atlas'){const {mountAtlas}=await import('./map/atlas.js?v=13');await mountAtlas({app,posts,media,nav,book,cta,footer});}else app.innerHTML={journal,pub,field}[mode];
  setupExplorer();
  setupGuides();
+ const {setupLogoPicker}=await import('./logo-picker.js');setupLogoPicker();
 } catch(error){app.innerHTML='<div class="loading"><h1>The archive couldn’t load.</h1><p>Please start the local server and reload this page.</p><button onclick="location.reload()">Try again</button></div>';console.error(error);}
 function setupExplorer(){
  const dialog=document.querySelector('#explorer'),input=document.querySelector('#search'),results=document.querySelector('#results');

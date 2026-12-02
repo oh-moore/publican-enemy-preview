@@ -49,3 +49,15 @@ body[data-theme="pub"] .pub-book .book-cover{width:235px;transform:rotate(5deg);
 #guides-dropdown h2{font:600 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
 .site-header nav #guides-dropdown a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;min-height:44px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}
 @media(max-width:767px){.guides-menu{position:static}#guides-dropdown{left:6%;right:6%;top:calc(100% - 8px);width:auto;max-height:65vh}}
+
+/* Temporary identity switcher for the design review. */
+.brand-review{flex-shrink:0;width:230px}.brand-review .wordmark{width:230px!important;height:92px;display:flex;align-items:center}.brand-review .wordmark>img{width:100%;height:auto}
+.logo-art{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:810/290;background:#fff8e8}
+.logo-art img{position:absolute;max-width:none;width:189.63%;height:auto;left:-23.46%;top:-11.03%}
+[data-logo="rebel"] .logo-art{aspect-ratio:820/320}[data-logo="rebel"] .logo-art img{width:187.32%;left:-19.51%;top:-114.06%}
+[data-logo="local"] .logo-art{aspect-ratio:800/270}[data-logo="local"] .logo-art img{width:192%;left:-21.25%;top:-268.52%}
+.logo-choice{display:flex;align-items:center;gap:8px;font-size:10px;margin-top:5px;line-height:1.4}.logo-choice>span{opacity:.7;white-space:nowrap}.logo-choice select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:3px;padding:3px;max-width:162px}.logo-choice option{background:#f7f0de;color:#173f33}.logo-choice select:focus-visible{outline:3px solid #ce632f;outline-offset:3px}
+@media(max-width:767px){.brand-review{width:200px}.brand-review .wordmark{width:200px!important;height:78px}.logo-choice{font-size:9px}.logo-choice select{max-width:145px}}
+[data-logo="signwriter"] .logo-art{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,0 10%,4% 10%)}
+[data-logo="rebel"] .logo-art{clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 8%,7% 8%)}
+[data-logo="local"] .logo-art{clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 9%,5% 9%)}

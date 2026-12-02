@@ -1,1 +1,137 @@
-[{"id": 2, "date": "2024-12-26T01:23:48", "date_gmt": "2024-12-26T01:23:48", "guid": {"rendered": "https://publicanenemy.com/?page_id=2"}, "modified": "2025-02-27T17:04:54", "modified_gmt": "2025-02-27T17:04:54", "slug": "about", "status": "publish", "type": "page", "link": "https://publicanenemy.com/contact/about/", "title": {"rendered": "WHO IS PUBLICAN ENEMY??"}, "content": {"rendered": "\n<figure class=\"wp-block-image aligncenter size-large is-resized\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"872\" height=\"872\" data-attachment-id=\"2470\" data-permalink=\"https://publicanenemy.com/2023/11/19/who-is-publican-enemy/za9cb81698062162584062237/\" data-orig-file=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?fit=872%2C872&amp;ssl=1\" data-orig-size=\"872,872\" data-comments-opened=\"1\" data-image-title=\"-za9cb81698062162584062237\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?fit=872%2C872&amp;ssl=1\" src=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?resize=872%2C872&#038;ssl=1\" alt=\"\" class=\"wp-image-2470\" style=\"width:311px;height:311px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\">&#8216;<em>&#8216;So my plan became thus; Every town has Irish Pub. Check out said Irish Pub when abroad . Document and record for future generations .&#8221;</em></p>\n\n\n\n<p class=\"wp-block-paragraph\">If you&#8217;ve ever ventured into &#8216;O&#8217; Malley&#8217;s, Kuala Lumpur, or &#8216;The Randy Leprechaun&#8217;, Tenerife, you&#8217;ll know the bizarre but undoubted lure of the Irish Pub. In 2017 during a particularly boring day in the office , I came up with the idea of&nbsp; the Irish pub visiting site <strong>PUBLICAN ENEMY,</strong> where one man attempts to visit every Irish pub on earth. From these humble beginnings, as of Feb 2025 I have visited&nbsp; over 95 pubs in 47 countries . But can it actually&nbsp; be done ? I will give it a bloody good go. And you can read each episode here.</p>\n\n\n<a class=\"wp-block-read-more\" href=\"https://publicanenemy.com/contact/about/\" target=\"_self\">https://publicanenemy.com/<span class=\"screen-reader-text\">: WHO IS PUBLICAN ENEMY??</span></a>\n\n\n<p class=\"wp-block-paragraph\">This isn\u2019t really about rating the bars&nbsp; more just a curious little look at the people , the places, and the context where we find ourselves and these watering holes, from the majestic to the mundane. There will be no \u2018Craic-o-meter\u2019 , let me tell you . I might rate the Guinness though , just to act the bollix . As for authenticity, if the hearts are in the right place, that\u2019ll do . So come with me on a potentially endless journey, a homage to pints, bicycles on the wall and indoor road signs . SLAINTE BOYY!!!!<br>Colm .</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n", "protected": false}, "excerpt": {"rendered": "<p>This is just a short excerpt for the about&nbsp;page.</p>\n", "protected": false}, "author": 101816077, "featured_media": 26, "parent": 3, "menu_order": 1, "comment_status": "closed", "ping_status": "closed", "template": "", "meta": {"_coblocks_attr": "", "_coblocks_dimensions": "", "_coblocks_responsive_height": "", "_coblocks_accordion_ie_support": "", "advanced_seo_description": "", "jetpack_seo_html_title": "", "jetpack_seo_noindex": false, "jetpack_seo_schema_type": "", "jetpack_seo_llms_txt_always_include": false, "_wpcom_ai_launchpad_about_page": false, "_wpcom_ai_launchpad_gallery_page": false, "_wpcom_ai_launchpad_contact_page": false, "_wpcom_ai_launchpad_events_page": false, "_wpcom_ai_launchpad_video_page": false, "_wpcom_ai_launchpad_portfolio_piece": false, "_jetpack_hide_featured_image": false, "_jetpack_featured_image_duplicate_dismissed": 0, "footnotes": "", "big_sky_generated": false}, "class_list": ["post-2", "page", "type-page", "status-publish", "has-post-thumbnail", "hentry"], "jetpack_sharing_enabled": false, "jetpack_shortlink": "https://wp.me/P8lZ1L-2", "jetpack-related-posts": [], "jetpack_likes_enabled": null, "_links": {"self": [{"href": "https://publicanenemy.com/wp-json/wp/v2/pages/2", "targetHints": {"allow": ["GET"]}}], "collection": [{"href": "https://publicanenemy.com/wp-json/wp/v2/pages"}], "about": [{"href": "https://publicanenemy.com/wp-json/wp/v2/types/page"}], "author": [{"embeddable": true, "href": "https://publicanenemy.com/wp-json/wp/v2/users/101816077"}], "replies": [{"embeddable": true, "href": "https://publicanenemy.com/wp-json/wp/v2/comments?post=2"}], "version-history": [{"count": 9, "href": "https://publicanenemy.com/wp-json/wp/v2/pages/2/revisions"}], "predecessor-version": [{"id": 4683, "href": "https://publicanenemy.com/wp-json/wp/v2/pages/2/revisions/4683"}], "up": [{"embeddable": true, "href": "https://publicanenemy.com/wp-json/wp/v2/pages/3"}], "wp:featuredmedia": [{"embeddable": true, "href": "https://publicanenemy.com/wp-json/wp/v2/media/26"}], "wp:attachment": [{"href": "https://publicanenemy.com/wp-json/wp/v2/media?parent=2"}], "curies": [{"name": "wp", "href": "https://api.w.org/{rel}", "templated": true}]}}]
+[
+  {
+    "id": 2,
+    "date": "2024-12-26T01:23:48",
+    "date_gmt": "2024-12-26T01:23:48",
+    "guid": {
+      "rendered": "https://publicanenemy.com/?page_id=2"
+    },
+    "modified": "2025-02-27T17:04:54",
+    "modified_gmt": "2025-02-27T17:04:54",
+    "slug": "about",
+    "status": "publish",
+    "type": "page",
+    "link": "https://publicanenemy.com/contact/about/",
+    "title": {
+      "rendered": "WHO IS PUBLICAN ENEMY??"
+    },
+    "content": {
+      "rendered": "\n<figure class=\"wp-block-image aligncenter size-large is-resized\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"872\" height=\"872\" data-attachment-id=\"2470\" data-permalink=\"https://publicanenemy.com/2023/11/19/who-is-publican-enemy/za9cb81698062162584062237/\" data-orig-file=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?fit=872%2C872&amp;ssl=1\" data-orig-size=\"872,872\" data-comments-opened=\"1\" data-image-title=\"-za9cb81698062162584062237\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?fit=872%2C872&amp;ssl=1\" src=\"https://i0.wp.com/publicanenemy.com/wp-content/uploads/2023/08/za9cb81698062162584062237.jpg?resize=872%2C872&#038;ssl=1\" alt=\"\" class=\"wp-image-2470\" style=\"width:311px;height:311px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\">&#8216;<em>&#8216;So my plan became thus; Every town has Irish Pub. Check out said Irish Pub when abroad . Document and record for future generations .&#8221;</em></p>\n\n\n\n<p class=\"wp-block-paragraph\">If you&#8217;ve ever ventured into &#8216;O&#8217; Malley&#8217;s, Kuala Lumpur, or &#8216;The Randy Leprechaun&#8217;, Tenerife, you&#8217;ll know the bizarre but undoubted lure of the Irish Pub. In 2017 during a particularly boring day in the office , I came up with the idea of&nbsp; the Irish pub visiting site <strong>PUBLICAN ENEMY,</strong> where one man attempts to visit every Irish pub on earth. From these humble beginnings, as of Feb 2025 I have visited&nbsp; over 95 pubs in 47 countries . But can it actually&nbsp; be done ? I will give it a bloody good go. And you can read each episode here.</p>\n\n\n<a class=\"wp-block-read-more\" href=\"https://publicanenemy.com/contact/about/\" target=\"_self\">https://publicanenemy.com/<span class=\"screen-reader-text\">: WHO IS PUBLICAN ENEMY??</span></a>\n\n\n<p class=\"wp-block-paragraph\">This isn\u2019t really about rating the bars&nbsp; more just a curious little look at the people , the places, and the context where we find ourselves and these watering holes, from the majestic to the mundane. There will be no \u2018Craic-o-meter\u2019 , let me tell you . I might rate the Guinness though , just to act the bollix . As for authenticity, if the hearts are in the right place, that\u2019ll do . So come with me on a potentially endless journey, a homage to pints, bicycles on the wall and indoor road signs . SLAINTE BOYY!!!!<br>Colm .</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "<p>This is just a short excerpt for the about&nbsp;page.</p>\n",
+      "protected": false
+    },
+    "author": 101816077,
+    "featured_media": 26,
+    "parent": 3,
+    "menu_order": 1,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "_coblocks_attr": "",
+      "_coblocks_dimensions": "",
+      "_coblocks_responsive_height": "",
+      "_coblocks_accordion_ie_support": "",
+      "advanced_seo_description": "",
+      "jetpack_seo_html_title": "",
+      "jetpack_seo_noindex": false,
+      "jetpack_seo_schema_type": "",
+      "jetpack_seo_llms_txt_always_include": false,
+      "_wpcom_ai_launchpad_about_page": false,
+      "_wpcom_ai_launchpad_gallery_page": false,
+      "_wpcom_ai_launchpad_contact_page": false,
+      "_wpcom_ai_launchpad_events_page": false,
+      "_wpcom_ai_launchpad_video_page": false,
+      "_wpcom_ai_launchpad_portfolio_piece": false,
+      "_jetpack_hide_featured_image": false,
+      "_jetpack_featured_image_duplicate_dismissed": 0,
+      "footnotes": "",
+      "big_sky_generated": false
+    },
+    "class_list": [
+      "post-2",
+      "page",
+      "type-page",
+      "status-publish",
+      "has-post-thumbnail",
+      "hentry"
+    ],
+    "jetpack_sharing_enabled": false,
+    "jetpack_shortlink": "https://wp.me/P8lZ1L-2",
+    "jetpack-related-posts": [],
+    "jetpack_likes_enabled": null,
+    "_links": {
+      "self": [
+        {
+          "href": "https://publicanenemy.com/wp-json/wp/v2/pages/2",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://publicanenemy.com/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://publicanenemy.com/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/users/101816077"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/comments?post=2"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 9,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/pages/2/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 4683,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/pages/2/revisions/4683"
+        }
+      ],
+      "up": [
+        {
+          "embeddable": true,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/pages/3"
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "embeddable": true,
+          "href": "https://publicanenemy.com/wp-json/wp/v2/media/26"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://publicanenemy.com/wp-json/wp/v2/media?parent=2"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]
