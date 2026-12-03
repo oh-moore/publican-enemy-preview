@@ -40,3 +40,19 @@ body[data-theme=atlas]{--paper:#fff6e6;--ink:#25324b;--accent:#a13a24;--muted:#6
 .archive-tabs{flex-wrap:wrap}.atlas-search[hidden]{display:none}
 .coming-soon-card{padding:22px 0 30px}.sealed-story{display:grid;place-items:center;width:48px;height:48px;border:2px solid #173f33;font-size:28px;font-weight:700;margin-bottom:20px;transform:rotate(-5deg)}.coming-soon-card h3{font:600 22px/1.2 var(--sans);margin-bottom:16px}.coming-soon-card p{font-size:13px;line-height:1.7;margin-bottom:20px}.coming-soon-card .text-link{font-size:11px}
 @media(max-width:480px){.atlas-marker{padding:7px 7px 7px 22px;clip-path:polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%);gap:4px}.atlas-marker:before{inset:2px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}.atlas-marker:after{left:7px;width:9px}.region-marker{font-size:8px}.country-sign{font-size:8px}.sign-distance{font-size:8px}}
+/* Compact road signs leave the geography room to breathe. */
+.atlas-marker{padding:7px 10px 7px 25px;gap:5px;clip-path:polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%)}
+.atlas-marker:before{inset:2px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.atlas-marker:after{left:7px;width:10px}
+.region-marker{font-size:12px}
+.pin-marker{font-size:10px}
+.sign-distance{font-size:8px;margin-top:3px}
+.country-sign{min-height:28px;padding:7px 9px 7px 24px}
+.country-sign .sign-distance{display:none}
+@media(max-width:480px){
+ .atlas-marker{padding:6px 7px 6px 22px;gap:4px}
+ .region-marker{font-size:8px}
+ .pin-marker,.is-zoomed .pin-marker{font-size:8px}
+ .country-sign{min-height:26px}
+ .sign-distance{font-size:7px}
+}
