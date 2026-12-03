@@ -44,7 +44,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  let animation;
  function setView(view,animate=true){
   cancelAnimationFrame(animation);const from={...state.view};const start=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(now){const t=animate&&!reduced?Math.min((now-start)/500,1):1;const ease=1-Math.pow(1-t,3);for(const k of ['x','y','w','h'])state.view[k]=from[k]+(view[k]-from[k])*ease;svg.setAttribute('viewBox',`${state.view.x} ${state.view.y} ${state.view.w} ${state.view.h}`);positionMarkers();if(t<1)animation=requestAnimationFrame(frame);}
+  function frame(now){const t=animate&&!reduced?Math.max(0,Math.min((now-start)/500,1)):1;const ease=1-Math.pow(1-t,3);for(const k of ['x','y','w','h'])state.view[k]=from[k]+(view[k]-from[k])*ease;svg.setAttribute('viewBox',`${state.view.x} ${state.view.y} ${state.view.w} ${state.view.h}`);positionMarkers();if(t<1)animation=requestAnimationFrame(frame);}
   frame(start);
  }
  function screenPoint(lon,lat){const p=project(lon,lat),v=state.view,scale=Math.min(stage.clientWidth/v.w,stage.clientHeight/v.h);return {x:(p.x-v.x)*scale+(stage.clientWidth-v.w*scale)/2,y:(p.y-v.y)*scale+(stage.clientHeight-v.h*scale)/2};}
