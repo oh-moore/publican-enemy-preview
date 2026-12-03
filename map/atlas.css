@@ -56,3 +56,19 @@ body[data-theme=atlas]{--paper:#fff6e6;--ink:#25324b;--accent:#a13a24;--muted:#6
  .country-sign{min-height:26px}
  .sign-distance{font-size:7px}
 }
+.map-stage{cursor:grab}
+.map-stage.is-dragging,.map-stage.is-dragging .atlas-marker{cursor:grabbing;user-select:none}
+.map-stage:focus-visible{outline:3px solid #bfa467;outline-offset:-3px}
+.atlas-marker{will-change:transform}
+.is-zoomed .pin-connectors line{stroke:#607566;opacity:.55}
+.atlas-marker[hidden]{display:none}
+@media(max-width:480px){.pub-sign .sign-distance{display:none}.pub-sign{min-height:26px}}
+.pub-pin-number{display:none}
+@media(max-width:480px){
+ .pub-pin-number{display:inline}
+ .pub-sign{width:26px;height:26px;min-height:26px;padding:0;justify-content:center;border:2px solid #173f33;border-radius:50%;clip-path:none;background:#fff;font-size:10px!important}
+ .pub-sign:before,.pub-sign:after{display:none}
+ .pub-sign .marker-name{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #173f33;padding:7px;display:none}
+ .pub-sign:hover,.pub-sign:focus-visible{z-index:5;background:#ece3bd}
+ .pub-sign:hover .marker-name,.pub-sign:focus-visible .marker-name{display:block}
+}

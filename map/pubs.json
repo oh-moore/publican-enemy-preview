@@ -75,6 +75,367 @@
       "posts": [
         780
       ]
+    },
+    {
+      "id": "london-the-college-arms",
+      "name": "The College Arms",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5199171,
+      "lon": -0.1319002,
+      "address": "The College Arms, 18, Store Street, St Giles, Bloomsbury, London Borough of Camden, Greater London, England, WC1E 7DH, United Kingdom",
+      "posts": [
+        5297
+      ],
+      "source": "https://www.openstreetmap.org/way/422540678",
+      "coordinateSource": "https://www.openstreetmap.org/way/422540678"
+    },
+    {
+      "id": "london-jono-s",
+      "name": "Jono's",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.559642,
+      "lon": 0.0698741,
+      "address": "Jono's, Cranbrook Road, Gants Hill, Ilford, Greater London, England, IG1 4PA, United Kingdom",
+      "posts": [
+        4074
+      ],
+      "source": "https://www.openstreetmap.org/node/10582631413",
+      "coordinateSource": "https://www.openstreetmap.org/node/10582631413"
+    },
+    {
+      "id": "london-mccafferty-s-bar",
+      "name": "McCafferty's Bar",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5838486,
+      "lon": -0.1165681,
+      "address": "McCafferty's Bar, 128, Tottenham Lane, Ferme Park, Hornsey, London Borough of Haringey, Greater London, England, N8 7EL, United Kingdom",
+      "posts": [
+        3949
+      ],
+      "source": "https://www.openstreetmap.org/node/370092612",
+      "coordinateSource": "https://www.openstreetmap.org/node/370092612"
+    },
+    {
+      "id": "london-homeboy-bar",
+      "name": "Homeboy Bar",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5389804,
+      "lon": -0.0982697,
+      "address": "Homeboy Bar, 108, Essex Road, Canonbury, Angel, Islington, London Borough of Islington, Greater London, England, N1 8LX, United Kingdom",
+      "posts": [
+        3926
+      ],
+      "source": "https://www.openstreetmap.org/node/503882231",
+      "coordinateSource": "https://www.openstreetmap.org/node/503882231"
+    },
+    {
+      "id": "london-the-cow",
+      "name": "The Cow",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5191522,
+      "lon": -0.1953645,
+      "address": "The Cow, 89, Westbourne Park Road, Westbourne Green, Kensal Town, Westbourne, City of Westminster, Greater London, England, W2 5QH, United Kingdom",
+      "posts": [
+        3522
+      ],
+      "source": "https://www.openstreetmap.org/way/121101761",
+      "coordinateSource": "https://www.openstreetmap.org/way/121101761"
+    },
+    {
+      "id": "london-the-flo-r-n",
+      "name": "The Floírín",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5626568,
+      "lon": -0.127202,
+      "address": "The Floírín, Rupert Road, Tufnell Park, London Borough of Islington, Greater London, England, N19 4DQ, United Kingdom",
+      "posts": [
+        3484
+      ],
+      "source": "https://www.openstreetmap.org/way/319902239",
+      "coordinateSource": "https://www.openstreetmap.org/way/319902239"
+    },
+    {
+      "id": "london-the-tipperary",
+      "name": "The Tipperary",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5140881,
+      "lon": -0.1076151,
+      "address": "The Tipperary, 66, Fleet Street, West Smithfield, Blackfriars, City of London, Greater London, England, EC4Y 1HT, United Kingdom",
+      "posts": [
+        3425
+      ],
+      "source": "https://www.openstreetmap.org/way/220287081",
+      "coordinateSource": "https://www.openstreetmap.org/way/220287081"
+    },
+    {
+      "id": "london-the-devonshire",
+      "name": "The Devonshire",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5106407,
+      "lon": -0.1353307,
+      "address": "The Devonshire, 17, Denman Street, Soho, City of Westminster, Greater London, England, W1D 7HW, United Kingdom",
+      "posts": [
+        2829
+      ],
+      "source": "https://www.openstreetmap.org/way/153661827",
+      "coordinateSource": "https://www.openstreetmap.org/way/153661827"
+    },
+    {
+      "id": "london-the-auld-shillelagh",
+      "name": "The Auld Shillelagh",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5620215,
+      "lon": -0.079539,
+      "address": "The Auld Shillelagh, 105, Stoke Newington Church Street, Stoke Newington, London Borough of Hackney, Greater London, England, N16 0UD, United Kingdom",
+      "posts": [
+        5629,
+        5783
+      ],
+      "source": "https://www.openstreetmap.org/node/262443436",
+      "coordinateSource": "https://www.openstreetmap.org/node/262443436"
+    },
+    {
+      "id": "london-archway-tavern",
+      "name": "Archway Tavern",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5660185,
+      "lon": -0.1350612,
+      "address": "Archway Tavern, 1, B519, Archway, London Borough of Islington, Greater London, England, N19 3TD, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/way/31915414",
+      "coordinateSource": "https://www.openstreetmap.org/way/31915414"
+    },
+    {
+      "id": "london-the-highgate-inn",
+      "name": "The Highgate Inn",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5782645,
+      "lon": -0.148846,
+      "address": "The Highgate Inn, Archway Road, Muswell Hill, London Borough of Haringey, Greater London, England, N6 4JH, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/node/4894490332",
+      "coordinateSource": "https://www.openstreetmap.org/node/4894490332"
+    },
+    {
+      "id": "london-moyletts",
+      "name": "Moyletts",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5557262,
+      "lon": -0.0562333,
+      "address": "Moyletts, 181, Clarence Road, Lower Clapton, Clapton, London Borough of Hackney, Greater London, England, E5 8EE, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/way/594763297",
+      "coordinateSource": "https://www.openstreetmap.org/way/594763297"
+    },
+    {
+      "id": "london-the-fox",
+      "name": "The Fox",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5406776,
+      "lon": -0.0761901,
+      "address": "The Fox, 372, Kingsland Road, De Beauvoir Town, Dalston, London Borough of Hackney, Greater London, England, E8 4DA, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/way/262258278",
+      "coordinateSource": "https://www.openstreetmap.org/way/262258278"
+    },
+    {
+      "id": "london-the-peacock",
+      "name": "The Peacock",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5160286,
+      "lon": -0.0467428,
+      "address": "The Peacock, 145, Aylward Street, Ratcliffe, Stepney, London Borough of Tower Hamlets, Greater London, England, E1 0QW, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/way/395695853",
+      "coordinateSource": "https://www.openstreetmap.org/way/395695853"
+    },
+    {
+      "id": "london-the-red-bull",
+      "name": "The Red Bull",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.4738215,
+      "lon": -0.0679841,
+      "address": "The Red Bull, 116, Peckham High Street, Peckham, London Borough of Southwark, Greater London, England, SE15 5ED, United Kingdom",
+      "posts": [
+        8657
+      ],
+      "source": "https://www.openstreetmap.org/way/78230784",
+      "coordinateSource": "https://www.openstreetmap.org/way/78230784"
+    },
+    {
+      "id": "london-nancy-spains",
+      "name": "Nancy Spains",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5116889,
+      "lon": -0.0826189,
+      "address": "Nancy Spains, 143, Fenchurch Street, Leadenhall Market, Monument, City of London, Greater London, England, EC3M 6BL, United Kingdom",
+      "posts": [
+        6550
+      ],
+      "source": "https://www.openstreetmap.org/node/4564625488",
+      "coordinateSource": "https://www.openstreetmap.org/node/4564625488"
+    },
+    {
+      "id": "london-the-old-dispensary",
+      "name": "The Old Dispensary",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.4743058,
+      "lon": -0.0935548,
+      "address": "The Old Dispensary, Camberwell New Road, Elmington Estate, Denmark Hill, Camberwell, London Borough of Southwark, Greater London, England, SE5 0BX, United Kingdom",
+      "posts": [
+        6550
+      ],
+      "source": "https://www.openstreetmap.org/node/333125744",
+      "coordinateSource": "https://www.openstreetmap.org/node/333125744"
+    },
+    {
+      "id": "london-the-shanakee",
+      "name": "The Shanakee",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5148399,
+      "lon": -0.302661,
+      "address": "The Shanakee, Haven Green, Park Royal, London Borough of Ealing, Greater London, England, W5 2NT, United Kingdom",
+      "posts": [
+        6550
+      ],
+      "source": "https://www.openstreetmap.org/node/27476983",
+      "coordinateSource": "https://www.openstreetmap.org/node/27476983"
+    },
+    {
+      "id": "london-the-old-eagle",
+      "name": "The Old Eagle",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5427531,
+      "lon": -0.1394522,
+      "address": "The Old Eagle, 251, Royal College Street, Kentish Town, London Borough of Camden, Greater London, England, NW1 9LU, United Kingdom",
+      "posts": [
+        6550
+      ],
+      "source": "https://www.openstreetmap.org/way/844981115",
+      "coordinateSource": "https://www.openstreetmap.org/way/844981115"
+    },
+    {
+      "id": "london-ramble-inn",
+      "name": "Ramble Inn",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.4226708,
+      "lon": -0.1601958,
+      "address": "Ramble Inn, Mitcham Road, Tooting Graveney, Furzedown, London Borough of Wandsworth, Greater London, England, SW17 9JG, United Kingdom",
+      "posts": [
+        5834
+      ],
+      "source": "https://www.openstreetmap.org/node/8736085499",
+      "coordinateSource": "https://www.openstreetmap.org/node/8736085499"
+    },
+    {
+      "id": "london-the-lamb",
+      "name": "The Lamb",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5487172,
+      "lon": -0.1069806,
+      "address": "The Lamb, 54, Holloway Road, Canonbury, Highbury, London Borough of Islington, Greater London, England, N7 8JL, United Kingdom",
+      "posts": [
+        5834
+      ],
+      "source": "https://www.openstreetmap.org/node/305415323",
+      "coordinateSource": "https://www.openstreetmap.org/node/305415323"
+    },
+    {
+      "id": "london-the-ship",
+      "name": "The Ship",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.4994548,
+      "lon": -0.096753,
+      "address": "The Ship, 68, Borough Road, The Borough, London Borough of Southwark, Greater London, England, SE1 1DX, United Kingdom",
+      "posts": [
+        5834
+      ],
+      "source": "https://www.openstreetmap.org/way/95125312",
+      "coordinateSource": "https://www.openstreetmap.org/way/95125312"
+    },
+    {
+      "id": "london-brendan-the-navigator",
+      "name": "Brendan The Navigator",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5690963,
+      "lon": -0.1417002,
+      "address": "Brendan The Navigator, Highgate Hill, Archway, London Borough of Islington, Greater London, England, N6 5XG, United Kingdom",
+      "posts": [
+        5834
+      ],
+      "source": "https://www.openstreetmap.org/way/99431569",
+      "coordinateSource": "https://www.openstreetmap.org/way/99431569"
+    },
+    {
+      "id": "london-the-faltering-fullback",
+      "name": "The Faltering Fullback",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.5685203,
+      "lon": -0.1081989,
+      "address": "The Faltering Fullback, 19, Perth Road, Stroud Green, London Borough of Haringey, Greater London, England, N4 3HB, United Kingdom",
+      "posts": [
+        5783
+      ],
+      "source": "https://www.openstreetmap.org/way/536515003",
+      "coordinateSource": "https://www.openstreetmap.org/way/536515003"
     }
   ]
 }
