@@ -122,7 +122,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   document.querySelectorAll('[data-region-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSelect===state.region));
   document.querySelector('#map-hint').textContent=state.place?'City-level location · read the stories →':state.country?'Choose a destination to see its stories':state.region?'Choose a country · or browse the list →':'↗ Choose a continent to get closer';
   if(state.layer==='pubs')document.querySelector('#map-hint').textContent='Choose a pub · open its street map from the list';
-  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Addresses checked 3 Dec 2026. Illustrated geography, not a street map. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Distances from central London to approximate story locations, as the crow flies. Country signs show story counts; distance appears on town and pub signs.';
+  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Addresses checked 3 Dec 2026. Illustrated geography, not a street map. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Distances from central London to approximate story locations, as the crow flies. Distance appears on town and pub signs.';
   drawMarkers();setView(computeView(),animate);renderPanel();updateZoomButtons();
  }
  function cityPubs(city){return pubs.filter(p=>p.city===city.name&&p.country===city.country);}
