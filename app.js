@@ -30,8 +30,8 @@ try {
  const slug=new URLSearchParams(location.search).get('post');
  if(new URLSearchParams(location.search).get('page')==='about'){const {mountAbout}=await import('./about.js');await mountAbout({app,nav,footer,book,cta,mode});}
  else if(slug){const {mountArticle}=await import('./article.js?v=13');mountArticle({app,posts,media,places,nav,footer,book,cta,mode,slug});}
- else if(mode==='atlas'){const {mountAtlas}=await import('./map/atlas.js?v=28');await mountAtlas({app,posts,media,nav,book,cta,footer});}else app.innerHTML={journal,pub,field}[mode];
- if(mode==='pub'&&!slug&&new URLSearchParams(location.search).get('page')!=='about'){const {mountAtlas}=await import('./map/atlas.js?v=28');await mountAtlas({app:document.querySelector('#pub-map'),posts,media,nav,book,cta,footer,embedded:true,mode});}
+ else if(mode==='atlas'){const {mountAtlas}=await import('./map/atlas.js?v=29');await mountAtlas({app,posts,media,nav,book,cta,footer});}else app.innerHTML={journal,pub,field}[mode];
+ if(mode==='pub'&&!slug&&new URLSearchParams(location.search).get('page')!=='about'){const {mountAtlas}=await import('./map/atlas.js?v=29');await mountAtlas({app:document.querySelector('#pub-map'),posts,media,nav,book,cta,footer,embedded:true,mode});}
  setupExplorer();
  setupGuides();
  const {setupLogoPicker}=await import('./logo-picker.js');setupLogoPicker();

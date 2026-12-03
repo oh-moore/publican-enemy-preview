@@ -134,10 +134,12 @@ body[data-theme=atlas]{--paper:#fff6e6;--ink:#25324b;--accent:#a13a24;--muted:#6
 
 .pub-popup-status{font-size:12px;line-height:1.4;color:var(--map-ink,#173f33);border-left:2px solid currentColor;padding-left:8px;margin:8px 0}
 
-/* Dense labels simplify in place; their geographic anchors never move. */
-.unified-map-sign.is-compact .unified-sign-name,.unified-map-sign.is-compact .unified-sign-number{display:none}
-.unified-map-sign.is-compact:after{content:attr(data-short);position:static;width:auto;height:auto;background:none;clip-path:none;font:inherit}
-.unified-map-sign.is-compact{padding:6px 7px 6px 16px;font-size:9px}
-.unified-map-sign.is-dot{width:12px;height:12px;min-width:12px;padding:0;border:2px solid #173f33;border-radius:50%;clip-path:none;background:#fffdf2}
-.unified-map-sign.is-dot:before,.unified-map-sign.is-dot:after{display:none}
+/* Full names on Irish road signs, with leaders to their real coordinates. */
+.unified-country-sign{font-size:10px;max-width:158px;padding:6px 9px 6px 24px;gap:5px;min-height:28px}
+.unified-country-sign .unified-sign-name{white-space:normal;text-align:left;line-height:1.15}
 .unified-map-sign:hover,.unified-map-sign:focus-visible{z-index:5;filter:drop-shadow(0 0 2px #fffdf2)}
+@media(max-width:480px){
+ .unified-country-sign{font-size:9px;max-width:132px;padding:6px 7px 6px 22px;min-height:28px}
+ .unified-country-sign .unified-sign-number{font-size:8px}
+}
+@media(min-width:481px) and (max-width:900px){.map-stage.is-zoomed{min-height:600px}}

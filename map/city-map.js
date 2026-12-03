@@ -10,7 +10,7 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 export async function createCityMap({element,posts,media,mode,pubs:allPubs,destinations,onSelect,onDestination,onCountry,onRegion,onExplore,onZoom}){
  const M=await loadRenderer();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=28',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
+ const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=29',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
  map.touchZoomRotate.disableRotation();
  map.addControl(new M.AttributionControl({compact:false}));
  const message=document.createElement('div');message.className='street-map-status';message.textContent='Loading the map…';message.setAttribute('role','status');element.append(message);
@@ -19,6 +19,9 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  map.on('idle',()=>{if(!resourceError)message.hidden=true;});
  map.on('sourcedata',event=>{if(event.sourceId==='openmaptiles'&&event.isSourceLoaded){resourceError=false;message.hidden=true;}});
  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{map.remove();reject(Error('Map loading timed out'));},20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
+ map.addSource('sign-anchors',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'sign-leaders',type:'line',source:'sign-anchors',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#173f33','line-width':1.3,'line-opacity':.65}});
+ map.addLayer({id:'sign-points',type:'circle',source:'sign-anchors',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':3,'circle-color':'#173f33','circle-stroke-color':'#fffdf2','circle-stroke-width':1.5}});
  const markers=new Map();let popup=null,targetKey=null,currentTarget=null,band=null,displayed=[],contentLayer='stories';
  const countries=[...new Set(destinations.map(d=>d.country))].map(country=>{const places=destinations.filter(d=>d.country===country);return {id:country,name:country,region:places[0].region,country,...countryCentres[country],posts:[...new Set(places.flatMap(p=>p.posts))],type:'country'};});
  const continentCenters={'Europe':[19,52],'Asia':[95,35],'Africa':[20,0],'North America':[-100,35],'South America':[-60,-20]};
@@ -29,7 +32,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   const el=document.createElement('div');el.className='map-world-art';el.setAttribute('aria-hidden','true');el.innerHTML=`<svg width="${size}" height="${size}" viewBox="0 0 150 150" style="rotate:${rotation}deg">${definitions}<use href="#atlas-${symbol}" width="150" height="150"/></svg>`;
   decoration.push(new M.Marker({element:el}).setLngLat(position).addTo(map));
  }
- function updateDecoration(){const opacity=Math.max(0,Math.min(1,(3-map.getZoom())/1.2));decoration.forEach(m=>{m.getElement().style.opacity=opacity;m.getElement().style.visibility=opacity?'visible':'hidden';});}
+ function updateDecoration(){const opacity=currentTarget?.region||currentTarget?.country||currentTarget?.city?0:Math.max(0,Math.min(1,(3-map.getZoom())/1.2));decoration.forEach(m=>{m.getElement().style.opacity=opacity;m.getElement().style.visibility=opacity?'visible':'hidden';});}
  function preview(pub){
   const linked=pub.posts.map(id=>posts.find(p=>p.id===id)).filter(Boolean);
   const post=linked.find(p=>p.id===pub.image?.post)||linked[0];if(!post)return `<strong>${escape(pub.name)}</strong>`;
@@ -39,29 +42,38 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  }
  function closePopup(){popup?.remove();popup=null;}
  function layoutPins(){
-  const visible=[];const size={x:element.clientWidth,y:element.clientHeight};
-  // Simplify BOTH colliding labels before resorting to a point. Never move
-  // geography to accommodate a label (especially small European countries).
-  displayed.forEach(item=>{
+  const placed=[],features=[];const size={x:element.clientWidth,y:element.clientHeight};
+  // Labels may move in screen space; the dot and marker coordinate stay exact.
+  // Full names are always retained, including on small screens.
+  [...displayed].sort((a,b)=>a.type==='country'&&b.type==='country'?(a.priority||0)-(b.priority||0):b.posts.length-a.posts.length||a.key.localeCompare(b.key)).forEach(item=>{
    const marker=markers.get(item.key);if(!marker)return;
    const point=map.project([item.lon,item.lat]),el=marker.getElement();
-   el.classList.remove('is-compact','is-dot');
    const inside=point.x>=0&&point.x<=size.x&&point.y>=0&&point.y<=size.y;
-   el.tabIndex=inside?0:-1;el.setAttribute('aria-hidden',String(!inside));
-   if(inside)visible.push({item,el,...point});
+   el.tabIndex=inside?0:-1;el.setAttribute('aria-hidden',String(!inside));el.style.visibility=inside?'visible':'hidden';
+   if(!inside)return;
+   const w=el.offsetWidth,h=el.offsetHeight,pad=5;
+   const clamp=p=>({x:Math.max(w/2+pad,Math.min(size.x-w/2-pad,p.x)),y:Math.max(h/2+pad,Math.min(size.y-h/2-22,p.y))});
+   const overlaps=p=>placed.some(q=>Math.abs(p.x-q.x)<(q.w+w)/2+5&&Math.abs(p.y-q.y)<(q.h+h)/2+5);
+   let target=clamp(point),found=!overlaps(target);
+   for(let radius=8;!found&&radius<Math.max(size.x,size.y);radius+=8){
+    const candidates=[];
+    for(let angle=0;angle<Math.PI*2;angle+=Math.PI/12){
+     const p=clamp({x:point.x+Math.cos(angle)*radius,y:point.y+Math.sin(angle)*radius});
+     if(!overlaps(p))candidates.push(p);
+    }
+    if(candidates.length){candidates.sort((a,b)=>Math.hypot(a.x-point.x,a.y-point.y)-Math.hypot(b.x-point.x,b.y-point.y));target=candidates[0];found=true;}
+   }
+   placed.push({...target,w,h});marker.setOffset([target.x-point.x,target.y-point.y]);
+   if(Math.hypot(target.x-point.x,target.y-point.y)>6){
+    const end=map.unproject([target.x,target.y]);
+    features.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[item.lon,item.lat],[end.lng,end.lat]]}});
+    features.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[item.lon,item.lat]}});
+   }
   });
-  const overlaps=(a,b)=>Math.abs(a.x-b.x)<(a.el.offsetWidth+b.el.offsetWidth)/2+3&&Math.abs(a.y-b.y)<(a.el.offsetHeight+b.el.offsetHeight)/2+3;
-  const crowded=new Set();
-  visible.forEach((a,i)=>visible.slice(i+1).forEach(b=>{if(overlaps(a,b)){crowded.add(a);crowded.add(b);}}));
-  crowded.forEach(a=>a.el.classList.add('is-compact'));
-  const placed=[];
-  visible.sort((a,b)=>(b.item.priority||b.item.posts.length)-(a.item.priority||a.item.posts.length)||a.item.key.localeCompare(b.item.key)).forEach(a=>{
-   if(placed.some(b=>overlaps(a,b)))a.el.classList.add('is-dot');
-   placed.push(a);
-  });
+  map.getSource('sign-anchors')?.setData({type:'FeatureCollection',features});
  }
  function renderMarkers(){
-  const z=map.getZoom()+Math.log2(Math.max(1,700/element.clientWidth)),next=z<=2?'continents':z<=4?'countries':z<9?'destinations':'pubs';
+  const z=map.getZoom()+Math.log2(Math.max(1,700/element.clientWidth)),next=z<=2?'continents':z<=4.5?'countries':z<9?'destinations':'pubs';
   const key=`${next}:${contentLayer}:${element.clientWidth<=480?'small':'large'}`;
   if(key===band){layoutPins();return;}
   band=key;closePopup();markers.forEach(m=>m.remove());markers.clear();
@@ -71,7 +83,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   displayed.forEach(item=>{
    const isPub=item.type==='pub';
    const count=isPub?allPubs.filter(p=>p.city===item.city&&p.country===item.country).findIndex(p=>p.id===item.id)+1:item.posts.length;
-   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'}`;el.dataset.place=item.id;el.dataset.longitude=item.lon;el.dataset.latitude=item.lat;el.dataset.short=item.code||item.name.split(/\s+/).map(w=>w[0]).join('').slice(0,3);el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
+   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'} unified-${item.type}-sign`;el.dataset.place=item.id;el.dataset.longitude=item.lon;el.dataset.latitude=item.lat;el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
    el.addEventListener('click',event=>{event.stopPropagation();if(isPub)show(item.id);else if(item.type==='continent')onRegion(item.region);else if(item.type==='country')onCountry(item);else onDestination(item.id);});
    markers.set(item.key,new M.Marker({element:el}).setLngLat([item.lon,item.lat]).addTo(map));
   });
@@ -81,6 +93,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  function fitTarget(target){
   closePopup();map.resize();
   if(target.city){const points=allPubs.filter(p=>p.city===target.city.name&&p.country===target.city.country);if(points.length)fit(points,15);else map.easeTo({center:[target.city.lon,target.city.lat],zoom:12,duration:reduced?0:400});}
+  else if(target.region==='Europe'&&!target.country&&element.clientWidth<900){map.easeTo({center:[element.clientWidth<600?7:12,51],zoom:element.clientWidth<600?3:3.2,duration:reduced?0:400});}
   else if(target.country||target.region){const points=destinations.filter(p=>(!target.country||p.country===target.country)&&(!target.region||p.region===target.region));if(points.length)fit(points,target.country?7:4);else world();}
   else world();
  }
