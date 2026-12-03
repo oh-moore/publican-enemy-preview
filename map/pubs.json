@@ -1,8 +1,80 @@
 {
- "checked":"2026-12-03",
- "pubs":[
-  {"id":"south-pole-inn","name":"South Pole Inn","country":"Ireland","region":"Europe","city":"Annascaul","lat":52.1514,"lon":-10.05661,"address":"Lower Main Street, Annascaul, County Kerry, Ireland","posts":[5909],"source":"https://www.buildingsofireland.ie/buildings-search/building/21304406/south-pole-inn-brackloon-co-by-anascaul-co-kerry","coordinateSource":"https://www.openstreetmap.org/way/907024988"},
-  {"id":"blythe-hill-tavern","name":"Blythe Hill Tavern","country":"United Kingdom","region":"Europe","city":"London","lat":51.442481,"lon":-0.034921,"address":"319 Stanstead Road, Forest Hill, London SE23 1JB","posts":[4585],"source":"https://whelanspubs.co.uk/blythehill/","coordinateSource":"https://whelanspubs.co.uk/blythehill/"},
-  {"id":"sir-colin-campbell","name":"Sir Colin Campbell","country":"United Kingdom","region":"Europe","city":"London","lat":51.543448,"lon":-0.199655,"address":"264–266 Kilburn High Road, London NW6 2BY","posts":[4209],"source":"https://www.sircc.pub/","coordinateSource":"https://camra.org.uk/pubs/sir-colin-campbell-kilburn-125342"}
- ]
+  "checked": "2026-12-03",
+  "pubs": [
+    {
+      "id": "south-pole-inn",
+      "name": "South Pole Inn",
+      "country": "Ireland",
+      "region": "Europe",
+      "city": "Annascaul",
+      "lat": 52.1514,
+      "lon": -10.05661,
+      "address": "Lower Main Street, Annascaul, County Kerry, Ireland",
+      "posts": [
+        5909
+      ],
+      "source": "https://www.buildingsofireland.ie/buildings-search/building/21304406/south-pole-inn-brackloon-co-by-anascaul-co-kerry",
+      "coordinateSource": "https://www.openstreetmap.org/way/907024988"
+    },
+    {
+      "id": "blythe-hill-tavern",
+      "name": "Blythe Hill Tavern",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "city": "London",
+      "lat": 51.442481,
+      "lon": -0.034921,
+      "address": "319 Stanstead Road, Forest Hill, London SE23 1JB",
+      "posts": [
+        4585
+      ],
+      "source": "https://whelanspubs.co.uk/blythehill/",
+      "coordinateSource": "https://whelanspubs.co.uk/blythehill/"
+    },
+    {
+      "id": "sir-colin-campbell",
+      "name": "Sir Colin Campbell",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "city": "London",
+      "lat": 51.543448,
+      "lon": -0.199655,
+      "address": "264–266 Kilburn High Road, London NW6 2BY",
+      "posts": [
+        4209
+      ],
+      "source": "https://www.sircc.pub/",
+      "coordinateSource": "https://camra.org.uk/pubs/sir-colin-campbell-kilburn-125342"
+    },
+    {
+      "id": "the-corkonian",
+      "name": "The Corkonian",
+      "lat": 50.93893,
+      "lon": 6.95975,
+      "address": "Alter Markt 51, 50667 Cologne, Germany",
+      "source": "https://www.koeln.de/branchen/eintrag/59184/gaststaetten-und-restaurants/the-corkonian-irish-pub",
+      "coordinateSource": "https://www.openstreetmap.org/node/560723712",
+      "city": "Cologne",
+      "country": "Germany",
+      "region": "Europe",
+      "posts": [
+        780
+      ]
+    },
+    {
+      "id": "barney-vallelys",
+      "name": "Barney Vallely’s",
+      "lat": 50.9392095,
+      "lon": 6.9588797,
+      "address": "Kleine Budengasse 7–9, 50667 Cologne, Germany",
+      "source": "https://www.barneyvallelys.com/",
+      "coordinateSource": "https://www.openstreetmap.org/node/478633070",
+      "city": "Cologne",
+      "country": "Germany",
+      "region": "Europe",
+      "posts": [
+        780
+      ]
+    }
+  ]
 }

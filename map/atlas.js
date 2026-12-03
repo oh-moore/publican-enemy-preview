@@ -16,7 +16,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  const london={lat:51.5074,lon:-0.1278};
  function distance(p){const rad=x=>x*Math.PI/180;const a=Math.sin(rad(p.lat-london.lat)/2)**2+Math.cos(rad(london.lat))*Math.cos(rad(p.lat))*Math.sin(rad(p.lon-london.lon)/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));}
  const distanceLabel=p=>`${distance(p).toLocaleString('en-GB')} km`;
- const state={layer:'stories',region:null,country:null,place:null,collection:'all',query:'',view:{...worldView},zoom:1};
+ const state={layer:'stories',city:null,region:null,country:null,place:null,collection:'all',query:'',view:{...worldView},zoom:1};
  const postPlaces=new Map(posts.map(p=>[p.id,places.filter(loc=>loc.posts.includes(p.id))]));
  const searchText=new Map(posts.map(p=>[p.id,[p.displayTitle,plain(p.content.rendered),...postPlaces.get(p.id).flatMap(l=>[l.name,l.country,l.region])].join(' ').toLowerCase()]));
  const readerPosts=new Set([2662,2631,2587,2572,2506]);
@@ -29,9 +29,9 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  </section><section class="atlas-book" id="book"><div class="atlas-book-cover">${book()}</div><div><p class="eyebrow">THE ADVENTURE, NOW IN PRINT</p><h2>One for the <em>bookshelf.</em></h2><p><strong>Stout of this World</strong> — Colm Dalton’s global search for the greatest Irish pubs. Coming March 2027.</p></div>${cta()}</section><section class="atlas-about" id="about"><span class="atlas-signature">Sláinte, Colm.</span><p>A Kerryman attempting to visit every Irish pub on earth.<br>Somewhere between a travel journal and a very long pub crawl.</p><a href="?concept=atlas&page=about" class="text-link">Meet Publican Enemy ↗</a></section></main>${footer}`;
  if(embedded){const template=document.createElement('template');template.innerHTML=markup;app.replaceChildren(template.content.querySelector('.atlas'));}else app.innerHTML=markup;
  const stage=document.querySelector('#map-stage'),svg=document.querySelector('#world-map'),markerLayer=document.querySelector('#map-markers'),results=document.querySelector('#atlas-results');
- function activePlaces(){return places.filter(p=>(!state.region||p.region===state.region)&&(!state.country||p.country===state.country)&&(!state.place||p.id===state.place));}
+ function activePlaces(){return places.filter(p=>(!state.region||p.region===state.region)&&(!state.country||p.country===state.country)&&(!state.city||p.city===state.city.name)&&(!state.place||p.id===state.place));}
  function computeView(){
-  if(state.layer==='pubs'){const pts=activePlaces();if(!pts.length)return {...worldView};const pad=state.place?.025:1.5;const nw=project(Math.min(...pts.map(p=>p.lon))-pad,Math.max(...pts.map(p=>p.lat))+pad);const se=project(Math.max(...pts.map(p=>p.lon))+pad,Math.min(...pts.map(p=>p.lat))-pad);let w=se.x-nw.x,h=se.y-nw.y;const ratio=stage.clientWidth/stage.clientHeight;if(w/h>ratio)h=w/ratio;else w=h*ratio;return {x:(nw.x+se.x-w)/2,y:(nw.y+se.y-h)/2,w,h};}
+  if(state.layer==='pubs'){const pts=activePlaces();if(!pts.length)return {...worldView};const pad=state.city?.002:state.place?.025:1.5;const nw=project(Math.min(...pts.map(p=>p.lon))-pad,Math.max(...pts.map(p=>p.lat))+pad);const se=project(Math.max(...pts.map(p=>p.lon))+pad,Math.min(...pts.map(p=>p.lat))-pad);let w=se.x-nw.x,h=se.y-nw.y;const ratio=stage.clientWidth/stage.clientHeight;if(w/h>ratio)h=w/ratio;else w=h*ratio;return {x:(nw.x+se.x-w)/2,y:(nw.y+se.y-h)/2,w,h};}
   if(!state.region)return {...worldView};
   let bounds=regionBounds[state.region];
   if(state.country){const pts=activePlaces();const lons=pts.map(p=>p.lon),lats=pts.map(p=>p.lat);bounds=[Math.min(...lons)-4,Math.min(...lats)-3,Math.max(...lons)+4,Math.max(...lats)+3];}
@@ -55,7 +55,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   return activePlaces().map(p=>({name:p.name,lon:p.lon,lat:p.lat,count:p.posts.length,type:'place',key:p.id}));
  }
  let markers=[];
- function drawMarkers(){markers=markerData();markerLayer.innerHTML=markers.map((m,i)=>`<button class="atlas-marker ${m.type}-sign ${m.type==='region'?'region-marker':'pin-marker'} ${m.count?'':'no-stories'}" data-marker="${i}" aria-label="${escape(m.name)}${['place','pub'].includes(m.type)?`, ${distanceLabel(m)} from London`: ""}, ${m.count} ${m.count===1?'story':'stories'}${m.type==='region'?', zoom into continent':', show stories'}"><span class="marker-name">${escape(m.name)}${m.type!=='region'?`<small class="sign-distance">${m.type==='country'?`${m.count} ${m.count===1?'story':'stories'}`:distanceLabel(m)}</small>`:''}</span>${m.type==='region'?`<span class="marker-count">${m.count}</span>`:''}</button>`).join('');markerLayer.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const m=markers[+button.dataset.marker];if(m.type==='region')selectRegion(m.key);else if(m.type==='country'){state.country=m.key;state.place=null;refresh();}else{state.place=m.key;if(m.type==='pub'){state.region=m.region;state.country=m.country;}refresh();}document.querySelector('#panel-title').focus({preventScroll:true});}));positionMarkers();}
+ function drawMarkers(){markers=markerData();markerLayer.innerHTML=markers.map((m,i)=>`<button class="atlas-marker ${m.type}-sign ${m.type==='region'?'region-marker':'pin-marker'} ${m.count?'':'no-stories'}" data-marker="${i}" aria-label="${escape(m.name)}${['place','pub'].includes(m.type)?`, ${distanceLabel(m)} from London`: ""}, ${m.count} ${m.count===1?'story':'stories'}${m.type==='region'?', zoom into continent':', show stories'}"><span class="marker-name">${escape(m.name)}${m.type!=='region'?`<small class="sign-distance">${m.type==='country'?`${m.count} ${m.count===1?'story':'stories'}`:distanceLabel(m)}</small>`:''}</span>${m.type==='region'?`<span class="marker-count">${m.count}</span>`:''}</button>`).join('');markerLayer.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const m=markers[+button.dataset.marker];if(m.type==='region')selectRegion(m.key);else if(m.type==='country'){state.country=m.key;state.place=null;refresh();}else if(m.type==='place'){selectCity(m.key);}else{state.place=m.key;if(m.type==='pub'){state.region=m.region;state.country=m.country;}refresh();}document.querySelector('#panel-title').focus({preventScroll:true});}));positionMarkers();}
  function positionMarkers(){
   const nodes=[...markerLayer.children];const rects=[];const lines=[];
   nodes.forEach((node,i)=>{const m=markers[i],p=screenPoint(m.lon,m.lat);let x=p.x,y=p.y;const w=node.offsetWidth||100,h=node.offsetHeight||35;
@@ -96,39 +96,45 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  }
  function renderPanel(){
   const locs=activePlaces(),place=places.find(p=>p.id===state.place);
-  const title=state.layer==='pubs'?(place?place.name:'Find the pub.'):state.collection==='global'?'Beyond the map.':place?place.name:state.country||state.region||'Pick your first stop.';
+  const title=state.layer==='pubs'?(place?place.name:state.city?state.city.name:'Find the pub.'):state.collection==='global'?'Beyond the map.':place?place.name:state.country||state.region||'Pick your first stop.';
   document.querySelector('#panel-title').textContent=title;
   document.querySelector('#panel-kicker').textContent=state.collection==='global'?'ROUNDUPS, RAMBLINGS & OTHER DETOURS':state.region?'FOLLOWING THE PINTS':'POSTCARDS FROM EVERYWHERE';
   document.querySelector('#panel-description').textContent=state.collection==='global'?'Awards, playlists, book news and stories that belong to more than one place.':place?(place.kind==='reader'?'A reader-submitted pub suggestion, featured in a roundup.':place.kind==='culture'?'A cultural detour from the Homebrew series.':`Stories from ${place.name}, ${place.country}.`):state.country?'Choose a destination below, or read your way through the country.':state.region?'Zoom into a country to find the stories within.':'The places, the people, and the occasional questionable pint.';
   const options=state.region&&!state.place?(state.country?locs.map(p=>({label:p.name,key:p.id,type:'place'})):[...new Set(locs.map(p=>p.country))].sort().map(country=>({label:country,key:country,type:'country'}))):[];
   document.querySelector('#location-options').innerHTML=options.map(o=>`<button data-location-type="${o.type}" data-location="${escape(o.key)}">${escape(o.label)} ↗</button>`).join('');
-  document.querySelectorAll('[data-location]').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.locationType]=b.dataset.location;refresh();document.querySelector('#panel-title').focus({preventScroll:true});}));
+  document.querySelectorAll('[data-location]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.locationType==='place'&&state.layer==='stories')selectCity(b.dataset.location);else{state[b.dataset.locationType]=b.dataset.location;refresh();}document.querySelector('#panel-title').focus({preventScroll:true});}));
   document.querySelectorAll('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.collection===state.collection));
   if(state.collection==='soon'&&state.layer==='stories'){document.querySelector('#panel-title').textContent='Coming soon.';document.querySelector('#panel-description').textContent='Some adventures are being kept for the book.';}
   document.querySelector('.atlas-search').hidden=state.collection==='soon'&&state.layer==='stories';
-  if(state.layer==='pubs'){document.querySelector('#panel-kicker').textContent='PUB LOCATIONS';document.querySelector('#panel-description').textContent='An initial set of 3 checked addresses. More pubs can be added as their locations are verified.';}
+  if(state.layer==='pubs'){document.querySelector('#panel-kicker').textContent='PUB LOCATIONS';document.querySelector('#panel-description').textContent=state.city?'Choose a pub to read the story or open its street map.':`An initial set of ${pubs.length} checked addresses. More locations to follow.`;}
+  if(state.layer==='stories'&&place&&!cityPubs(place).length)document.querySelector('#panel-description').textContent='Pub locations are still being checked. Read the stories below.';
   renderResults();results.scrollTop=0;
  }
  function refresh(animate=true){
   state.zoom=1;state.query='';document.querySelector('#atlas-query').value='';
   document.querySelector('#map-trail').innerHTML=state.region?`<span>/</span><button id="region-back">${escape(state.region)}</button>${state.country?`<span>/</span><button id="country-back">${escape(state.country)}</button>`:''}`:'';
+  if(state.city)document.querySelector('#map-trail').innerHTML+=`<span>/</span><button id="city-back">${escape(state.city.name)}</button>`;
+  document.querySelector('#city-back')?.addEventListener('click',()=>{state.place=null;refresh();});
   document.querySelector('#region-back')?.addEventListener('click',()=>selectRegion(state.region));
-  document.querySelector('#country-back')?.addEventListener('click',()=>{state.place=null;refresh();});
+  document.querySelector('#country-back')?.addEventListener('click',()=>{if(state.city)setLayer('stories');state.city=null;state.place=null;refresh();});
   stage.classList.toggle('is-zoomed',!!state.region||state.layer==='pubs');
   svg.querySelectorAll('.land path').forEach(p=>p.classList.toggle('outside',!!state.region&&p.dataset.region!==state.region));
   document.querySelectorAll('[data-region-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSelect===state.region));
   document.querySelector('#map-hint').textContent=state.place?'City-level location · read the stories →':state.country?'Choose a destination to see its stories':state.region?'Choose a country · or browse the list →':'↗ Choose a continent to get closer';
   if(state.layer==='pubs')document.querySelector('#map-hint').textContent='Choose a pub · open its street map from the list';
-  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Addresses checked 3 Dec 2026. Illustrated geography, not a street map. South Pole Inn coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Distances from central London to approximate story locations, as the crow flies. Country signs show story counts; distance appears on town and pub signs.';
+  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Addresses checked 3 Dec 2026. Illustrated geography, not a street map. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Distances from central London to approximate story locations, as the crow flies. Country signs show story counts; distance appears on town and pub signs.';
   drawMarkers();setView(computeView(),animate);renderPanel();updateZoomButtons();
  }
- function selectRegion(region){state.region=region;state.country=null;state.place=null;state.collection='all';refresh();}
- function reset(){Object.assign(state,{region:null,country:null,place:null,collection:'all',query:''});refresh();}
+ function cityPubs(city){return pubs.filter(p=>p.city===city.name&&p.country===city.country);}
+ function setLayer(layer){state.layer=layer;places=layer==='pubs'?pubs:catalog.places;document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===layer)));document.querySelector('.archive-tabs').hidden=layer==='pubs';document.querySelectorAll('[data-region-select]').forEach(b=>{b.querySelector('span').textContent=layer==='pubs'?pubs.filter(p=>p.region===b.dataset.regionSelect).length:uniquePosts(catalog.places.filter(p=>p.region===b.dataset.regionSelect)).size;});}
+ function selectCity(id){const city=catalog.places.find(p=>p.id===id);if(city&&cityPubs(city).length){setLayer('pubs');state.city=city;state.region=city.region;state.country=city.country;state.place=null;}else state.place=id;refresh();}
+ function selectRegion(region){if(state.city)setLayer('stories');state.city=null;state.region=region;state.country=null;state.place=null;state.collection='all';refresh();}
+ function reset(){if(state.city)setLayer('stories');Object.assign(state,{city:null,region:null,country:null,place:null,collection:'all',query:''});refresh();}
  function updateZoomButtons(){document.querySelector('#zoom-out').disabled=state.zoom<=1;document.querySelector('#zoom-in').disabled=state.zoom>=3;}
  function zoom(direction){state.zoom=Math.max(1,Math.min(3,state.zoom+direction*.5));const base=computeView();const w=base.w/state.zoom,h=base.h/state.zoom;setView({x:base.x+(base.w-w)/2,y:base.y+(base.h-h)/2,w,h});updateZoomButtons();}
  document.querySelectorAll('[data-region-select]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.regionSelect)));
  document.querySelectorAll('[data-collection]').forEach(b=>b.addEventListener('click',()=>{state.collection=b.dataset.collection;state.region=null;state.country=null;state.place=null;refresh();}));
- document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{state.layer=b.dataset.layer;places=state.layer==='pubs'?pubs:catalog.places;document.querySelectorAll('[data-layer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.archive-tabs').hidden=state.layer==='pubs';document.querySelectorAll('[data-region-select]').forEach(x=>{x.querySelector('span').textContent=state.layer==='pubs'?pubs.filter(p=>p.region===x.dataset.regionSelect).length:uniquePosts(catalog.places.filter(p=>p.region===x.dataset.regionSelect)).size;});reset();}));
+ document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{state.city=null;setLayer(b.dataset.layer);reset();}));
  document.querySelector('#world-reset').addEventListener('click',reset);
  document.querySelector('#reset-view').addEventListener('click',()=>refresh());
  document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1));document.querySelector('#zoom-out').addEventListener('click',()=>zoom(-1));
