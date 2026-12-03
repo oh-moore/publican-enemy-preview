@@ -8,34 +8,44 @@
       "lon": -0.12,
       "lat": 51.5,
       "posts": [
-        10110,
-        8657,
-        6550,
-        6408,
-        5834,
-        5783,
-        5629,
-        5297,
-        4585,
-        4294,
-        4209,
-        4074,
-        3996,
-        3982,
-        3968,
-        3949,
-        3926,
-        3909,
-        3893,
-        3522,
-        3484,
-        3463,
-        3425,
-        2829,
         2294,
-        2631,
+        2506,
         2587,
-        2506
+        2631,
+        2829,
+        2866,
+        3010,
+        3231,
+        3425,
+        3463,
+        3484,
+        3522,
+        3893,
+        3909,
+        3926,
+        3949,
+        3968,
+        3982,
+        3996,
+        4074,
+        4209,
+        4232,
+        4294,
+        4311,
+        4354,
+        4585,
+        4623,
+        5297,
+        5629,
+        5783,
+        5834,
+        6408,
+        6550,
+        6639,
+        6762,
+        7706,
+        8657,
+        10110
       ],
       "kind": "story"
     },
@@ -47,7 +57,9 @@
       "lon": -10.06,
       "lat": 52.15,
       "posts": [
-        5909
+        5909,
+        6762,
+        7706
       ],
       "kind": "story"
     },
@@ -59,7 +71,11 @@
       "lon": -9.05,
       "lat": 53.27,
       "posts": [
-        3138
+        3138,
+        3231,
+        4354,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -131,7 +147,11 @@
       "lon": 24.75,
       "lat": 59.44,
       "posts": [
-        4515
+        4515,
+        4623,
+        6639,
+        6762,
+        7706
       ],
       "kind": "story"
     },
@@ -143,7 +163,10 @@
       "lon": -9.14,
       "lat": 38.72,
       "posts": [
-        4009
+        4009,
+        4354,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -155,7 +178,12 @@
       "lon": 23.32,
       "lat": 42.7,
       "posts": [
-        2704
+        2704,
+        2866,
+        3010,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -167,7 +195,12 @@
       "lon": 12.5,
       "lat": 41.9,
       "posts": [
-        2369
+        2369,
+        2907,
+        3010,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -179,31 +212,30 @@
       "lon": 11.34,
       "lat": 44.49,
       "posts": [
-        2369
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "corsica",
-      "name": "Corsica",
-      "country": "France",
-      "region": "Europe",
-      "lon": 9.0,
-      "lat": 42.0,
-      "posts": [
-        2369
+        2369,
+        2866,
+        3010,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
     {
       "id": "krakow",
-      "name": "Krak\u00f3w",
+      "name": "Kraków",
       "country": "Poland",
       "region": "Europe",
       "lon": 19.94,
       "lat": 50.06,
       "posts": [
-        2061
+        2061,
+        2866,
+        2962,
+        3010,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -215,31 +247,11 @@
       "lon": 4.9,
       "lat": 52.37,
       "posts": [
-        1744
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "cyprus",
-      "name": "Cyprus",
-      "country": "Cyprus",
-      "region": "Europe",
-      "lon": 33.43,
-      "lat": 35.12,
-      "posts": [
-        1470
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "rhodes",
-      "name": "Rhodes",
-      "country": "Greece",
-      "region": "Europe",
-      "lon": 28.22,
-      "lat": 36.44,
-      "posts": [
-        1219
+        1744,
+        1994,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -263,7 +275,8 @@
       "lon": 18.41,
       "lat": 43.85,
       "posts": [
-        888
+        888,
+        1047
       ],
       "kind": "story"
     },
@@ -275,19 +288,11 @@
       "lon": 20.45,
       "lat": 44.79,
       "posts": [
-        888
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "sicily",
-      "name": "Sicily",
-      "country": "Italy",
-      "region": "Europe",
-      "lon": 13.36,
-      "lat": 38.11,
-      "posts": [
-        822
+        888,
+        1047,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -299,7 +304,11 @@
       "lon": 6.96,
       "lat": 50.94,
       "posts": [
-        780
+        780,
+        1047,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -311,7 +320,10 @@
       "lon": 103.82,
       "lat": 1.35,
       "posts": [
-        718
+        718,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -323,43 +335,27 @@
       "lon": 106.85,
       "lat": -6.21,
       "posts": [
-        718
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "bali",
-      "name": "Bali",
-      "country": "Indonesia",
-      "region": "Asia",
-      "lon": 115.19,
-      "lat": -8.41,
-      "posts": [
-        718
-      ],
-      "kind": "story"
-    },
-    {
-      "id": "malta",
-      "name": "Malta",
-      "country": "Malta",
-      "region": "Europe",
-      "lon": 14.51,
-      "lat": 35.9,
-      "posts": [
-        633
+        718,
+        775,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
     {
       "id": "malmo",
-      "name": "Malm\u00f6",
+      "name": "Malmö",
       "country": "Sweden",
       "region": "Europe",
       "lon": 13.0,
       "lat": 55.6,
       "posts": [
-        577
+        577,
+        775,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -371,7 +367,11 @@
       "lon": 23.73,
       "lat": 37.98,
       "posts": [
-        281
+        281,
+        574,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -383,7 +383,10 @@
       "lon": -2.94,
       "lat": 43.26,
       "posts": [
-        38
+        38,
+        3231,
+        4623,
+        7706
       ],
       "kind": "story"
     },
@@ -554,6 +557,408 @@
         1204
       ],
       "kind": "culture"
+    },
+    {
+      "id": "paphos",
+      "name": "Paphos",
+      "country": "Cyprus",
+      "region": "Europe",
+      "lat": 34.760120900000004,
+      "lon": 32.41780705,
+      "posts": [
+        1470,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "cascais",
+      "name": "Cascais",
+      "country": "Portugal",
+      "region": "Europe",
+      "lat": 38.6986167,
+      "lon": -9.419994999999998,
+      "posts": [
+        4009,
+        4311,
+        4354,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "calvi",
+      "name": "Calvi",
+      "country": "France",
+      "region": "Europe",
+      "lat": 42.5669672,
+      "lon": 8.7585613,
+      "posts": [
+        2369,
+        2962
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "pefki",
+      "name": "Pefki",
+      "country": "Greece",
+      "region": "Europe",
+      "lat": 36.0763435,
+      "lon": 28.0517892,
+      "posts": [
+        1219,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "palermo",
+      "name": "Palermo",
+      "country": "Italy",
+      "region": "Europe",
+      "lat": 38.1269725,
+      "lon": 13.359294,
+      "posts": [
+        822,
+        1047,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "st-julians",
+      "name": "St Julian’s",
+      "country": "Malta",
+      "region": "Europe",
+      "lat": 35.92032265,
+      "lon": 14.49076225,
+      "posts": [
+        633,
+        775,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "valletta",
+      "name": "Valletta",
+      "country": "Malta",
+      "region": "Europe",
+      "lat": 35.8986479,
+      "lon": 14.51473,
+      "posts": [
+        633
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "lugano",
+      "name": "Lugano",
+      "country": "Switzerland",
+      "region": "Europe",
+      "lat": 46.0069051,
+      "lon": 8.9602776,
+      "posts": [
+        6762,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "aarhus",
+      "name": "Aarhus",
+      "country": "Denmark",
+      "region": "Europe",
+      "lat": 56.1553044,
+      "lon": 10.2050749,
+      "posts": [
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "ponta-delgada",
+      "name": "Ponta Delgada",
+      "country": "Portugal",
+      "region": "Europe",
+      "lat": 37.7413762,
+      "lon": -25.6668841,
+      "posts": [
+        1994,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "bergamo",
+      "name": "Bergamo",
+      "country": "Italy",
+      "region": "Europe",
+      "lat": 45.702963,
+      "lon": 9.664969,
+      "posts": [
+        6639,
+        6762,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "milan",
+      "name": "Milan",
+      "country": "Italy",
+      "region": "Europe",
+      "lat": 45.4507026,
+      "lon": 9.203877400000001,
+      "posts": [
+        6762,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "ghent",
+      "name": "Ghent",
+      "country": "Belgium",
+      "region": "Europe",
+      "lat": 51.053061650000004,
+      "lon": 3.7234107499999993,
+      "posts": [
+        2866,
+        3010,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "country": "Slovenia",
+      "region": "Europe",
+      "lat": 46.0521921,
+      "lon": 14.5098596,
+      "posts": [
+        6639,
+        6762
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "trieste",
+      "name": "Trieste",
+      "country": "Italy",
+      "region": "Europe",
+      "lat": 45.6520934,
+      "lon": 13.7778489,
+      "posts": [
+        6762
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "stockholm",
+      "name": "Stockholm",
+      "country": "Sweden",
+      "region": "Europe",
+      "lat": 59.3248609,
+      "lon": 18.0683004,
+      "posts": [
+        1047
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "country": "Denmark",
+      "region": "Europe",
+      "lat": 55.671218,
+      "lon": 12.5604749,
+      "posts": [
+        577,
+        775
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "bath",
+      "name": "Bath",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "lat": 51.381491,
+      "lon": -2.361931,
+      "posts": [
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "fenit",
+      "name": "Fenit",
+      "country": "Ireland",
+      "region": "Europe",
+      "lat": 52.2767224,
+      "lon": -9.864344000000001,
+      "posts": [
+        1047,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "country": "Ireland",
+      "region": "Europe",
+      "lat": 53.369637,
+      "lon": -6.271989800000001,
+      "posts": [
+        6570,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "country": "United States",
+      "region": "North America",
+      "lat": 30.24142,
+      "lon": -97.75893,
+      "posts": [
+        4311,
+        4354,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "los-angeles",
+      "name": "Los Angeles",
+      "country": "United States",
+      "region": "North America",
+      "lat": 34.065287,
+      "lon": -118.361699,
+      "posts": [
+        4354,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "kuta",
+      "name": "Kuta",
+      "country": "Indonesia",
+      "region": "Asia",
+      "lat": -8.7322685,
+      "lon": 115.1672889,
+      "posts": [
+        718,
+        775,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "rancho-mirage",
+      "name": "Rancho Mirage",
+      "country": "United States",
+      "region": "North America",
+      "lat": 33.7867338,
+      "lon": -116.4079172,
+      "posts": [
+        4354,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "tucson",
+      "name": "Tucson",
+      "country": "United States",
+      "region": "North America",
+      "lat": 32.2240023,
+      "lon": -110.9653659,
+      "posts": [
+        4311,
+        4354
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "dingle",
+      "name": "Dingle",
+      "country": "Ireland",
+      "region": "Europe",
+      "lat": 52.1416650875,
+      "lon": -10.269978081249999,
+      "posts": [
+        1994,
+        3231,
+        4623,
+        7706
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
+    },
+    {
+      "id": "bastia",
+      "name": "Bastia",
+      "country": "France",
+      "region": "Europe",
+      "lat": 42.7026708,
+      "lon": 9.4495821,
+      "posts": [
+        2369
+      ],
+      "kind": "story",
+      "coordinateMethod": "overview centre of sourced venue pins"
     }
   ],
   "globalPosts": [
@@ -592,5 +997,5 @@
     10843,
     11331
   ],
-  "notes": "Editorial prototype mapping from published titles and article text. City/region markers are approximate, not pub addresses. Reader suggestions and culture articles are labelled. Multi-destination posts may occur in more than one place."
+  "notes": "Published article locations, reviewed venue pins and labelled reader suggestions. City signs are overview centres; individual venues retain coordinate sources. Historical articles do not confirm current opening status."
 }

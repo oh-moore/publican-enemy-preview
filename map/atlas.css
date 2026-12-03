@@ -131,3 +131,5 @@ body[data-theme=atlas]{--paper:#fff6e6;--ink:#25324b;--accent:#a13a24;--muted:#6
  .unified-pub-sign .unified-sign-name{display:none}
  .maplibregl-popup.pub-street-popup{max-width:240px!important}
 }
+
+.pub-popup-status{font-size:12px;line-height:1.4;color:var(--map-ink,#173f33);border-left:2px solid currentColor;padding-left:8px;margin:8px 0}

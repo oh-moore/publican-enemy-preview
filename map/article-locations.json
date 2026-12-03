@@ -1,12 +1,13 @@
 {
   "summary": {
+    "reviewedArticles": 88,
     "publicArticles": 88,
-    "articlesWithDestinations": 54,
-    "countries": 33,
-    "destinations": 44,
-    "mappedPubs": 29,
-    "articlesWithPubPins": 17,
-    "reviewCandidates": 580
+    "articlesWithDestinations": 71,
+    "countries": 38,
+    "destinations": 65,
+    "mappedPubs": 178,
+    "articlesWithPubPins": 68,
+    "reviewCandidates": 319
   },
   "articles": [
     {
@@ -15,7 +16,11 @@
       "title": "Stout Of This World -One Man’s Global Search for the Greatest Irish Pubs",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 10843,
@@ -23,7 +28,11 @@
       "title": "WHO IS TIBERIUS FLAHERTY?",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 8848,
@@ -39,7 +48,43 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "osaka-dublin-bay",
+        "osaka-john-ryans-polka"
+      ],
+      "pubNames": [
+        "Dublin Bay",
+        "John Ryan’s Polka"
+      ],
+      "venueRelationships": [
+        {
+          "id": "osaka-dublin-bay",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "osaka-john-ryans-polka",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Pachimon Bar",
+          "city": "Osaka",
+          "country": "Japan",
+          "relationship": "featured-non-irish-bar",
+          "reason": "Identity and address corroborated by first-hand Osaka.com visit and collector directory linking operator Instagram pachimon.wars. Atlas Obscura lists 34.707716,135.508487, but precise point awaits primary/OSM corroboration. Non-Irish featured bar."
+        },
+        {
+          "name": "Irish Curry Nakatsu",
+          "city": "Osaka",
+          "country": "Japan",
+          "relationship": "featured-restaurant",
+          "reason": ""
+        }
+      ]
     },
     {
       "id": 10110,
@@ -55,7 +100,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-o-briens"
+      ],
+      "pubNames": [
+        "O'Briens"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-o-briens",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 8843,
@@ -71,7 +130,50 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "tokyo-an-solas",
+        "tokyo-banshee",
+        "tokyo-shamrock"
+      ],
+      "pubNames": [
+        "An Sólás",
+        "Irish Pub Banshee",
+        "Basement Pub Shamrock"
+      ],
+      "venueRelationships": [
+        {
+          "id": "tokyo-an-solas",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tokyo-banshee",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tokyo-shamrock",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "The Poor Cow",
+          "city": "Tokyo",
+          "country": "Japan",
+          "relationship": "featured-non-irish-bar",
+          "reason": "Music event directory and musician first-hand directions confirm fourth-floor Shimokitazawa bar. Newer directories differ between street number 23 and 24; precise primary/OSM point unresolved. Featured non-Irish rock bar."
+        },
+        {
+          "name": "Tomodachi ga Yatteru Cafe",
+          "city": "Tokyo",
+          "country": "Japan",
+          "relationship": "passing-mention",
+          "reason": "Conceptual cafe mentioned as already gone; not visited and not Irish."
+        }
+      ]
     },
     {
       "id": 8657,
@@ -93,8 +195,78 @@
         "london-moyletts",
         "london-the-fox",
         "london-the-peacock",
-        "london-the-red-bull"
-      ]
+        "london-the-red-bull",
+        "uk-the-whiskey-tumbler",
+        "uk-the-welcome-inn",
+        "uk-the-bricklayers-arms",
+        "uk-the-new-moon"
+      ],
+      "pubNames": [
+        "Archway Tavern",
+        "The Highgate Inn",
+        "Moyletts",
+        "The Fox",
+        "The Peacock",
+        "The Red Bull",
+        "The Whiskey Tumbler",
+        "The Welcome Inn",
+        "The Bricklayers Arms",
+        "The New Moon"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-archway-tavern",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-highgate-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-moyletts",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-fox",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-peacock",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-red-bull",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-whiskey-tumbler",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-welcome-inn",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-bricklayers-arms",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-new-moon",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 8316,
@@ -110,39 +282,1161 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "bergen-the-old-irish-pub",
+        "bergen-oconnors",
+        "bergen-scruffy-murphys",
+        "bergen-finnegans",
+        "bergen-brian-boru"
+      ],
+      "pubNames": [
+        "The Old Irish Pub",
+        "O’Connor’s",
+        "Scruffy Murphy’s",
+        "Finnegans",
+        "Brian Boru"
+      ],
+      "venueRelationships": [
+        {
+          "id": "bergen-the-old-irish-pub",
+          "relationship": "encountered",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergen-oconnors",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergen-scruffy-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergen-finnegans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergen-brian-boru",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Pingvinen",
+          "city": "Bergen",
+          "country": "Norway",
+          "relationship": "featured-restaurant",
+          "reason": "Visited canteen lambstew; pub/restaurant secondary to Irishpub scope."
+        },
+        {
+          "name": "Bryggensloftet",
+          "city": "Bergen",
+          "country": "Norway",
+          "relationship": "featured-restaurant",
+          "reason": "Visited restaurant; spelling normalized from Bryggensloft."
+        },
+        {
+          "name": "Old Irish Pub",
+          "city": "Aarhus",
+          "country": "Denmark",
+          "relationship": "comparison",
+          "reason": "Bergen pub compared with remembered Aarhus branch; not the Bergen visit."
+        }
+      ]
     },
     {
       "id": 7706,
       "slug": "70-greatest-irish-pubs-in-the-world",
       "title": "70 greatest Irish Pubs",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Belgium",
+        "Bulgaria",
+        "Cyprus",
+        "Denmark",
+        "Estonia",
+        "Germany",
+        "Greece",
+        "Indonesia",
+        "Ireland",
+        "Italy",
+        "Malta",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Serbia",
+        "Singapore",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "annascaul",
+          "name": "Annascaul",
+          "kind": "story"
+        },
+        {
+          "id": "galway",
+          "name": "Galway",
+          "kind": "story"
+        },
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "kind": "story"
+        },
+        {
+          "id": "lisbon",
+          "name": "Lisbon",
+          "kind": "story"
+        },
+        {
+          "id": "sofia",
+          "name": "Sofia",
+          "kind": "story"
+        },
+        {
+          "id": "rome",
+          "name": "Rome",
+          "kind": "story"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "kind": "story"
+        },
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "kind": "story"
+        },
+        {
+          "id": "belgrade",
+          "name": "Belgrade",
+          "kind": "story"
+        },
+        {
+          "id": "cologne",
+          "name": "Cologne",
+          "kind": "story"
+        },
+        {
+          "id": "singapore",
+          "name": "Singapore",
+          "kind": "story"
+        },
+        {
+          "id": "jakarta",
+          "name": "Jakarta",
+          "kind": "story"
+        },
+        {
+          "id": "malmo",
+          "name": "Malmö",
+          "kind": "story"
+        },
+        {
+          "id": "athens",
+          "name": "Athens",
+          "kind": "story"
+        },
+        {
+          "id": "bilbao",
+          "name": "Bilbao",
+          "kind": "story"
+        },
+        {
+          "id": "paphos",
+          "name": "Paphos",
+          "kind": "story"
+        },
+        {
+          "id": "cascais",
+          "name": "Cascais",
+          "kind": "story"
+        },
+        {
+          "id": "pefki",
+          "name": "Pefki",
+          "kind": "story"
+        },
+        {
+          "id": "palermo",
+          "name": "Palermo",
+          "kind": "story"
+        },
+        {
+          "id": "st-julians",
+          "name": "St Julian’s",
+          "kind": "story"
+        },
+        {
+          "id": "lugano",
+          "name": "Lugano",
+          "kind": "story"
+        },
+        {
+          "id": "aarhus",
+          "name": "Aarhus",
+          "kind": "story"
+        },
+        {
+          "id": "ponta-delgada",
+          "name": "Ponta Delgada",
+          "kind": "story"
+        },
+        {
+          "id": "bergamo",
+          "name": "Bergamo",
+          "kind": "story"
+        },
+        {
+          "id": "milan",
+          "name": "Milan",
+          "kind": "story"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "kind": "story"
+        },
+        {
+          "id": "bath",
+          "name": "Bath",
+          "kind": "story"
+        },
+        {
+          "id": "fenit",
+          "name": "Fenit",
+          "kind": "story"
+        },
+        {
+          "id": "dublin",
+          "name": "Dublin",
+          "kind": "story"
+        },
+        {
+          "id": "austin",
+          "name": "Austin",
+          "kind": "story"
+        },
+        {
+          "id": "los-angeles",
+          "name": "Los Angeles",
+          "kind": "story"
+        },
+        {
+          "id": "kuta",
+          "name": "Kuta",
+          "kind": "story"
+        },
+        {
+          "id": "rancho-mirage",
+          "name": "Rancho Mirage",
+          "kind": "story"
+        },
+        {
+          "id": "dingle",
+          "name": "Dingle",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "south-pole-inn",
+        "blythe-hill-tavern",
+        "the-corkonian",
+        "london-the-college-arms",
+        "london-the-flo-r-n",
+        "london-the-tipperary",
+        "london-the-auld-shillelagh",
+        "london-nancy-spains",
+        "london-ramble-inn",
+        "london-brendan-the-navigator",
+        "london-the-faltering-fullback",
+        "krakow-duffys-irish-bar",
+        "paphos-oneills-irish-bar-and-grill",
+        "tallinn-mad-murphys",
+        "lisbon-ogilins",
+        "cascais-oluains",
+        "sofia-jj-murphys",
+        "rome-scholars-lounge",
+        "rome-shamrock-bar",
+        "rome-fiddlers-elbow",
+        "bologna-cluricaune",
+        "bologna-celtic-druid",
+        "amsterdam-mulligans",
+        "belgrade-the-three-carrots",
+        "pefki-pefki-irish-pub",
+        "palermo-minas-tirith",
+        "st-julians-the-dubliner",
+        "malmo-fagans",
+        "athens-james-joyce",
+        "bilbao-wicklow-arms",
+        "lugano-trinity-irish-pub",
+        "aarhus-tir-na-nog",
+        "ponta-delgada-ned-kellys",
+        "bergamo-the-tucans",
+        "milan-pogue-mahones",
+        "ghent-patrick-foleys",
+        "uk-the-shepherd-and-flock",
+        "uk-mc-and-sons-vauxhall",
+        "uk-the-cock-tavern",
+        "uk-the-toucan",
+        "uk-the-whiskey-tumbler",
+        "uk-the-bricklayers-arms",
+        "uk-the-army-and-navy",
+        "uk-feeneys",
+        "uk-the-sheephaven-bay",
+        "uk-mannion-s",
+        "uk-flan-o-brien-s",
+        "uk-wb-yeats",
+        "uk-mc-and-sons-borough",
+        "uk-skehan-s",
+        "uk-the-dog-and-bell",
+        "galway-tigh-neachtain",
+        "fenit-the-west-end",
+        "dublin-john-kavanagh-the-gravediggers",
+        "galway-the-crane-bar",
+        "singapore-molly-malones",
+        "austin-kellys",
+        "los-angeles-molly-malones",
+        "kuta-gracie-kellys",
+        "rancho-mirage-ocaines",
+        "london-kk-mccools",
+        "london-the-raglan",
+        "london-howl-at-the-moon",
+        "galway-freeney-s",
+        "dingle-foxy-john-s",
+        "dingle-dick-mack-s",
+        "dublin-grogan-s",
+        "dublin-kehoe-s",
+        "jakarta-molly-malones",
+        "london-angies-westbourne-park"
+      ],
+      "pubNames": [
+        "South Pole Inn",
+        "Blythe Hill Tavern",
+        "The Corkonian",
+        "The College Arms",
+        "The Floírín",
+        "The Tipperary",
+        "The Auld Shillelagh",
+        "Nancy Spains",
+        "Ramble Inn",
+        "Brendan The Navigator",
+        "The Faltering Fullback",
+        "Duffy’s Irish Bar",
+        "O’Neill’s Irish Bar and Grill",
+        "Mad Murphy’s",
+        "O’Gilin’s",
+        "O’Luain’s",
+        "JJ Murphy’s",
+        "Scholars Lounge",
+        "Shamrock Bar",
+        "Fiddler’s Elbow",
+        "Cluricaune",
+        "Celtic Druid",
+        "Mulligans",
+        "The Three Carrots",
+        "Pefki Irish Pub",
+        "Minas Tirith",
+        "The Dubliner",
+        "Fagans",
+        "James Joyce",
+        "Wicklow Arms",
+        "Trinity Irish Pub",
+        "Tir na nÓg",
+        "Ned Kelly’s",
+        "The Tucans",
+        "Pogue Mahone’s",
+        "Patrick Foley’s",
+        "The Shepherd and Flock",
+        "Mc and Sons",
+        "The Cock Tavern",
+        "The Toucan",
+        "The Whiskey Tumbler",
+        "The Bricklayers Arms",
+        "The Army and Navy",
+        "Feeneys",
+        "The Sheephaven Bay",
+        "Mannion's",
+        "Flan O'Brien's",
+        "WB Yeats",
+        "Mc and Sons",
+        "Skehan's",
+        "The Dog and Bell",
+        "Tigh Neachtain",
+        "The West End",
+        "John Kavanagh The Gravediggers",
+        "The Crane Bar",
+        "Molly Malone’s",
+        "Kelly’s Irish Pub",
+        "Molly Malone’s",
+        "Gracie Kelly's Irish Pub",
+        "O’Caine’s Irish Pub",
+        "KK McCools",
+        "The Raglan",
+        "Howl at the Moon",
+        "Freeney’s",
+        "Foxy John’s",
+        "Dick Mack’s",
+        "Grogan’s",
+        "Kehoe’s",
+        "Molly Malone’s",
+        "Angie’s Free House"
+      ],
+      "venueRelationships": [
+        {
+          "id": "south-pole-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "blythe-hill-tavern",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "the-corkonian",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-college-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-flo-r-n",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-tipperary",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-auld-shillelagh",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-nancy-spains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-ramble-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-brendan-the-navigator",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-faltering-fullback",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "paphos-oneills-irish-bar-and-grill",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-mad-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-ogilins",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cascais-oluains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-scholars-lounge",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-shamrock-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-cluricaune",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-mulligans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-the-three-carrots",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "pefki-pefki-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "palermo-minas-tirith",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "st-julians-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "malmo-fagans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "athens-james-joyce",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bilbao-wicklow-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lugano-trinity-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "aarhus-tir-na-nog",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ponta-delgada-ned-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergamo-the-tucans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "milan-pogue-mahones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ghent-patrick-foleys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-shepherd-and-flock",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-vauxhall",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-cock-tavern",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-toucan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-whiskey-tumbler",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-bricklayers-arms",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-army-and-navy",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-feeneys",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-sheephaven-bay",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mannion-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-flan-o-brien-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-wb-yeats",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-borough",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-skehan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-dog-and-bell",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-tigh-neachtain",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "fenit-the-west-end",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dublin-john-kavanagh-the-gravediggers",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-the-crane-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "singapore-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "austin-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "los-angeles-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "kuta-gracie-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rancho-mirage-ocaines",
+          "relationship": "featured-visit",
+          "status": "closed"
+        },
+        {
+          "id": "london-kk-mccools",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-raglan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-howl-at-the-moon",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-freeney-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-foxy-john-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-dick-mack-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dublin-grogan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dublin-kehoe-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "jakarta-molly-malones",
+          "relationship": "featured-visit",
+          "status": "closed"
+        },
+        {
+          "id": "london-angies-westbourne-park",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Betty’s Bar",
+          "city": "Tralee",
+          "country": "Ireland",
+          "relationship": "featured",
+          "reason": "Revenue confirms101StrandStreet Tralee V92P827; exact venue coordinates pending"
+        },
+        {
+          "name": "Jameson’s Irish Pub",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        },
+        {
+          "name": "Rock & Reilly’s",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        },
+        {
+          "name": "Bubbles O’Leary’s",
+          "city": "Kampala",
+          "country": "Uganda",
+          "relationship": "passing-mention",
+          "reason": "Kampala identity established but two OSMpoints exist (AcaciaAvenue andKampalaRoad); current/history distinction unresolved. Passing comparison only."
+        }
+      ]
     },
     {
       "id": 6762,
       "slug": "irish-pub-of-the-year-2025",
       "title": "Irish Pub Of The Year 2025!",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Estonia",
+        "Ireland",
+        "Italy",
+        "Slovenia",
+        "Switzerland",
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "annascaul",
+          "name": "Annascaul",
+          "kind": "story"
+        },
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "kind": "story"
+        },
+        {
+          "id": "lugano",
+          "name": "Lugano",
+          "kind": "story"
+        },
+        {
+          "id": "bergamo",
+          "name": "Bergamo",
+          "kind": "story"
+        },
+        {
+          "id": "milan",
+          "name": "Milan",
+          "kind": "story"
+        },
+        {
+          "id": "ljubljana",
+          "name": "Ljubljana",
+          "kind": "story"
+        },
+        {
+          "id": "trieste",
+          "name": "Trieste",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "south-pole-inn",
+        "blythe-hill-tavern",
+        "london-brendan-the-navigator",
+        "tallinn-mad-murphys",
+        "tallinn-valli-baar",
+        "lugano-trinity-irish-pub",
+        "bergamo-the-tucans",
+        "milan-pogue-mahones",
+        "ljubljana-harats",
+        "trieste-murphys-meeting-point",
+        "uk-the-dog-and-bell",
+        "london-howl-at-the-moon",
+        "london-the-twelve-pins",
+        "london-mcgoverns",
+        "london-the-kings-head"
+      ],
+      "pubNames": [
+        "South Pole Inn",
+        "Blythe Hill Tavern",
+        "Brendan The Navigator",
+        "Mad Murphy’s",
+        "Valli Baar",
+        "Trinity Irish Pub",
+        "The Tucans",
+        "Pogue Mahone’s",
+        "Harat’s",
+        "Murphy’s Meeting Point",
+        "The Dog and Bell",
+        "Howl at the Moon",
+        "The Twelve Pins",
+        "McGoverns",
+        "The Kings Head"
+      ],
+      "venueRelationships": [
+        {
+          "id": "south-pole-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "blythe-hill-tavern",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-brendan-the-navigator",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-mad-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-valli-baar",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lugano-trinity-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergamo-the-tucans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "milan-pogue-mahones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ljubljana-harats",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "trieste-murphys-meeting-point",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-dog-and-bell",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-howl-at-the-moon",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-twelve-pins",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-mcgoverns",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-kings-head",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Tir Na Nog",
+          "city": "Wandstead (article spelling)",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "Article says Wandstead/Wanstead but author-map and FSA identify107GarrattLane Wandsworth, acrossLondon. Possibleauthor typo; requireconfirmation, not silentrelocation."
+        },
+        {
+          "name": "O’Neills",
+          "city": "Central London",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "Multiple chainbranches, exactbranch not stated."
+        },
+        {
+          "name": "The Railway Tavern",
+          "city": "South Tottenham",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "Name/locality insufficient to equatewithStationHouse. HistoricalRailwayTavern68WestGreenRoad was WestGreenTavern; StationHouse was DutchHouse. Preserveambiguity."
+        },
+        {
+          "name": "Angies — second branch",
+          "city": "London unspecified",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "Rollcall explicitly saysAngies x2; WestbournePark isverified, secondbranch notidentified. Harlesden/Willesden plausible but notestablished."
+        }
+      ]
     },
     {
       "id": 6639,
       "slug": "pint-of-the-year-2025",
       "title": "Pint Of The Year 2025",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Estonia",
+        "Italy",
+        "Slovenia",
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "kind": "story"
+        },
+        {
+          "id": "bergamo",
+          "name": "Bergamo",
+          "kind": "story"
+        },
+        {
+          "id": "ljubljana",
+          "name": "Ljubljana",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "london-the-college-arms",
+        "london-nancy-spains",
+        "london-the-shanakee",
+        "tallinn-valli-baar",
+        "bergamo-the-tucans",
+        "ljubljana-harats",
+        "uk-dicey-riley-s",
+        "uk-philomena-s",
+        "uk-wb-yeats",
+        "london-the-raglan",
+        "london-the-little-crown"
+      ],
+      "pubNames": [
+        "The College Arms",
+        "Nancy Spains",
+        "The Shanakee",
+        "Valli Baar",
+        "The Tucans",
+        "Harat’s",
+        "Dicey Riley's",
+        "Philomena's",
+        "WB Yeats",
+        "The Raglan",
+        "The Little Crown"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-college-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-nancy-spains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-shanakee",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-valli-baar",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bergamo-the-tucans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ljubljana-harats",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-dicey-riley-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-philomena-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-wb-yeats",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-raglan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-little-crown",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 6570,
       "slug": "irish-pub-top-10-must-try-pub-grub-2025",
       "title": "Publicanenemy Irish Pub Grub Top 10 of 2025",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Ireland"
+      ],
+      "destinations": [
+        {
+          "id": "dublin",
+          "name": "Dublin",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "dublin-john-kavanagh-the-gravediggers"
+      ],
+      "pubNames": [
+        "John Kavanagh The Gravediggers"
+      ],
+      "venueRelationships": [
+        {
+          "id": "dublin-john-kavanagh-the-gravediggers",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Mc & Sons — branch unspecified",
+          "city": "London",
+          "country": "United Kingdom",
+          "relationship": "featured",
+          "reason": "Annual references do not identify the branch; do not attach to every location."
+        }
+      ]
     },
     {
       "id": 6550,
@@ -162,8 +1456,73 @@
         "london-nancy-spains",
         "london-the-old-dispensary",
         "london-the-shanakee",
-        "london-the-old-eagle"
-      ]
+        "london-the-old-eagle",
+        "uk-biddy-mulligans",
+        "uk-the-parish-bar",
+        "uk-ye-old-white-horse",
+        "uk-maggie-s-bar",
+        "uk-the-army-and-navy"
+      ],
+      "pubNames": [
+        "Nancy Spains",
+        "The Old Dispensary",
+        "The Shanakee",
+        "The Old Eagle",
+        "Biddy Mulligans",
+        "The Parish Bar",
+        "Ye Old White Horse",
+        "Maggie's Bar",
+        "The Army and Navy"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-nancy-spains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-old-dispensary",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-shanakee",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-old-eagle",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-biddy-mulligans",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-parish-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-ye-old-white-horse",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-maggie-s-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-army-and-navy",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 6408,
@@ -179,7 +1538,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-biddy-mulligans"
+      ],
+      "pubNames": [
+        "Biddy Mulligans"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-biddy-mulligans",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5909,
@@ -197,7 +1570,19 @@
       ],
       "pubs": [
         "south-pole-inn"
-      ]
+      ],
+      "pubNames": [
+        "South Pole Inn"
+      ],
+      "venueRelationships": [
+        {
+          "id": "south-pole-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5834,
@@ -217,8 +1602,80 @@
         "london-ramble-inn",
         "london-the-lamb",
         "london-the-ship",
-        "london-brendan-the-navigator"
-      ]
+        "london-brendan-the-navigator",
+        "uk-dicey-riley-s",
+        "uk-molly-mcs",
+        "uk-the-marquis-of-granby",
+        "london-the-dog",
+        "london-the-crown-and-half-crown",
+        "london-angies-westbourne-park"
+      ],
+      "pubNames": [
+        "Ramble Inn",
+        "The Lamb",
+        "The Ship",
+        "Brendan The Navigator",
+        "Dicey Riley's",
+        "Molly Mc’s",
+        "The Marquis of Granby",
+        "The Dog",
+        "The Crown and Half Crown",
+        "Angie’s Free House"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-ramble-inn",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-lamb",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-ship",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-brendan-the-navigator",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-dicey-riley-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-molly-mcs",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-marquis-of-granby",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-dog",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-crown-and-half-crown",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-angies-westbourne-park",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5783,
@@ -235,9 +1692,69 @@
         }
       ],
       "pubs": [
-        "london-the-auld-shillelagh",
-        "london-the-faltering-fullback"
-      ]
+        "london-the-faltering-fullback",
+        "uk-the-station-house",
+        "uk-the-boot",
+        "uk-philomena-s",
+        "uk-the-rising-sun",
+        "london-the-wheatsheaf",
+        "london-annie-s-freehouse",
+        "london-ryan-s-bar"
+      ],
+      "pubNames": [
+        "The Faltering Fullback",
+        "The Station House",
+        "The Boot",
+        "Philomena's",
+        "The Rising Sun",
+        "The Wheatsheaf",
+        "Annie’s Freehouse",
+        "Ryan’s Bar"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-faltering-fullback",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-station-house",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-boot",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-philomena-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-rising-sun",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-wheatsheaf",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-annie-s-freehouse",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-ryan-s-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5715,
@@ -245,7 +1762,11 @@
       "title": "Media Media!",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5629,
@@ -262,8 +1783,20 @@
         }
       ],
       "pubs": [
-        "london-the-auld-shillelagh"
-      ]
+        "uk-the-station-house"
+      ],
+      "pubNames": [
+        "The Station House"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-the-station-house",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 5297,
@@ -281,15 +1814,584 @@
       ],
       "pubs": [
         "london-the-college-arms"
-      ]
+      ],
+      "pubNames": [
+        "The College Arms"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-college-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4623,
       "slug": "50greatestirishpubs",
       "title": "50greatestirishpubs",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Belgium",
+        "Bulgaria",
+        "Cyprus",
+        "Estonia",
+        "Germany",
+        "Greece",
+        "Indonesia",
+        "Ireland",
+        "Italy",
+        "Malta",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Serbia",
+        "Singapore",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "galway",
+          "name": "Galway",
+          "kind": "story"
+        },
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "kind": "story"
+        },
+        {
+          "id": "lisbon",
+          "name": "Lisbon",
+          "kind": "story"
+        },
+        {
+          "id": "sofia",
+          "name": "Sofia",
+          "kind": "story"
+        },
+        {
+          "id": "rome",
+          "name": "Rome",
+          "kind": "story"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "kind": "story"
+        },
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "kind": "story"
+        },
+        {
+          "id": "belgrade",
+          "name": "Belgrade",
+          "kind": "story"
+        },
+        {
+          "id": "cologne",
+          "name": "Cologne",
+          "kind": "story"
+        },
+        {
+          "id": "singapore",
+          "name": "Singapore",
+          "kind": "story"
+        },
+        {
+          "id": "jakarta",
+          "name": "Jakarta",
+          "kind": "story"
+        },
+        {
+          "id": "malmo",
+          "name": "Malmö",
+          "kind": "story"
+        },
+        {
+          "id": "athens",
+          "name": "Athens",
+          "kind": "story"
+        },
+        {
+          "id": "bilbao",
+          "name": "Bilbao",
+          "kind": "story"
+        },
+        {
+          "id": "paphos",
+          "name": "Paphos",
+          "kind": "story"
+        },
+        {
+          "id": "cascais",
+          "name": "Cascais",
+          "kind": "story"
+        },
+        {
+          "id": "pefki",
+          "name": "Pefki",
+          "kind": "story"
+        },
+        {
+          "id": "palermo",
+          "name": "Palermo",
+          "kind": "story"
+        },
+        {
+          "id": "st-julians",
+          "name": "St Julian’s",
+          "kind": "story"
+        },
+        {
+          "id": "ponta-delgada",
+          "name": "Ponta Delgada",
+          "kind": "story"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "kind": "story"
+        },
+        {
+          "id": "bath",
+          "name": "Bath",
+          "kind": "story"
+        },
+        {
+          "id": "fenit",
+          "name": "Fenit",
+          "kind": "story"
+        },
+        {
+          "id": "austin",
+          "name": "Austin",
+          "kind": "story"
+        },
+        {
+          "id": "los-angeles",
+          "name": "Los Angeles",
+          "kind": "story"
+        },
+        {
+          "id": "kuta",
+          "name": "Kuta",
+          "kind": "story"
+        },
+        {
+          "id": "rancho-mirage",
+          "name": "Rancho Mirage",
+          "kind": "story"
+        },
+        {
+          "id": "dingle",
+          "name": "Dingle",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "blythe-hill-tavern",
+        "the-corkonian",
+        "london-the-flo-r-n",
+        "london-the-tipperary",
+        "london-the-auld-shillelagh",
+        "krakow-duffys-irish-bar",
+        "paphos-oneills-irish-bar-and-grill",
+        "tallinn-mad-murphys",
+        "lisbon-ogilins",
+        "cascais-oluains",
+        "sofia-jj-murphys",
+        "rome-scholars-lounge",
+        "rome-shamrock-bar",
+        "rome-fiddlers-elbow",
+        "bologna-cluricaune",
+        "bologna-celtic-druid",
+        "amsterdam-mulligans",
+        "belgrade-the-three-carrots",
+        "pefki-pefki-irish-pub",
+        "palermo-minas-tirith",
+        "st-julians-the-dubliner",
+        "malmo-fagans",
+        "athens-james-joyce",
+        "bilbao-wicklow-arms",
+        "ponta-delgada-ned-kellys",
+        "ghent-patrick-foleys",
+        "uk-the-shepherd-and-flock",
+        "uk-mc-and-sons-vauxhall",
+        "uk-the-cock-tavern",
+        "uk-the-toucan",
+        "uk-feeneys",
+        "uk-the-sheephaven-bay",
+        "uk-mannion-s",
+        "uk-flan-o-brien-s",
+        "uk-wb-yeats",
+        "uk-mc-and-sons-borough",
+        "uk-skehan-s",
+        "uk-the-dog-and-bell",
+        "galway-tigh-neachtain",
+        "fenit-the-west-end",
+        "galway-the-crane-bar",
+        "singapore-molly-malones",
+        "austin-kellys",
+        "los-angeles-molly-malones",
+        "kuta-gracie-kellys",
+        "rancho-mirage-ocaines",
+        "london-kk-mccools",
+        "galway-freeney-s",
+        "dingle-foxy-john-s",
+        "dingle-dick-mack-s",
+        "jakarta-molly-malones"
+      ],
+      "pubNames": [
+        "Blythe Hill Tavern",
+        "The Corkonian",
+        "The Floírín",
+        "The Tipperary",
+        "The Auld Shillelagh",
+        "Duffy’s Irish Bar",
+        "O’Neill’s Irish Bar and Grill",
+        "Mad Murphy’s",
+        "O’Gilin’s",
+        "O’Luain’s",
+        "JJ Murphy’s",
+        "Scholars Lounge",
+        "Shamrock Bar",
+        "Fiddler’s Elbow",
+        "Cluricaune",
+        "Celtic Druid",
+        "Mulligans",
+        "The Three Carrots",
+        "Pefki Irish Pub",
+        "Minas Tirith",
+        "The Dubliner",
+        "Fagans",
+        "James Joyce",
+        "Wicklow Arms",
+        "Ned Kelly’s",
+        "Patrick Foley’s",
+        "The Shepherd and Flock",
+        "Mc and Sons",
+        "The Cock Tavern",
+        "The Toucan",
+        "Feeneys",
+        "The Sheephaven Bay",
+        "Mannion's",
+        "Flan O'Brien's",
+        "WB Yeats",
+        "Mc and Sons",
+        "Skehan's",
+        "The Dog and Bell",
+        "Tigh Neachtain",
+        "The West End",
+        "The Crane Bar",
+        "Molly Malone’s",
+        "Kelly’s Irish Pub",
+        "Molly Malone’s",
+        "Gracie Kelly's Irish Pub",
+        "O’Caine’s Irish Pub",
+        "KK McCools",
+        "Freeney’s",
+        "Foxy John’s",
+        "Dick Mack’s",
+        "Molly Malone’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "blythe-hill-tavern",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "the-corkonian",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-flo-r-n",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-tipperary",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-auld-shillelagh",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "paphos-oneills-irish-bar-and-grill",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-mad-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-ogilins",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cascais-oluains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-scholars-lounge",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-shamrock-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-cluricaune",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-mulligans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-the-three-carrots",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "pefki-pefki-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "palermo-minas-tirith",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "st-julians-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "malmo-fagans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "athens-james-joyce",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bilbao-wicklow-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ponta-delgada-ned-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ghent-patrick-foleys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-shepherd-and-flock",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-vauxhall",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-cock-tavern",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-toucan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-feeneys",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-sheephaven-bay",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mannion-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-flan-o-brien-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-wb-yeats",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-borough",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-skehan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-dog-and-bell",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-tigh-neachtain",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "fenit-the-west-end",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-the-crane-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "singapore-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "austin-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "los-angeles-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "kuta-gracie-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rancho-mirage-ocaines",
+          "relationship": "featured-visit",
+          "status": "closed"
+        },
+        {
+          "id": "london-kk-mccools",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-freeney-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-foxy-john-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-dick-mack-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "jakarta-molly-malones",
+          "relationship": "featured-visit",
+          "status": "closed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Jameson’s Irish Pub",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        },
+        {
+          "name": "Rock & Reilly’s",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        },
+        {
+          "name": "Bubbles O’Leary’s",
+          "city": "Kampala",
+          "country": "Uganda",
+          "relationship": "passing-mention",
+          "reason": "Kampala identity established but two OSMpoints exist (AcaciaAvenue andKampalaRoad); current/history distinction unresolved. Passing comparison only."
+        }
+      ]
     },
     {
       "id": 4585,
@@ -307,7 +2409,19 @@
       ],
       "pubs": [
         "blythe-hill-tavern"
-      ]
+      ],
+      "pubNames": [
+        "Blythe Hill Tavern"
+      ],
+      "venueRelationships": [
+        {
+          "id": "blythe-hill-tavern",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4515,
@@ -323,31 +2437,427 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "tallinn-shamrock-karaoke-bar",
+        "tallinn-mad-murphys",
+        "tallinn-kennedys",
+        "tallinn-the-dubliner",
+        "tallinn-valli-baar"
+      ],
+      "pubNames": [
+        "Shamrock Karaoke Bar",
+        "Mad Murphy’s",
+        "Kennedy’s",
+        "The Dubliner",
+        "Valli Baar"
+      ],
+      "venueRelationships": [
+        {
+          "id": "tallinn-shamrock-karaoke-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-mad-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-kennedys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tallinn-valli-baar",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Olde Hansa",
+          "city": "Tallinn",
+          "country": "Estonia",
+          "relationship": "featured-restaurant",
+          "reason": "Visited medieval restaurant, not Irish pub."
+        },
+        {
+          "name": "Depeche Mode Bar",
+          "city": "Tallinn",
+          "country": "Estonia",
+          "relationship": "brief-recommendation",
+          "reason": "Brief favourable comparison, not a narrated visit."
+        },
+        {
+          "name": "Irish pub associated with two Wildes statue (unnamed)",
+          "city": "Tartu",
+          "country": "Estonia",
+          "relationship": "historical-context",
+          "reason": "Origin of Wilde/Vilde statue; no visit."
+        }
+      ]
     },
     {
       "id": 4354,
       "slug": "irishpuboftheyear2024",
       "title": "IRISH PUB OF THE YEAR 2024! The Publican Enemy End of Year Pub Awards – The P.E.E.Y.P.A’S",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Ireland",
+        "Portugal",
+        "United Kingdom",
+        "United States"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "galway",
+          "name": "Galway",
+          "kind": "story"
+        },
+        {
+          "id": "lisbon",
+          "name": "Lisbon",
+          "kind": "story"
+        },
+        {
+          "id": "cascais",
+          "name": "Cascais",
+          "kind": "story"
+        },
+        {
+          "id": "austin",
+          "name": "Austin",
+          "kind": "story"
+        },
+        {
+          "id": "los-angeles",
+          "name": "Los Angeles",
+          "kind": "story"
+        },
+        {
+          "id": "rancho-mirage",
+          "name": "Rancho Mirage",
+          "kind": "story"
+        },
+        {
+          "id": "tucson",
+          "name": "Tucson",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "london-the-tipperary",
+        "lisbon-ogilins",
+        "cascais-oluains",
+        "uk-the-shepherd-and-flock",
+        "uk-the-sheephaven-bay",
+        "galway-tigh-neachtain",
+        "austin-kellys",
+        "los-angeles-molly-malones",
+        "rancho-mirage-ocaines",
+        "tucson-the-shanty",
+        "london-kk-mccools",
+        "london-the-twelve-pins",
+        "london-quinns",
+        "london-pj-o-connors",
+        "london-nancy-spain-s-shoreditch",
+        "london-dublin-castle",
+        "london-gibneys"
+      ],
+      "pubNames": [
+        "The Tipperary",
+        "O’Gilin’s",
+        "O’Luain’s",
+        "The Shepherd and Flock",
+        "The Sheephaven Bay",
+        "Tigh Neachtain",
+        "Kelly’s Irish Pub",
+        "Molly Malone’s",
+        "O’Caine’s Irish Pub",
+        "The Shanty",
+        "KK McCools",
+        "The Twelve Pins",
+        "Quinns",
+        "PJ O’Connors",
+        "Nancy Spain’s — Shoreditch",
+        "The Dublin Castle",
+        "Gibney’s London"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-tipperary",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-ogilins",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cascais-oluains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-shepherd-and-flock",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-sheephaven-bay",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-tigh-neachtain",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "austin-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "los-angeles-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rancho-mirage-ocaines",
+          "relationship": "featured-visit",
+          "status": "closed"
+        },
+        {
+          "id": "tucson-the-shanty",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-kk-mccools",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-twelve-pins",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-quinns",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-pj-o-connors",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-nancy-spain-s-shoreditch",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-dublin-castle",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-gibneys",
+          "relationship": "visited-rollcall",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Hogan’s",
+          "city": "Vauxhall",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "No matchingprimaryvenue inVauxhall found. Author-mapNolan’s is a differentname; do not assume typo."
+        },
+        {
+          "name": "Freenys",
+          "city": "London (annual rollcall)",
+          "country": "United Kingdom",
+          "relationship": "visited-rollcall",
+          "reason": "PossibleFeeney’s spelling but exactbranch not specified; separatefromGalwayFreeneys earlierin sameparagraph."
+        },
+        {
+          "name": "Jameson’s Irish Pub",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        },
+        {
+          "name": "Rock & Reilly’s",
+          "city": "Los Angeles",
+          "country": "United States",
+          "relationship": "passing-mention",
+          "reason": "Local friends’ comparison; author chooses Molly Malone’s instead. Do not imply visited."
+        }
+      ]
     },
     {
       "id": 4311,
       "slug": "pintoftheyear2024",
       "title": "PINT OF THE YEAR 2024! It’s the Publican Enemy End of Year Pub Awards – the P.E.E.Y.P.A’S",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Portugal",
+        "United Kingdom",
+        "United States"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "cascais",
+          "name": "Cascais",
+          "kind": "story"
+        },
+        {
+          "id": "austin",
+          "name": "Austin",
+          "kind": "story"
+        },
+        {
+          "id": "tucson",
+          "name": "Tucson",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "london-the-flo-r-n",
+        "cascais-oluains",
+        "uk-the-crown-and-cushion",
+        "uk-mc-and-sons-vauxhall",
+        "uk-the-cock-tavern",
+        "uk-feeneys",
+        "austin-kellys",
+        "tucson-the-shanty",
+        "london-the-pineapple",
+        "london-the-hope-fitzrovia",
+        "london-the-dolphin"
+      ],
+      "pubNames": [
+        "The Floírín",
+        "O’Luain’s",
+        "The Crown and Cushion",
+        "Mc and Sons",
+        "The Cock Tavern",
+        "Feeneys",
+        "Kelly’s Irish Pub",
+        "The Shanty",
+        "The Pineapple",
+        "The Hope Fitzrovia",
+        "The Dolphin"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-flo-r-n",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cascais-oluains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-crown-and-cushion",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-vauxhall",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-cock-tavern",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-feeneys",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "austin-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "tucson-the-shanty",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-pineapple",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-hope-fitzrovia",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-dolphin",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4232,
       "slug": "top-10-unforgettable-pub-foods-of-2024",
       "title": "Top 10 Unforgettable Pub Foods of 2024; it’s the Publican Enemy Awards- Best Pub Snack!",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "london-the-cow"
+      ],
+      "pubNames": [
+        "The Cow"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-cow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4294,
@@ -363,7 +2873,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-the-shepherd-and-flock"
+      ],
+      "pubNames": [
+        "The Shepherd and Flock"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-the-shepherd-and-flock",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4271,
@@ -371,7 +2895,11 @@
       "title": "PUBLICAN ENEMY PLAYLIST 2024- THE TOP TUNES",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4209,
@@ -389,7 +2917,19 @@
       ],
       "pubs": [
         "sir-colin-campbell"
-      ]
+      ],
+      "pubNames": [
+        "Sir Colin Campbell"
+      ],
+      "venueRelationships": [
+        {
+          "id": "sir-colin-campbell",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4192,
@@ -397,7 +2937,11 @@
       "title": "Daily Mail inteview: The Ultimate Guide to Irish Pubs Worldwide",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4074,
@@ -415,7 +2959,19 @@
       ],
       "pubs": [
         "london-jono-s"
-      ]
+      ],
+      "pubNames": [
+        "Jono's"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-jono-s",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 4009,
@@ -429,9 +2985,64 @@
           "id": "lisbon",
           "name": "Lisbon",
           "kind": "story"
+        },
+        {
+          "id": "cascais",
+          "name": "Cascais",
+          "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "lisbon-ogilins",
+        "lisbon-the-corner-house",
+        "lisbon-cheers-irish-pub",
+        "cascais-oluains",
+        "lisbon-the-meeting-point"
+      ],
+      "pubNames": [
+        "O’Gilin’s",
+        "The Corner House",
+        "Cheers Irish Pub",
+        "O’Luain’s",
+        "The Meeting Point"
+      ],
+      "venueRelationships": [
+        {
+          "id": "lisbon-ogilins",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-the-corner-house",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-cheers-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cascais-oluains",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lisbon-the-meeting-point",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "The Corner House night-market stall",
+          "city": "Lisbon",
+          "country": "Portugal",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        }
+      ]
     },
     {
       "id": 3996,
@@ -447,7 +3058,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "london-kk-mccools"
+      ],
+      "pubNames": [
+        "KK McCools"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-kk-mccools",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3982,
@@ -463,7 +3088,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-the-crown-and-cushion"
+      ],
+      "pubNames": [
+        "The Crown and Cushion"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-the-crown-and-cushion",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3968,
@@ -479,7 +3118,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-molly-blooms"
+      ],
+      "pubNames": [
+        "Molly Bloom’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-molly-blooms",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3949,
@@ -497,7 +3150,19 @@
       ],
       "pubs": [
         "london-mccafferty-s-bar"
-      ]
+      ],
+      "pubNames": [
+        "McCafferty's Bar"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-mccafferty-s-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3926,
@@ -515,7 +3180,19 @@
       ],
       "pubs": [
         "london-homeboy-bar"
-      ]
+      ],
+      "pubNames": [
+        "Homeboy Bar"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-homeboy-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3909,
@@ -531,7 +3208,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-the-hercules"
+      ],
+      "pubNames": [
+        "The Hercules"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-the-hercules",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3893,
@@ -547,7 +3238,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-mc-and-sons-vauxhall"
+      ],
+      "pubNames": [
+        "Mc and Sons"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-mc-and-sons-vauxhall",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3522,
@@ -565,7 +3270,19 @@
       ],
       "pubs": [
         "london-the-cow"
-      ]
+      ],
+      "pubNames": [
+        "The Cow"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-cow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3484,
@@ -583,7 +3300,19 @@
       ],
       "pubs": [
         "london-the-flo-r-n"
-      ]
+      ],
+      "pubNames": [
+        "The Floírín"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-flo-r-n",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3463,
@@ -599,7 +3328,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-the-cock-tavern"
+      ],
+      "pubNames": [
+        "The Cock Tavern"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-the-cock-tavern",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3425,
@@ -617,15 +3360,401 @@
       ],
       "pubs": [
         "london-the-tipperary"
-      ]
+      ],
+      "pubNames": [
+        "The Tipperary"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-tipperary",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3231,
       "slug": "the-33-greatest-irish-pubs-in-the-world",
       "title": "the 33 greatest irish pubs in the world",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Belgium",
+        "Bulgaria",
+        "Germany",
+        "Greece",
+        "Indonesia",
+        "Ireland",
+        "Italy",
+        "Malta",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Serbia",
+        "Singapore",
+        "Spain",
+        "Sweden",
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "galway",
+          "name": "Galway",
+          "kind": "story"
+        },
+        {
+          "id": "sofia",
+          "name": "Sofia",
+          "kind": "story"
+        },
+        {
+          "id": "rome",
+          "name": "Rome",
+          "kind": "story"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "kind": "story"
+        },
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "kind": "story"
+        },
+        {
+          "id": "belgrade",
+          "name": "Belgrade",
+          "kind": "story"
+        },
+        {
+          "id": "cologne",
+          "name": "Cologne",
+          "kind": "story"
+        },
+        {
+          "id": "singapore",
+          "name": "Singapore",
+          "kind": "story"
+        },
+        {
+          "id": "jakarta",
+          "name": "Jakarta",
+          "kind": "story"
+        },
+        {
+          "id": "malmo",
+          "name": "Malmö",
+          "kind": "story"
+        },
+        {
+          "id": "athens",
+          "name": "Athens",
+          "kind": "story"
+        },
+        {
+          "id": "bilbao",
+          "name": "Bilbao",
+          "kind": "story"
+        },
+        {
+          "id": "palermo",
+          "name": "Palermo",
+          "kind": "story"
+        },
+        {
+          "id": "st-julians",
+          "name": "St Julian’s",
+          "kind": "story"
+        },
+        {
+          "id": "ponta-delgada",
+          "name": "Ponta Delgada",
+          "kind": "story"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "kind": "story"
+        },
+        {
+          "id": "bath",
+          "name": "Bath",
+          "kind": "story"
+        },
+        {
+          "id": "fenit",
+          "name": "Fenit",
+          "kind": "story"
+        },
+        {
+          "id": "kuta",
+          "name": "Kuta",
+          "kind": "story"
+        },
+        {
+          "id": "dingle",
+          "name": "Dingle",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "the-corkonian",
+        "london-the-auld-shillelagh",
+        "krakow-duffys-irish-bar",
+        "sofia-jj-murphys",
+        "rome-shamrock-bar",
+        "rome-fiddlers-elbow",
+        "bologna-cluricaune",
+        "bologna-celtic-druid",
+        "amsterdam-mulligans",
+        "belgrade-the-three-carrots",
+        "palermo-minas-tirith",
+        "st-julians-the-dubliner",
+        "malmo-fagans",
+        "athens-james-joyce",
+        "bilbao-wicklow-arms",
+        "ponta-delgada-ned-kellys",
+        "ghent-patrick-foleys",
+        "uk-the-toucan",
+        "uk-the-sheephaven-bay",
+        "uk-mannion-s",
+        "uk-flan-o-brien-s",
+        "uk-mc-and-sons-borough",
+        "uk-skehan-s",
+        "galway-tigh-neachtain",
+        "fenit-the-west-end",
+        "galway-the-crane-bar",
+        "singapore-molly-malones",
+        "kuta-gracie-kellys",
+        "galway-freeney-s",
+        "dingle-foxy-john-s",
+        "dingle-dick-mack-s",
+        "jakarta-molly-malones"
+      ],
+      "pubNames": [
+        "The Corkonian",
+        "The Auld Shillelagh",
+        "Duffy’s Irish Bar",
+        "JJ Murphy’s",
+        "Shamrock Bar",
+        "Fiddler’s Elbow",
+        "Cluricaune",
+        "Celtic Druid",
+        "Mulligans",
+        "The Three Carrots",
+        "Minas Tirith",
+        "The Dubliner",
+        "Fagans",
+        "James Joyce",
+        "Wicklow Arms",
+        "Ned Kelly’s",
+        "Patrick Foley’s",
+        "The Toucan",
+        "The Sheephaven Bay",
+        "Mannion's",
+        "Flan O'Brien's",
+        "Mc and Sons",
+        "Skehan's",
+        "Tigh Neachtain",
+        "The West End",
+        "The Crane Bar",
+        "Molly Malone’s",
+        "Gracie Kelly's Irish Pub",
+        "Freeney’s",
+        "Foxy John’s",
+        "Dick Mack’s",
+        "Molly Malone’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "the-corkonian",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-auld-shillelagh",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-shamrock-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-cluricaune",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-mulligans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-the-three-carrots",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "palermo-minas-tirith",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "st-julians-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "malmo-fagans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "athens-james-joyce",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bilbao-wicklow-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ponta-delgada-ned-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ghent-patrick-foleys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-toucan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-sheephaven-bay",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mannion-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-flan-o-brien-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-borough",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-skehan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-tigh-neachtain",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "fenit-the-west-end",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-the-crane-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "singapore-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "kuta-gracie-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-freeney-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-foxy-john-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-dick-mack-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "jakarta-molly-malones",
+          "relationship": "featured-visit",
+          "status": "closed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Bubbles O’Leary’s",
+          "city": "Kampala",
+          "country": "Uganda",
+          "relationship": "passing-mention",
+          "reason": "Kampala identity established but two OSMpoints exist (AcaciaAvenue andKampalaRoad); current/history distinction unresolved. Passing comparison only."
+        },
+        {
+          "name": "Feeney’s — branch unspecified",
+          "city": "London",
+          "country": "United Kingdom",
+          "relationship": "featured",
+          "reason": "Earlier ranking and pint award do not establish the Mark Lane branch. Later rankings explicitly do."
+        }
+      ]
     },
     {
       "id": 3138,
@@ -641,7 +3770,42 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "galway-tigh-neachtain",
+        "galway-the-crane-bar",
+        "galway-the-salt-house",
+        "galway-freeney-s"
+      ],
+      "pubNames": [
+        "Tigh Neachtain",
+        "The Crane Bar",
+        "The Salt House",
+        "Freeney’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "galway-tigh-neachtain",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-the-crane-bar",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-the-salt-house",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "galway-freeney-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2944,
@@ -649,39 +3813,338 @@
       "title": "YOU HAVE ACTUALLY WON!!",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 3010,
       "slug": "best-irish-pub-2023",
       "title": "BEST IRISH PUB of 2023! The P.E.E.Y.P.A’s- The Publican Enemy End of Year pub awards:",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Belgium",
+        "Bulgaria",
+        "Italy",
+        "Poland",
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "sofia",
+          "name": "Sofia",
+          "kind": "story"
+        },
+        {
+          "id": "rome",
+          "name": "Rome",
+          "kind": "story"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "kind": "story"
+        },
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "krakow-duffys-irish-bar",
+        "sofia-jj-murphys",
+        "rome-shamrock-bar",
+        "rome-fiddlers-elbow",
+        "bologna-cluricaune",
+        "bologna-celtic-druid",
+        "ghent-patrick-foleys",
+        "uk-mannion-s",
+        "uk-mc-and-sons-borough",
+        "uk-skehan-s"
+      ],
+      "pubNames": [
+        "Duffy’s Irish Bar",
+        "JJ Murphy’s",
+        "Shamrock Bar",
+        "Fiddler’s Elbow",
+        "Cluricaune",
+        "Celtic Druid",
+        "Patrick Foley’s",
+        "Mannion's",
+        "Mc and Sons",
+        "Skehan's"
+      ],
+      "venueRelationships": [
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-shamrock-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-cluricaune",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ghent-patrick-foleys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mannion-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-borough",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-skehan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2962,
       "slug": "its-the-p-e-e-y-p-as-the-end-of-year-pub-awards-category-3-worst-irish-pub",
       "title": "Its the P.E.E.Y.P.A’s, the End of Year Pub Awards: Category 3 – WORST IRISH PUB",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "France",
+        "Poland"
+      ],
+      "destinations": [
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "calvi",
+          "name": "Calvi",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "krakow-ronnie-drews",
+        "krakow-irish-pub-pod-papugami",
+        "calvi-loch-ness-pub"
+      ],
+      "pubNames": [
+        "Ronnie Drews",
+        "Irish Pub Pod Papugami",
+        "Loch Ness Pub"
+      ],
+      "venueRelationships": [
+        {
+          "id": "krakow-ronnie-drews",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-irish-pub-pod-papugami",
+          "relationship": "reviewed-not-entered",
+          "status": "not-assessed"
+        },
+        {
+          "id": "calvi-loch-ness-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2907,
       "slug": "its-the-2023-p-e-e-y-p-as-the-publican-enemy-end-of-year-pub-awards-category-2-best-pub-snack",
       "title": "IT’S THE 2023 P.E.E.Y.P.As! The Publican Enemy End of Year Pub Awards! Category 2; Best Pub Snack:",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Italy"
+      ],
+      "destinations": [
+        {
+          "id": "rome",
+          "name": "Rome",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "rome-fiddlers-elbow"
+      ],
+      "pubNames": [
+        "Fiddler’s Elbow"
+      ],
+      "venueRelationships": [
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2866,
       "slug": "its-the-2023-p-e-e-y-p-as-the-publican-enemy-end-of-year-pub-awards-category-best-pint",
       "title": "IT’S THE 2023 P.E.E.Y.P.As! The Publican Enemy End of Year Pub Awards!! Category: BEST PINT",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Belgium",
+        "Bulgaria",
+        "Italy",
+        "Poland",
+        "United Kingdom"
+      ],
+      "destinations": [
+        {
+          "id": "london",
+          "name": "London",
+          "kind": "story"
+        },
+        {
+          "id": "sofia",
+          "name": "Sofia",
+          "kind": "story"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "kind": "story"
+        },
+        {
+          "id": "krakow",
+          "name": "Kraków",
+          "kind": "story"
+        },
+        {
+          "id": "ghent",
+          "name": "Ghent",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "london-homeboy-bar",
+        "london-the-devonshire",
+        "london-the-auld-shillelagh",
+        "krakow-duffys-irish-bar",
+        "sofia-jj-murphys",
+        "bologna-celtic-druid",
+        "ghent-trollekelder",
+        "uk-mc-and-sons-borough",
+        "uk-skehan-s",
+        "uk-coach-and-horses"
+      ],
+      "pubNames": [
+        "Homeboy Bar",
+        "The Devonshire",
+        "The Auld Shillelagh",
+        "Duffy’s Irish Bar",
+        "JJ Murphy’s",
+        "Celtic Druid",
+        "Trollekelder",
+        "Mc and Sons",
+        "Skehan's",
+        "Coach and Horses"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-homeboy-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-devonshire",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "london-the-auld-shillelagh",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ghent-trollekelder",
+          "relationship": "recommended-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-mc-and-sons-borough",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-skehan-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-coach-and-horses",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Feeney’s — branch unspecified",
+          "city": "London",
+          "country": "United Kingdom",
+          "relationship": "featured",
+          "reason": "Earlier ranking and pint award do not establish the Mark Lane branch. Later rankings explicitly do."
+        }
+      ]
     },
     {
       "id": 2997,
@@ -689,7 +4152,11 @@
       "title": "Publican Playlist 2023!",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2829,
@@ -706,8 +4173,27 @@
         }
       ],
       "pubs": [
-        "london-the-devonshire"
-      ]
+        "london-the-devonshire",
+        "uk-the-toucan"
+      ],
+      "pubNames": [
+        "The Devonshire",
+        "The Toucan"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-the-devonshire",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "uk-the-toucan",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2300,
@@ -715,7 +4201,11 @@
       "title": "Who is Publican Enemy ?",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2704,
@@ -731,7 +4221,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "sofia-jj-murphys"
+      ],
+      "pubNames": [
+        "JJ Murphy’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "sofia-jj-murphys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2685,
@@ -739,7 +4243,11 @@
       "title": "I used AI to create the Irish Pub of 2300..",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2662,
@@ -767,7 +4275,36 @@
           "kind": "reader"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "tashkent-the-irish-pub",
+        "lijiang-stone-the-crows"
+      ],
+      "pubNames": [
+        "The Irish Pub",
+        "Stone the Crows"
+      ],
+      "venueRelationships": [
+        {
+          "id": "tashkent-the-irish-pub",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        },
+        {
+          "id": "lijiang-stone-the-crows",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Jose O’Shays",
+          "city": "Cabarete",
+          "country": "Dominican Republic",
+          "relationship": "reader-suggestion",
+          "reason": "Cabarete resort publication confirms named venue onPlayaCabarete. Exact coordinate/current trading status unresolved; reject unrelated USpubs."
+        }
+      ]
     },
     {
       "id": 2641,
@@ -775,7 +4312,11 @@
       "title": "Around the World , Around the woooorrrld…",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2631,
@@ -797,7 +4338,29 @@
           "kind": "reader"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "london-mcglynns-kings-cross"
+      ],
+      "pubNames": [
+        "McGlynn’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "london-mcglynns-kings-cross",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "The Craic House",
+          "city": "Seoul",
+          "country": "South Korea",
+          "relationship": "reader-suggestion",
+          "reason": "Official pub site confirms identity/address and mapCID6021718871824040094. Photon returns unrelated Philippines venue; rejected. Need precise Seoul point."
+        }
+      ]
     },
     {
       "id": 2587,
@@ -837,7 +4400,43 @@
           "kind": "reader"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "vang-vieng-garys",
+        "gili-trawangan-tir-na-nog"
+      ],
+      "pubNames": [
+        "Gary’s Irish Bar",
+        "Tir na Nóg"
+      ],
+      "venueRelationships": [
+        {
+          "id": "vang-vieng-garys",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        },
+        {
+          "id": "gili-trawangan-tir-na-nog",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "The Snug",
+          "city": "Antigua Guatemala",
+          "country": "Guatemala",
+          "relationship": "reader-suggestion",
+          "reason": "Venue official site confirms current address. OSM node4126944732 is on6aCallePoniente and explicitly says changed location; retained as unresolved until current address coordinate is established. Reader suggestion, not visit."
+        },
+        {
+          "name": "Marman Irish Pub",
+          "city": "Sapporo",
+          "country": "Japan",
+          "relationship": "reader-suggestion",
+          "reason": "Named venue identified in Sapporo, Hokkaido. Local report says closed18Dec2022 with hotel closure; Tabelog also marks closed. Coordinate unresolved; do not show as open."
+        }
+      ]
     },
     {
       "id": 2572,
@@ -871,7 +4470,43 @@
           "kind": "reader"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "ardfert-kate-brownes",
+        "cusco-paddys",
+        "ulaanbaatar-grand-khaan"
+      ],
+      "pubNames": [
+        "Kate Brownes",
+        "Paddy’s Pub",
+        "The Grand Khan"
+      ],
+      "venueRelationships": [
+        {
+          "id": "ardfert-kate-brownes",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        },
+        {
+          "id": "cusco-paddys",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ulaanbaatar-grand-khaan",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Shenanigans",
+          "city": "Phnom Penh",
+          "country": "Cambodia",
+          "relationship": "reader-suggestion",
+          "reason": "Operator-managed listing says nowTheOutposton13, formerlyShenanigans. Need exact historical/current coordinate; not assumed stillIrish."
+        }
+      ]
     },
     {
       "id": 2506,
@@ -899,7 +4534,36 @@
           "kind": "reader"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "uk-coach-and-horses"
+      ],
+      "pubNames": [
+        "Coach and Horses"
+      ],
+      "venueRelationships": [
+        {
+          "id": "uk-coach-and-horses",
+          "relationship": "reader-suggestion",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "El Irish",
+          "city": "Bogotá",
+          "country": "Colombia",
+          "relationship": "reader-suggestion",
+          "reason": "Operator confirms multiple Bogotá branches, includingZonaT,Usaquén,QuintaCamacho,LaCandelaria. Article supplies no branch; cannot choose one arbitrarily."
+        },
+        {
+          "name": "Bono’s Lounge",
+          "city": null,
+          "country": null,
+          "relationship": "reader-suggestion",
+          "reason": "Article explicitly says undisclosed location; must not guess country or city."
+        }
+      ]
     },
     {
       "id": 2369,
@@ -921,12 +4585,116 @@
           "kind": "story"
         },
         {
-          "id": "corsica",
-          "name": "Corsica",
+          "id": "calvi",
+          "name": "Calvi",
+          "kind": "story"
+        },
+        {
+          "id": "bastia",
+          "name": "Bastia",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "calvi-loch-ness-pub",
+        "rome-abbey-theatre",
+        "rome-scholars-lounge",
+        "rome-trinity-college",
+        "rome-shamrock-bar",
+        "rome-fiddlers-elbow",
+        "bologna-cluricaune",
+        "bologna-celtic-druid",
+        "bologna-the-irish-times",
+        "bastia-blackbeards-tavern",
+        "rome-the-druids-lounge"
+      ],
+      "pubNames": [
+        "Loch Ness Pub",
+        "Abbey Theatre",
+        "Scholars Lounge",
+        "Trinity College",
+        "Shamrock Bar",
+        "Fiddler’s Elbow",
+        "Cluricaune",
+        "Celtic Druid",
+        "The Irish Times",
+        "Blackbeard’s Tavern",
+        "The Druid’s Den / Druid’s Lounge"
+      ],
+      "venueRelationships": [
+        {
+          "id": "calvi-loch-ness-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-abbey-theatre",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-scholars-lounge",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-trinity-college",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-shamrock-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-fiddlers-elbow",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-cluricaune",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-celtic-druid",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bologna-the-irish-times",
+          "relationship": "closed-on-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "bastia-blackbeards-tavern",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "rome-the-druids-lounge",
+          "relationship": "closed-on-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Seamus O Reilly’s Craicfactory",
+          "city": "Fictional",
+          "country": "Fictional",
+          "relationship": "fictional-joke",
+          "reason": "Invented signage example, not an actual pub."
+        },
+        {
+          "name": "Unnamed Irish-pub shack",
+          "city": "Bastia",
+          "country": "France",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        }
+      ]
     },
     {
       "id": 2294,
@@ -942,7 +4710,11 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 2061,
@@ -958,15 +4730,121 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "krakow-duffys-irish-bar",
+        "krakow-ronnie-drews",
+        "krakow-irish-pub-pod-papugami",
+        "krakow-alchemia"
+      ],
+      "pubNames": [
+        "Duffy’s Irish Bar",
+        "Ronnie Drews",
+        "Irish Pub Pod Papugami",
+        "Alchemia"
+      ],
+      "venueRelationships": [
+        {
+          "id": "krakow-duffys-irish-bar",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-ronnie-drews",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-irish-pub-pod-papugami",
+          "relationship": "reviewed-not-entered",
+          "status": "not-assessed"
+        },
+        {
+          "id": "krakow-alchemia",
+          "relationship": "recommended-non-irish",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Sean’s Bar",
+          "city": "Athlone",
+          "country": "Ireland",
+          "relationship": "quoted-interview",
+          "reason": "Owner quoted from radio show; not visited in Krakow article."
+        }
+      ]
     },
     {
       "id": 1994,
       "slug": "2022-its-the-publican-enemy-peeypas-review",
       "title": "2022 REVIEW – It’s the PUBLICAN ENEMY PEEYPA’S* Review",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Ireland",
+        "Netherlands",
+        "Portugal"
+      ],
+      "destinations": [
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "kind": "story"
+        },
+        {
+          "id": "ponta-delgada",
+          "name": "Ponta Delgada",
+          "kind": "story"
+        },
+        {
+          "id": "dingle",
+          "name": "Dingle",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "amsterdam-odonnells",
+        "amsterdam-mulligans",
+        "ponta-delgada-ned-kellys",
+        "dingle-foxy-john-s"
+      ],
+      "pubNames": [
+        "O’Donnell’s",
+        "Mulligans",
+        "Ned Kelly’s",
+        "Foxy John’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "amsterdam-odonnells",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-mulligans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "ponta-delgada-ned-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "dingle-foxy-john-s",
+          "relationship": "featured",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Mc & Sons — branch unspecified",
+          "city": "London",
+          "country": "United Kingdom",
+          "relationship": "featured",
+          "reason": "Annual references do not identify the branch; do not attach to every location."
+        }
+      ]
     },
     {
       "id": 1990,
@@ -974,7 +4852,11 @@
       "title": "SPECIAL! World Pub 2022- I rank and rate all 32 World Cup nations’ beer, for science!",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1744,
@@ -990,7 +4872,50 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "amsterdam-odonnells",
+        "amsterdam-mulligans",
+        "amsterdam-hoopman"
+      ],
+      "pubNames": [
+        "O’Donnell’s",
+        "Mulligans",
+        "Hoopman"
+      ],
+      "venueRelationships": [
+        {
+          "id": "amsterdam-odonnells",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-mulligans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "amsterdam-hoopman",
+          "relationship": "encountered-not-entered",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "’t Aepjen",
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "relationship": "featured-non-irish",
+          "reason": "Visited brown cafe, payment-with-apes story; not Irish."
+        },
+        {
+          "name": "Brouwerij ’t IJ",
+          "city": "Amsterdam",
+          "country": "Netherlands",
+          "relationship": "featured-non-irish",
+          "reason": "Visited windmill brewery east of city, not generic brewery branch."
+        }
+      ]
     },
     {
       "id": 1697,
@@ -998,7 +4923,11 @@
       "title": "2021 REVIEW : Variant Artists",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1685,
@@ -1006,7 +4935,11 @@
       "title": "SPECIAL! LESS THAN ZERO….where I try non-alco Guinness!",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1470,
@@ -1017,12 +4950,55 @@
       ],
       "destinations": [
         {
-          "id": "cyprus",
-          "name": "Cyprus",
+          "id": "paphos",
+          "name": "Paphos",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "paphos-oneills-irish-bar-and-grill",
+        "paphos-shamrocks-irish-pub"
+      ],
+      "pubNames": [
+        "O’Neill’s Irish Bar and Grill",
+        "Shamrocks Irish Pub"
+      ],
+      "venueRelationships": [
+        {
+          "id": "paphos-oneills-irish-bar-and-grill",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "paphos-shamrocks-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Unnamed beach bar",
+          "city": "Paphos area",
+          "country": "Cyprus",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        },
+        {
+          "name": "Unnamed local non-Irish bar",
+          "city": "Cyprus",
+          "country": "Cyprus",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        },
+        {
+          "name": "Unnamed meze restaurant",
+          "city": "Cyprus",
+          "country": "Cyprus",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        }
+      ]
     },
     {
       "id": 1444,
@@ -1030,7 +5006,11 @@
       "title": "Publican Enemy Homebrew Episode 4: Corkonian Samurai",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1393,
@@ -1038,7 +5018,11 @@
       "title": "PUBLICAN ENEMY : HOMEBREW : EPISODE 3- IT’S THE BRITS! CLASS BRITISH GUINNESS ADS",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1376,
@@ -1046,7 +5030,11 @@
       "title": "2020 REVIEW: Colm’s Plague Journal : Annus Craic-less",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1219,
@@ -1057,12 +5045,41 @@
       ],
       "destinations": [
         {
-          "id": "rhodes",
-          "name": "Rhodes",
+          "id": "pefki",
+          "name": "Pefki",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "pefki-pefki-irish-pub"
+      ],
+      "pubNames": [
+        "Pefki Irish Pub"
+      ],
+      "venueRelationships": [
+        {
+          "id": "pefki-pefki-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Socrates Cocktail Bar",
+          "city": "Lindos",
+          "country": "Greece",
+          "relationship": "featured-non-irish",
+          "reason": "Named visited previous evening."
+        },
+        {
+          "name": "Kings Castle",
+          "city": "Faliraki",
+          "country": "Greece",
+          "relationship": "passing-mention-unvisited",
+          "reason": "British pub in Google search, described during bus ride through resort, not visited."
+        }
+      ]
     },
     {
       "id": 1211,
@@ -1078,7 +5095,11 @@
           "kind": "culture"
         }
       ],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1204,
@@ -1094,7 +5115,11 @@
           "kind": "culture"
         }
       ],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 1081,
@@ -1110,15 +5135,153 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "granada-paddys-now-dalys",
+        "granada-hannigan-sons",
+        "granada-hamelin"
+      ],
+      "pubNames": [
+        "Paddy’s (now Daly’s)",
+        "Hannigan & Sons",
+        "Hamelin"
+      ],
+      "venueRelationships": [
+        {
+          "id": "granada-paddys-now-dalys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "granada-hannigan-sons",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "granada-hamelin",
+          "relationship": "closed-on-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Unnamed Sacromonte pub",
+          "city": "Granada",
+          "country": "Spain",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        }
+      ]
     },
     {
       "id": 1047,
       "slug": "pubs-pubs-pubs-2019-colms-end-of-year-pub-retrospective",
       "title": "2019 REVIEW : Colm’s End of year Pub-Retrospective!",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Bosnia & Herzegovina",
+        "Germany",
+        "Ireland",
+        "Italy",
+        "Serbia",
+        "Sweden"
+      ],
+      "destinations": [
+        {
+          "id": "sarajevo",
+          "name": "Sarajevo",
+          "kind": "story"
+        },
+        {
+          "id": "belgrade",
+          "name": "Belgrade",
+          "kind": "story"
+        },
+        {
+          "id": "cologne",
+          "name": "Cologne",
+          "kind": "story"
+        },
+        {
+          "id": "palermo",
+          "name": "Palermo",
+          "kind": "story"
+        },
+        {
+          "id": "stockholm",
+          "name": "Stockholm",
+          "kind": "story"
+        },
+        {
+          "id": "fenit",
+          "name": "Fenit",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "the-corkonian",
+        "belgrade-the-three-carrots",
+        "palermo-minas-tirith",
+        "stockholm-wirstroms",
+        "fenit-the-west-end",
+        "belgrade-gecko",
+        "sarajevo-guinness-pub"
+      ],
+      "pubNames": [
+        "The Corkonian",
+        "The Three Carrots",
+        "Minas Tirith",
+        "Wirströms",
+        "The West End",
+        "Gecko",
+        "Guinness Pub"
+      ],
+      "venueRelationships": [
+        {
+          "id": "the-corkonian",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-the-three-carrots",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "palermo-minas-tirith",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "stockholm-wirstroms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "fenit-the-west-end",
+          "relationship": "featured",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-gecko",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sarajevo-guinness-pub",
+          "relationship": "reviewed-brief-entry",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "McGregor Sportsbar",
+          "city": "Stockholm",
+          "country": "Sweden",
+          "relationship": "featured-visit",
+          "reason": "Reported permanently closed; historical article venue. Need exact historical coordinates."
+        }
+      ]
     },
     {
       "id": 888,
@@ -1140,7 +5303,64 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "belgrade-drunken-ducks",
+        "belgrade-the-three-carrots",
+        "sarajevo-celtic-pub",
+        "belgrade-gecko",
+        "sarajevo-guinness-pub"
+      ],
+      "pubNames": [
+        "Drunken Ducks",
+        "The Three Carrots",
+        "Celtic Pub",
+        "Gecko",
+        "Guinness Pub"
+      ],
+      "venueRelationships": [
+        {
+          "id": "belgrade-drunken-ducks",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-the-three-carrots",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sarajevo-celtic-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "belgrade-gecko",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "sarajevo-guinness-pub",
+          "relationship": "reviewed-brief-entry",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Klub20/44",
+          "city": "Belgrade",
+          "country": "Serbia",
+          "relationship": "featured-non-irish",
+          "reason": "Visited floating nightclub; may move, needs date-specific location."
+        },
+        {
+          "name": "Frank Zappa Splav",
+          "city": "Belgrade",
+          "country": "Serbia",
+          "relationship": "pictured-not-confirmed-visit",
+          "reason": "Named as alternative barge and captioned; actual night described at Klub20/44."
+        }
+      ]
     },
     {
       "id": 822,
@@ -1151,12 +5371,41 @@
       ],
       "destinations": [
         {
-          "id": "sicily",
-          "name": "Sicily",
+          "id": "palermo",
+          "name": "Palermo",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "palermo-minas-tirith"
+      ],
+      "pubNames": [
+        "Minas Tirith"
+      ],
+      "venueRelationships": [
+        {
+          "id": "palermo-minas-tirith",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Pupo Drink",
+          "city": "Palermo",
+          "country": "Italy",
+          "relationship": "rejected-not-irish",
+          "reason": "Google result rejected as just a leprechaun sticker; no interior visit described."
+        },
+        {
+          "name": "Jayson Pub",
+          "city": "Palermo",
+          "country": "Italy",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Explicitly skipped because loud reviews."
+        }
+      ]
     },
     {
       "id": 780,
@@ -1175,15 +5424,178 @@
       "pubs": [
         "the-corkonian",
         "barney-vallelys"
+      ],
+      "pubNames": [
+        "The Corkonian",
+        "Barney Vallely’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "the-corkonian",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "barney-vallelys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Früh am Dom",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "featured-non-irish",
+          "reason": "Visited beerhall, distinct from Irishpub catalogue."
+        },
+        {
+          "name": "The Copper Pot",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "pictured-not-confirmed-visit",
+          "reason": "Captioned exterior photos; no account of entering these pubs."
+        },
+        {
+          "name": "Flanagan’s",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "pictured-not-confirmed-visit",
+          "reason": "Captioned exterior photos; no account of entering these pubs."
+        },
+        {
+          "name": "Buskers",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening list of options; Jamesons and James Joyce explicitly rejected; no visits described."
+        },
+        {
+          "name": "Jamesons Irish Pub",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening list of options; Jamesons and James Joyce explicitly rejected; no visits described."
+        },
+        {
+          "name": "Sophie’s Irish Pub",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening list of options; Jamesons and James Joyce explicitly rejected; no visits described."
+        },
+        {
+          "name": "The Harp",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening list of options; Jamesons and James Joyce explicitly rejected; no visits described."
+        },
+        {
+          "name": "The James Joyce",
+          "city": "Cologne",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening list of options; Jamesons and James Joyce explicitly rejected; no visits described."
+        },
+        {
+          "name": "Irish Pub Schildgen",
+          "city": "Bergisch Gladbach",
+          "country": "Germany",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Explicitly too far away to visit."
+        }
       ]
     },
     {
       "id": 775,
       "slug": "2018-a-very-good-year",
       "title": "2018 REVIEW : A Very Good Year",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Denmark",
+        "Indonesia",
+        "Malta",
+        "Sweden"
+      ],
+      "destinations": [
+        {
+          "id": "jakarta",
+          "name": "Jakarta",
+          "kind": "story"
+        },
+        {
+          "id": "malmo",
+          "name": "Malmö",
+          "kind": "story"
+        },
+        {
+          "id": "st-julians",
+          "name": "St Julian’s",
+          "kind": "story"
+        },
+        {
+          "id": "copenhagen",
+          "name": "Copenhagen",
+          "kind": "story"
+        },
+        {
+          "id": "kuta",
+          "name": "Kuta",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "st-julians-the-dubliner",
+        "malmo-fagans",
+        "copenhagen-spunk-bar",
+        "kuta-gracie-kellys",
+        "jakarta-molly-malones"
+      ],
+      "pubNames": [
+        "The Dubliner",
+        "Fagans",
+        "Spunk Bar",
+        "Gracie Kelly's Irish Pub",
+        "Molly Malone’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "st-julians-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "malmo-fagans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "copenhagen-spunk-bar",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "kuta-gracie-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "jakarta-molly-malones",
+          "relationship": "featured-visit",
+          "status": "closed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Paddy’s Pub",
+          "city": "Kathmandu",
+          "country": "Nepal",
+          "relationship": "reader-suggestion",
+          "reason": "Possible PaddyFoley’s inThamel matches city but articleonlysaysPaddy’sPub. Closure reported by directory; identity needs photo/author confirmation before linking. Exact matching OSMpoint27.7151033,85.3103767 held as candidate, not published."
+        }
+      ]
     },
     {
       "id": 718,
@@ -1205,12 +5617,55 @@
           "kind": "story"
         },
         {
-          "id": "bali",
-          "name": "Bali",
+          "id": "kuta",
+          "name": "Kuta",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "singapore-molly-malones",
+        "kuta-gracie-kellys",
+        "jakarta-molly-malones"
+      ],
+      "pubNames": [
+        "Molly Malone’s",
+        "Gracie Kelly's Irish Pub",
+        "Molly Malone’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "singapore-molly-malones",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "kuta-gracie-kellys",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "jakarta-molly-malones",
+          "relationship": "featured-visit",
+          "status": "closed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Paddy’s Bar",
+          "city": "Kuta",
+          "country": "Indonesia",
+          "relationship": "passing-mention",
+          "reason": "Walked past, explicitly refused entry; do not classify author visit."
+        },
+        {
+          "name": "O’Bama’s Irish Pub",
+          "city": "Singapore",
+          "country": "Singapore",
+          "relationship": "passing-mention",
+          "reason": "Described as short-lived comparator; no visit or precise historic location."
+        }
+      ]
     },
     {
       "id": 633,
@@ -1221,18 +5676,116 @@
       ],
       "destinations": [
         {
-          "id": "malta",
-          "name": "Malta",
+          "id": "st-julians",
+          "name": "St Julian’s",
+          "kind": "story"
+        },
+        {
+          "id": "valletta",
+          "name": "Valletta",
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "st-julians-corks-irish-pub",
+        "st-julians-the-dubliner",
+        "valletta-the-pub",
+        "st-julians-ryans"
+      ],
+      "pubNames": [
+        "Cork’s Irish Pub",
+        "The Dubliner",
+        "The Pub",
+        "Ryan’s"
+      ],
+      "venueRelationships": [
+        {
+          "id": "st-julians-corks-irish-pub",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "st-julians-the-dubliner",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "valletta-the-pub",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        },
+        {
+          "id": "st-julians-ryans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "The Crow’s Nest",
+          "city": "Sliema",
+          "country": "Malta",
+          "relationship": "featured-non-irish",
+          "reason": "Likely SpinolaRoad/StJulian’s not Sliema. Named secondary listings mix a NewHampshire website/+1phone into Malta identity; reject contaminated contact. Reported closed; candidate pluscodeWFCR+38G not promoted without stronger match."
+        },
+        {
+          "name": "Casey’s Bar",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening island-wide pub list; no visits described, do not force into Sliema."
+        },
+        {
+          "name": "O’Reilly’s",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening island-wide pub list; no visits described, do not force into Sliema."
+        },
+        {
+          "name": "Fat Harry’s",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening island-wide pub list; no visits described, do not force into Sliema."
+        },
+        {
+          "name": "Murphy’s",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening island-wide pub list; no visits described, do not force into Sliema."
+        },
+        {
+          "name": "The Grapevine",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Opening island-wide pub list; no visits described, do not force into Sliema."
+        },
+        {
+          "name": "Fat Harry’s Luqa",
+          "city": "Luqa",
+          "country": "Malta",
+          "relationship": "passing-mention-unvisited",
+          "reason": "Named as spin-off in opening list only."
+        },
+        {
+          "name": "Irish Pub (unnamed generic listing)",
+          "city": "Unspecified, Malta",
+          "country": "Malta",
+          "relationship": "generic-mention",
+          "reason": "Literal generic name in opening list; insufficient identity."
+        }
+      ]
     },
     {
       "id": 577,
       "slug": "swede-dreams-are-made-of-these-or-swede-home-ala-malmo",
       "title": "IRISH PUB NO. 23-24 : SWEDE DREAMS ARE MADE OF THESE or SWEDE HOME ALA-MALMO",
       "countries": [
+        "Denmark",
         "Sweden"
       ],
       "destinations": [
@@ -1240,17 +5793,95 @@
           "id": "malmo",
           "name": "Malmö",
           "kind": "story"
+        },
+        {
+          "id": "copenhagen",
+          "name": "Copenhagen",
+          "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "malmo-fagans",
+        "malmo-paddies",
+        "copenhagen-spunk-bar"
+      ],
+      "pubNames": [
+        "Fagans",
+        "Paddies",
+        "Spunk Bar"
+      ],
+      "venueRelationships": [
+        {
+          "id": "malmo-fagans",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        },
+        {
+          "id": "malmo-paddies",
+          "relationship": "encountered-not-entered",
+          "status": "not-assessed"
+        },
+        {
+          "id": "copenhagen-spunk-bar",
+          "relationship": "featured-non-irish",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "McGregors",
+          "city": "Malmo",
+          "country": "Sweden",
+          "relationship": "encountered-not-entered",
+          "reason": "Article577 image3125 explicitly shows McGregor1982Sportsbar, matching Stockholm brand. No Malmö branch found; possible reused photo/geography error. Do not assign Stockholm coordinates to Malmö mention."
+        },
+        {
+          "name": "McGregors",
+          "city": "Malmo (article context, uncertain)",
+          "country": "Sweden",
+          "relationship": "encountered-not-entered",
+          "reason": "Pictured McGregor1982Sportsbar; no Malmö venue search match. Photo may depict Stockholm branch: needs author clarification."
+        }
+      ]
     },
     {
       "id": 574,
       "slug": "2017-a-pub-odyssey",
       "title": "2017 REVIEW : A Pub Odyssey",
-      "countries": [],
-      "destinations": [],
-      "pubs": []
+      "countries": [
+        "Greece"
+      ],
+      "destinations": [
+        {
+          "id": "athens",
+          "name": "Athens",
+          "kind": "story"
+        }
+      ],
+      "pubs": [
+        "athens-james-joyce"
+      ],
+      "pubNames": [
+        "James Joyce"
+      ],
+      "venueRelationships": [
+        {
+          "id": "athens-james-joyce",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Unnamed Irish beach bar",
+          "city": null,
+          "country": "Brazil",
+          "relationship": "reader-suggestion",
+          "reason": "Unnamed submitted photograph; cannot resolve venue safely."
+        }
+      ]
     },
     {
       "id": 281,
@@ -1266,7 +5897,21 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "athens-james-joyce"
+      ],
+      "pubNames": [
+        "James Joyce"
+      ],
+      "venueRelationships": [
+        {
+          "id": "athens-james-joyce",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": []
     },
     {
       "id": 38,
@@ -1282,7 +5927,43 @@
           "kind": "story"
         }
       ],
-      "pubs": []
+      "pubs": [
+        "bilbao-wicklow-arms"
+      ],
+      "pubNames": [
+        "Wicklow Arms"
+      ],
+      "venueRelationships": [
+        {
+          "id": "bilbao-wicklow-arms",
+          "relationship": "featured-visit",
+          "status": "not-assessed"
+        }
+      ],
+      "reviewed": true,
+      "unmappedVenues": [
+        {
+          "name": "Molly Malone’s",
+          "city": "Unspecified",
+          "country": "Unspecified",
+          "relationship": "generic-name-joke",
+          "reason": "Generic Irishpub name joke, not evidence of venues in Bilbao."
+        },
+        {
+          "name": "James Joyce",
+          "city": "Unspecified",
+          "country": "Unspecified",
+          "relationship": "generic-name-joke",
+          "reason": "Generic Irishpub name joke, not evidence of venues in Bilbao."
+        },
+        {
+          "name": "Unnamed chain Irish pub",
+          "city": "Bilbao",
+          "country": "Spain",
+          "relationship": "unresolved-unnamed-location",
+          "reason": "Narrative describes venue but insufficient name/address to establish exact identity."
+        }
+      ]
     },
     {
       "id": 4,
@@ -1290,7 +5971,11 @@
       "title": "Publican Enemy: A journey ’round the world through Irish Pubs",
       "countries": [],
       "destinations": [],
-      "pubs": []
+      "pubs": [],
+      "pubNames": [],
+      "venueRelationships": [],
+      "reviewed": true,
+      "unmappedVenues": []
     }
   ]
 }

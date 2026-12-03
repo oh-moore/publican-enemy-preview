@@ -9,7 +9,7 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 export async function createCityMap({element,posts,media,mode,pubs:allPubs,destinations,onSelect,onDestination,onCountry,onRegion,onExplore,onZoom}){
  const M=await loadRenderer();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=26',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
+ const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=27',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
  map.touchZoomRotate.disableRotation();
  map.addControl(new M.AttributionControl({compact:false}));
  const message=document.createElement('div');message.className='street-map-status';message.textContent='Loading the map…';message.setAttribute('role','status');element.append(message);
@@ -35,8 +35,8 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   const linked=pub.posts.map(id=>posts.find(p=>p.id===id)).filter(Boolean);
   const post=linked.find(p=>p.id===pub.image?.post)||linked[0];if(!post)return `<strong>${escape(pub.name)}</strong>`;
   const url=p=>`?concept=${mode}&post=${encodeURIComponent(p.slug)}`;
-  const photo=pub.image?.local||media[post.featured_media]?.local;
-  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3><p class="pub-popup-source">From Colm’s article</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a><button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button></div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
+  const photo=pub.image?.local||media[post.featured_media]?.local;const relationship=pub.articleRelationships?.find(r=>r.post===post.id)?.relationship||pub.relationship;
+  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3>${pub.statusNote?`<p class="pub-popup-status">${escape(pub.statusNote)}</p>`:''}<p class="pub-popup-source">${relationship==='reader-suggestion'?'Reader suggestion':relationship==='featured-non-irish'?'Other bar in the article':relationship==='recommended-non-irish'?'Recommended in the article':'From Colm’s article'}</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a><button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button></div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
  }
  function closePopup(){popup?.remove();popup=null;}
  function layoutPins(){
@@ -45,7 +45,8 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
    const marker=markers.get(item.key);if(!marker)return;
    const point=map.project([item.lon,item.lat]);let target={x:point.x,y:point.y};
    const el=marker.getElement(),w=el.offsetWidth||28,h=el.offsetHeight||28;
-   if(point.x>=-w&&point.x<=size.x+w&&point.y>=-h&&point.y<=size.y+h){
+   const visible=point.x>=-w&&point.x<=size.x+w&&point.y>=-h&&point.y<=size.y+h;el.tabIndex=visible?0:-1;el.setAttribute('aria-hidden',String(!visible));
+   if(visible){
     const free=p=>placed.every(q=>Math.abs(p.x-q.x)>=(q.w+w)/2+6||Math.abs(p.y-q.y)>=(q.h+h)/2+6);
     for(let radius=14;!free(target)&&radius<300;radius+=14){for(let a=0;a<Math.PI*2;a+=Math.PI/8){const p={x:point.x+Math.cos(a)*radius,y:point.y+Math.sin(a)*radius};if(free(p)){target=p;break;}}}
     placed.push({...target,w,h});
@@ -66,7 +67,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   displayed.forEach(item=>{
    const isPub=item.type==='pub';
    const count=isPub?allPubs.filter(p=>p.city===item.city&&p.country===item.country).findIndex(p=>p.id===item.id)+1:item.posts.length;
-   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'}`;el.dataset.place=item.id;el.setAttribute('aria-label',item.name);el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
+   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'}`;el.dataset.place=item.id;el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
    el.addEventListener('click',event=>{event.stopPropagation();if(isPub)show(item.id);else if(item.type==='continent')onRegion(item.region);else if(item.type==='country')onCountry(item);else onDestination(item.id);});
    markers.set(item.key,new M.Marker({element:el}).setLngLat([item.lon,item.lat]).addTo(map));
   });
@@ -93,7 +94,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  }
  map.on('zoomstart',closePopup);
  map.on('zoom',updateDecoration);
- map.on('zoomend',()=>{const z=map.getZoom();if(z<9)contentLayer=onExplore(z)||contentLayer;renderMarkers();element.dataset.zoom=String(z);onZoom(z,0,19);});
+ map.on('zoomend',()=>{const z=map.getZoom();const tierZoom=z+Math.log2(Math.max(1,700/element.clientWidth));if(tierZoom<9)contentLayer=onExplore(tierZoom)||contentLayer;renderMarkers();element.dataset.zoom=String(z);onZoom(z,0,19);});
  map.on('moveend',layoutPins);
  updateDecoration();
  return {

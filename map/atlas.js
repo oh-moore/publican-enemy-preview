@@ -1,10 +1,10 @@
-import {createCityMap} from './city-map.js?v=26';
+import {createCityMap} from './city-map.js?v=27';
 const regions=['Europe','Asia','Africa','North America','South America','Oceania'];
 const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=html=>{const d=document.createElement('textarea');d.innerHTML=html.replace(/<[^>]*>/g,' ');return d.value;};
 export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=false,mode='atlas'}){
- const responses=await Promise.all(['places','pubs','article-locations'].map(name=>fetch(`map/${name}.json?v=26`)));
+ const responses=await Promise.all(['places','pubs','article-locations'].map(name=>fetch(`map/${name}.json?v=27`)));
  if(responses.some(r=>!r.ok))throw Error('Map data could not load');
  const [catalog,pubCatalog,locationIndex]=await Promise.all(responses.map(r=>r.json()));
  let places=catalog.places;
@@ -55,7 +55,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   if(state.layer==='pubs'){
    const q=state.query.trim().toLowerCase();const found=activePlaces().filter(p=>`${p.name} ${p.city} ${p.country} ${p.address}`.toLowerCase().includes(q));
    document.querySelector('#atlas-count').textContent=`${found.length} mapped pubs · more being checked`;
-   results.innerHTML=found.length?found.map(p=>{const post=posts.find(x=>x.id===p.posts[0]);return `<article class="pub-map-result"><button data-pub-focus="${p.id}"><strong><span class="pub-pin-number">${activePlaces().findIndex(x=>x.id===p.id)+1}. </span>${escape(p.name)}</strong><span>${distanceLabel(p)} from London</span></button><p>${escape(p.address)}</p><div><a href="?concept=${mode}&post=${encodeURIComponent(post.slug)}">Read story →</a><a href="https://www.google.com/maps/search/?api=1&query=${p.lat}%2C${p.lon}" target="_blank" rel="noopener">Open map ↗</a></div><details><summary>Location sources</summary><a href="${escape(p.source)}" target="_blank" rel="noopener">Address source ↗</a><a href="${escape(p.coordinateSource)}" target="_blank" rel="noopener">Map reference ↗</a></details></article>`;}).join(''):'<p class="atlas-empty">No verified pub pins here yet. Switch to Destinations for the full story archive.</p>';
+   results.innerHTML=found.length?found.map(p=>{const post=posts.find(x=>x.id===p.posts[0]);return `<article class="pub-map-result"><button data-pub-focus="${p.id}"><strong><span class="pub-pin-number">${activePlaces().findIndex(x=>x.id===p.id)+1}. </span>${escape(p.name)}</strong><span>${distanceLabel(p)} from London</span></button><p>${escape(p.address)}</p>${p.statusNote?`<p class="pub-popup-status">${escape(p.statusNote)}</p>`:''}${p.relationship==='reader-suggestion'?'<p>Reader suggestion</p>':''}<div><a href="?concept=${mode}&post=${encodeURIComponent(post.slug)}">Read story →</a><a href="https://www.google.com/maps/search/?api=1&query=${p.lat}%2C${p.lon}" target="_blank" rel="noopener">Open map ↗</a></div><details><summary>Location sources</summary><a href="${escape(p.source)}" target="_blank" rel="noopener">Address source ↗</a><a href="${escape(p.coordinateSource)}" target="_blank" rel="noopener">Map reference ↗</a></details></article>`;}).join(''):'<p class="atlas-empty">No verified pub pins here yet. Switch to Destinations for the full story archive.</p>';
    results.querySelectorAll('[data-pub-focus]').forEach(b=>b.addEventListener('click',()=>{const p=pubs.find(p=>p.id===b.dataset.pubFocus);state.region=p.region;state.country=p.country;state.place=p.id;refresh();}));return;
   }
 
@@ -78,7 +78,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   document.querySelectorAll('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.collection===state.collection));
   if(state.collection==='soon'&&state.layer==='stories'){document.querySelector('#panel-title').textContent='Coming soon.';document.querySelector('#panel-description').textContent='Some adventures are being kept for the book.';}
   document.querySelector('.atlas-search').hidden=state.collection==='soon'&&state.layer==='stories';
-  if(state.layer==='pubs'){document.querySelector('#panel-kicker').textContent='PUB LOCATIONS';document.querySelector('#panel-description').textContent=state.city?'Mapped pubs from the public stories. More locations are being checked.':`An initial set of ${pubs.length} checked addresses. More locations to follow.`;}
+  if(state.layer==='pubs'){document.querySelector('#panel-kicker').textContent='PUB LOCATIONS';document.querySelector('#panel-description').textContent=state.city?'Pubs featured in the public stories. Select a sign for photos and articles.':`${pubs.length} sourced pub locations from the public articles.`;}
   if(state.layer==='stories'&&place&&!cityPubs(place).length)document.querySelector('#panel-description').textContent='Pub locations are still being checked. Read the stories below.';
   renderResults();
   if(state.city){const button=document.createElement('button');button.className='text-link';button.textContent=`All ${state.city.name} stories →`;button.addEventListener('click',()=>{const city=state.city;setLayer('stories');state.city=null;state.place=city.id;refresh();});document.querySelector('#location-options').replaceChildren(button);}
@@ -96,7 +96,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   renderTrail();
   stage.classList.toggle('is-zoomed',!!state.region||state.layer==='pubs');
   document.querySelectorAll('[data-region-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSelect===state.region));
-  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Addresses checked 3 Dec 2026. Pub locations are sourced; street detail loads from OpenStreetMap. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Distances from central London to approximate story locations, as the crow flies. Distance appears on town and pub signs.';
+  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Location sources checked 3 Dec 2026. Historical articles do not confirm a pub is still open. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Signs count articles. Select a destination to find its mapped pubs; distances in the pub list are measured from London.';
   renderPanel();syncCityMap();
  }
  function cityPubs(city){return pubs.filter(p=>p.city===city.name&&p.country===city.country);}
