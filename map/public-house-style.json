@@ -1,0 +1,426 @@
+{
+  "version": 8,
+  "name": "Public House",
+  "metadata": {
+    "description": "Original Publican Enemy style. OpenFreeMap / OpenMapTiles / OpenStreetMap data."
+  },
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "paper",
+      "type": "background",
+      "paint": {
+        "background-color": "#e7e3c9"
+      }
+    },
+    {
+      "id": "green-space",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#d1d7b9",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.15,
+          9,
+          0.65
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "landcover",
+      "filter": [
+        "in",
+        "class",
+        "wood",
+        "grass",
+        "scrub"
+      ]
+    },
+    {
+      "id": "parks",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#cbd4b5",
+        "fill-opacity": 0.65
+      },
+      "source": "openmaptiles",
+      "source-layer": "park",
+      "minzoom": 8
+    },
+    {
+      "id": "neighbourhoods",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#e0dcc4",
+        "fill-opacity": 0.4
+      },
+      "source": "openmaptiles",
+      "source-layer": "landuse",
+      "filter": [
+        "==",
+        "class",
+        "residential"
+      ],
+      "minzoom": 10
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#234c3f"
+      },
+      "source": "openmaptiles",
+      "source-layer": "water"
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "paint": {
+        "line-color": "#234c3f",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.4,
+          14,
+          2,
+          18,
+          5
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "waterway",
+      "minzoom": 7
+    },
+    {
+      "id": "borders",
+      "type": "line",
+      "paint": {
+        "line-color": "#99a68d",
+        "line-opacity": 0.5,
+        "line-width": 0.7,
+        "line-dasharray": [
+          3,
+          3
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "filter": [
+        "<=",
+        "admin_level",
+        4
+      ]
+    },
+    {
+      "id": "road-edges",
+      "type": "line",
+      "paint": {
+        "line-color": "#b8bca3",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.5,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk",
+              "primary"
+            ],
+            3.2,
+            2.2
+          ],
+          18,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk",
+              "primary"
+            ],
+            14.2,
+            [
+              "secondary",
+              "tertiary"
+            ],
+            10.2,
+            6.2
+          ]
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "filter": [
+        "!in",
+        "class",
+        "rail",
+        "transit",
+        "ferry",
+        "aerialway"
+      ],
+      "minzoom": 9
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "paint": {
+        "line-color": "#faf6e5",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.3,
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk",
+              "primary"
+            ],
+            2,
+            1
+          ],
+          18,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "motorway",
+              "trunk",
+              "primary"
+            ],
+            13,
+            [
+              "secondary",
+              "tertiary"
+            ],
+            9,
+            5
+          ]
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "filter": [
+        "!in",
+        "class",
+        "rail",
+        "transit",
+        "ferry",
+        "aerialway"
+      ],
+      "minzoom": 6
+    },
+    {
+      "id": "railways",
+      "type": "line",
+      "paint": {
+        "line-color": "#96a58c",
+        "line-width": 1,
+        "line-dasharray": [
+          3,
+          3
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "filter": [
+        "in",
+        "class",
+        "rail",
+        "transit"
+      ],
+      "minzoom": 12
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#d2ccb4",
+        "fill-outline-color": "#adb49c",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          15,
+          0.9
+        ]
+      },
+      "source": "openmaptiles",
+      "source-layer": "building",
+      "minzoom": 13
+    },
+    {
+      "id": "street-names",
+      "type": "symbol",
+      "paint": {
+        "text-color": "#173f33",
+        "text-halo-color": "#e7e3c9",
+        "text-halo-width": 1.5
+      },
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-max-angle": 25
+      },
+      "minzoom": 14
+    },
+    {
+      "id": "places",
+      "type": "symbol",
+      "paint": {
+        "text-color": "#173f33",
+        "text-halo-color": "#e7e3c9",
+        "text-halo-width": 1.5
+      },
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          11,
+          13,
+          14
+        ],
+        "text-max-width": 8
+      },
+      "filter": [
+        "in",
+        "class",
+        "city",
+        "town",
+        "village",
+        "suburb",
+        "neighbourhood"
+      ],
+      "minzoom": 5
+    },
+    {
+      "id": "water-names",
+      "type": "symbol",
+      "paint": {
+        "text-color": "#e7e3c9",
+        "text-halo-color": "#234c3f",
+        "text-halo-width": 1
+      },
+      "source": "openmaptiles",
+      "source-layer": "water_name",
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Italic"
+        ],
+        "text-size": 11
+      },
+      "minzoom": 9
+    }
+  ]
+}
