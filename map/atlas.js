@@ -1,10 +1,10 @@
-import {createCityMap} from './city-map.js?v=27';
+import {createCityMap} from './city-map.js?v=28';
 const regions=['Europe','Asia','Africa','North America','South America','Oceania'];
 const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=html=>{const d=document.createElement('textarea');d.innerHTML=html.replace(/<[^>]*>/g,' ');return d.value;};
 export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=false,mode='atlas'}){
- const responses=await Promise.all(['places','pubs','article-locations'].map(name=>fetch(`map/${name}.json?v=27`)));
+ const responses=await Promise.all(['places','pubs','article-locations'].map(name=>fetch(`map/${name}.json?v=28`)));
  if(responses.some(r=>!r.ok))throw Error('Map data could not load');
  const [catalog,pubCatalog,locationIndex]=await Promise.all(responses.map(r=>r.json()));
  let places=catalog.places;

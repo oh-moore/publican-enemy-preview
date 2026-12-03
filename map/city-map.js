@@ -1,3 +1,4 @@
+import {countryCentres} from './country-centres.js';
 import {artDefinitions} from './art.js';
 let rendererPromise;
 function loadRenderer(){
@@ -9,7 +10,7 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 export async function createCityMap({element,posts,media,mode,pubs:allPubs,destinations,onSelect,onDestination,onCountry,onRegion,onExplore,onZoom}){
  const M=await loadRenderer();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=27',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
+ const map=new M.Map({container:element,style:new URL('./public-house-style.json?v=28',import.meta.url).href,center:[10,20],zoom:1,minZoom:0,maxZoom:19,renderWorldCopies:false,attributionControl:false,dragRotate:false,pitchWithRotate:false});
  map.touchZoomRotate.disableRotation();
  map.addControl(new M.AttributionControl({compact:false}));
  const message=document.createElement('div');message.className='street-map-status';message.textContent='Loading the map…';message.setAttribute('role','status');element.append(message);
@@ -18,10 +19,8 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  map.on('idle',()=>{if(!resourceError)message.hidden=true;});
  map.on('sourcedata',event=>{if(event.sourceId==='openmaptiles'&&event.isSourceLoaded){resourceError=false;message.hidden=true;}});
  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{map.remove();reject(Error('Map loading timed out'));},20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
- map.addSource('pin-connectors',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'pin-connectors',type:'line',source:'pin-connectors',paint:{'line-color':'#8f9f83','line-width':1,'line-opacity':.8}});
  const markers=new Map();let popup=null,targetKey=null,currentTarget=null,band=null,displayed=[],contentLayer='stories';
- const countries=[...new Set(destinations.map(d=>d.country))].map(country=>{const places=destinations.filter(d=>d.country===country);return {id:country,name:country,region:places[0].region,country,lat:places.reduce((n,p)=>n+p.lat,0)/places.length,lon:places.reduce((n,p)=>n+p.lon,0)/places.length,posts:[...new Set(places.flatMap(p=>p.posts))],type:'country'};});
+ const countries=[...new Set(destinations.map(d=>d.country))].map(country=>{const places=destinations.filter(d=>d.country===country);return {id:country,name:country,region:places[0].region,country,...countryCentres[country],posts:[...new Set(places.flatMap(p=>p.posts))],type:'country'};});
  const continentCenters={'Europe':[19,52],'Asia':[95,35],'Africa':[20,0],'North America':[-100,35],'South America':[-60,-20]};
  const continents=[...new Set(destinations.map(d=>d.region))].map(region=>{const places=destinations.filter(d=>d.region===region),center=continentCenters[region]||[135,-25];return {id:region,name:region,region,lon:center[0],lat:center[1],posts:[...new Set(places.flatMap(p=>p.posts))],type:'continent'};});
  const decoration=[];
@@ -40,21 +39,26 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  }
  function closePopup(){popup?.remove();popup=null;}
  function layoutPins(){
-  const placed=[],features=[];const size={x:element.clientWidth,y:element.clientHeight};
+  const visible=[];const size={x:element.clientWidth,y:element.clientHeight};
+  // Simplify BOTH colliding labels before resorting to a point. Never move
+  // geography to accommodate a label (especially small European countries).
   displayed.forEach(item=>{
    const marker=markers.get(item.key);if(!marker)return;
-   const point=map.project([item.lon,item.lat]);let target={x:point.x,y:point.y};
-   const el=marker.getElement(),w=el.offsetWidth||28,h=el.offsetHeight||28;
-   const visible=point.x>=-w&&point.x<=size.x+w&&point.y>=-h&&point.y<=size.y+h;el.tabIndex=visible?0:-1;el.setAttribute('aria-hidden',String(!visible));
-   if(visible){
-    const free=p=>placed.every(q=>Math.abs(p.x-q.x)>=(q.w+w)/2+6||Math.abs(p.y-q.y)>=(q.h+h)/2+6);
-    for(let radius=14;!free(target)&&radius<300;radius+=14){for(let a=0;a<Math.PI*2;a+=Math.PI/8){const p={x:point.x+Math.cos(a)*radius,y:point.y+Math.sin(a)*radius};if(free(p)){target=p;break;}}}
-    placed.push({...target,w,h});
-   }
-   const position=map.unproject([target.x,target.y]);marker.setLngLat(position);
-   if(Math.hypot(point.x-target.x,point.y-target.y)>1)features.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[item.lon,item.lat],[position.lng,position.lat]]}});
+   const point=map.project([item.lon,item.lat]),el=marker.getElement();
+   el.classList.remove('is-compact','is-dot');
+   const inside=point.x>=0&&point.x<=size.x&&point.y>=0&&point.y<=size.y;
+   el.tabIndex=inside?0:-1;el.setAttribute('aria-hidden',String(!inside));
+   if(inside)visible.push({item,el,...point});
   });
-  map.getSource('pin-connectors')?.setData({type:'FeatureCollection',features});
+  const overlaps=(a,b)=>Math.abs(a.x-b.x)<(a.el.offsetWidth+b.el.offsetWidth)/2+3&&Math.abs(a.y-b.y)<(a.el.offsetHeight+b.el.offsetHeight)/2+3;
+  const crowded=new Set();
+  visible.forEach((a,i)=>visible.slice(i+1).forEach(b=>{if(overlaps(a,b)){crowded.add(a);crowded.add(b);}}));
+  crowded.forEach(a=>a.el.classList.add('is-compact'));
+  const placed=[];
+  visible.sort((a,b)=>(b.item.priority||b.item.posts.length)-(a.item.priority||a.item.posts.length)||a.item.key.localeCompare(b.item.key)).forEach(a=>{
+   if(placed.some(b=>overlaps(a,b)))a.el.classList.add('is-dot');
+   placed.push(a);
+  });
  }
  function renderMarkers(){
   const z=map.getZoom()+Math.log2(Math.max(1,700/element.clientWidth)),next=z<=2?'continents':z<=4?'countries':z<9?'destinations':'pubs';
@@ -67,7 +71,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   displayed.forEach(item=>{
    const isPub=item.type==='pub';
    const count=isPub?allPubs.filter(p=>p.city===item.city&&p.country===item.country).findIndex(p=>p.id===item.id)+1:item.posts.length;
-   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'}`;el.dataset.place=item.id;el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
+   const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'}`;el.dataset.place=item.id;el.dataset.longitude=item.lon;el.dataset.latitude=item.lat;el.dataset.short=item.code||item.name.split(/\s+/).map(w=>w[0]).join('').slice(0,3);el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
    el.addEventListener('click',event=>{event.stopPropagation();if(isPub)show(item.id);else if(item.type==='continent')onRegion(item.region);else if(item.type==='country')onCountry(item);else onDestination(item.id);});
    markers.set(item.key,new M.Marker({element:el}).setLngLat([item.lon,item.lat]).addTo(map));
   });
