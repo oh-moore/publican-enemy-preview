@@ -14,7 +14,12 @@
         5909
       ],
       "source": "https://www.buildingsofireland.ie/buildings-search/building/21304406/south-pole-inn-brackloon-co-by-anascaul-co-kerry",
-      "coordinateSource": "https://www.openstreetmap.org/way/907024988"
+      "coordinateSource": "https://www.openstreetmap.org/way/907024988",
+      "image": {
+        "local": "images/5911.jpg",
+        "post": 5909,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "blythe-hill-tavern",
@@ -29,7 +34,13 @@
         4585
       ],
       "source": "https://whelanspubs.co.uk/blythehill/",
-      "coordinateSource": "https://whelanspubs.co.uk/blythehill/"
+      "coordinateSource": "https://whelanspubs.co.uk/blythehill/",
+      "image": {
+        "local": "images/pubs/blythe-hill-tavern.webp",
+        "post": 4585,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/02/1000083555.jpg"
+      }
     },
     {
       "id": "sir-colin-campbell",
@@ -44,7 +55,12 @@
         4209
       ],
       "source": "https://www.sircc.pub/",
-      "coordinateSource": "https://camra.org.uk/pubs/sir-colin-campbell-kilburn-125342"
+      "coordinateSource": "https://camra.org.uk/pubs/sir-colin-campbell-kilburn-125342",
+      "image": {
+        "local": "images/4210.jpg",
+        "post": 4209,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "the-corkonian",
@@ -59,7 +75,12 @@
       "region": "Europe",
       "posts": [
         780
-      ]
+      ],
+      "image": {
+        "local": "images/782.jpg",
+        "post": 780,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "barney-vallelys",
@@ -74,7 +95,12 @@
       "region": "Europe",
       "posts": [
         780
-      ]
+      ],
+      "image": {
+        "local": "images/782.jpg",
+        "post": 780,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-the-college-arms",
@@ -89,7 +115,12 @@
         5297
       ],
       "source": "https://www.openstreetmap.org/way/422540678",
-      "coordinateSource": "https://www.openstreetmap.org/way/422540678"
+      "coordinateSource": "https://www.openstreetmap.org/way/422540678",
+      "image": {
+        "local": "images/5303.jpg",
+        "post": 5297,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-jono-s",
@@ -104,7 +135,12 @@
         4074
       ],
       "source": "https://www.openstreetmap.org/node/10582631413",
-      "coordinateSource": "https://www.openstreetmap.org/node/10582631413"
+      "coordinateSource": "https://www.openstreetmap.org/node/10582631413",
+      "image": {
+        "local": "images/4079.jpg",
+        "post": 4074,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-mccafferty-s-bar",
@@ -119,7 +155,12 @@
         3949
       ],
       "source": "https://www.openstreetmap.org/node/370092612",
-      "coordinateSource": "https://www.openstreetmap.org/node/370092612"
+      "coordinateSource": "https://www.openstreetmap.org/node/370092612",
+      "image": {
+        "local": "images/3951.jpg",
+        "post": 3949,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-homeboy-bar",
@@ -134,7 +175,12 @@
         3926
       ],
       "source": "https://www.openstreetmap.org/node/503882231",
-      "coordinateSource": "https://www.openstreetmap.org/node/503882231"
+      "coordinateSource": "https://www.openstreetmap.org/node/503882231",
+      "image": {
+        "local": "images/3939.jpg",
+        "post": 3926,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-the-cow",
@@ -149,7 +195,12 @@
         3522
       ],
       "source": "https://www.openstreetmap.org/way/121101761",
-      "coordinateSource": "https://www.openstreetmap.org/way/121101761"
+      "coordinateSource": "https://www.openstreetmap.org/way/121101761",
+      "image": {
+        "local": "images/3525.jpg",
+        "post": 3522,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-the-flo-r-n",
@@ -164,7 +215,12 @@
         3484
       ],
       "source": "https://www.openstreetmap.org/way/319902239",
-      "coordinateSource": "https://www.openstreetmap.org/way/319902239"
+      "coordinateSource": "https://www.openstreetmap.org/way/319902239",
+      "image": {
+        "local": "images/3488.jpg",
+        "post": 3484,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-the-tipperary",
@@ -179,7 +235,13 @@
         3425
       ],
       "source": "https://www.openstreetmap.org/way/220287081",
-      "coordinateSource": "https://www.openstreetmap.org/way/220287081"
+      "coordinateSource": "https://www.openstreetmap.org/way/220287081",
+      "image": {
+        "local": "images/pubs/london-the-tipperary.webp",
+        "post": 3425,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2024/04/1000044547.jpg"
+      }
     },
     {
       "id": "london-the-devonshire",
@@ -194,7 +256,12 @@
         2829
       ],
       "source": "https://www.openstreetmap.org/way/153661827",
-      "coordinateSource": "https://www.openstreetmap.org/way/153661827"
+      "coordinateSource": "https://www.openstreetmap.org/way/153661827",
+      "image": {
+        "local": "images/2830.jpg",
+        "post": 2829,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-the-auld-shillelagh",
@@ -210,7 +277,12 @@
         5783
       ],
       "source": "https://www.openstreetmap.org/node/262443436",
-      "coordinateSource": "https://www.openstreetmap.org/node/262443436"
+      "coordinateSource": "https://www.openstreetmap.org/node/262443436",
+      "image": {
+        "local": "images/5631.jpg",
+        "post": 5629,
+        "kind": "article-cover"
+      }
     },
     {
       "id": "london-archway-tavern",
@@ -225,7 +297,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/way/31915414",
-      "coordinateSource": "https://www.openstreetmap.org/way/31915414"
+      "coordinateSource": "https://www.openstreetmap.org/way/31915414",
+      "image": {
+        "local": "images/pubs/london-archway-tavern.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260118_161503.jpg"
+      }
     },
     {
       "id": "london-the-highgate-inn",
@@ -240,7 +318,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/node/4894490332",
-      "coordinateSource": "https://www.openstreetmap.org/node/4894490332"
+      "coordinateSource": "https://www.openstreetmap.org/node/4894490332",
+      "image": {
+        "local": "images/pubs/london-the-highgate-inn.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260130_221906.jpg"
+      }
     },
     {
       "id": "london-moyletts",
@@ -255,7 +339,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/way/594763297",
-      "coordinateSource": "https://www.openstreetmap.org/way/594763297"
+      "coordinateSource": "https://www.openstreetmap.org/way/594763297",
+      "image": {
+        "local": "images/pubs/london-moyletts.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260211_174650.jpg"
+      }
     },
     {
       "id": "london-the-fox",
@@ -270,7 +360,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/way/262258278",
-      "coordinateSource": "https://www.openstreetmap.org/way/262258278"
+      "coordinateSource": "https://www.openstreetmap.org/way/262258278",
+      "image": {
+        "local": "images/pubs/london-the-fox.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260224_165730.jpg"
+      }
     },
     {
       "id": "london-the-peacock",
@@ -285,7 +381,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/way/395695853",
-      "coordinateSource": "https://www.openstreetmap.org/way/395695853"
+      "coordinateSource": "https://www.openstreetmap.org/way/395695853",
+      "image": {
+        "local": "images/pubs/london-the-peacock.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260326_164737.jpg"
+      }
     },
     {
       "id": "london-the-red-bull",
@@ -300,7 +402,13 @@
         8657
       ],
       "source": "https://www.openstreetmap.org/way/78230784",
-      "coordinateSource": "https://www.openstreetmap.org/way/78230784"
+      "coordinateSource": "https://www.openstreetmap.org/way/78230784",
+      "image": {
+        "local": "images/pubs/london-the-red-bull.webp",
+        "post": 8657,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2026/07/20260401_170613.jpg"
+      }
     },
     {
       "id": "london-nancy-spains",
@@ -315,7 +423,13 @@
         6550
       ],
       "source": "https://www.openstreetmap.org/node/4564625488",
-      "coordinateSource": "https://www.openstreetmap.org/node/4564625488"
+      "coordinateSource": "https://www.openstreetmap.org/node/4564625488",
+      "image": {
+        "local": "images/pubs/london-nancy-spains.webp",
+        "post": 6550,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/11/20250918_150908.jpg"
+      }
     },
     {
       "id": "london-the-old-dispensary",
@@ -330,7 +444,13 @@
         6550
       ],
       "source": "https://www.openstreetmap.org/node/333125744",
-      "coordinateSource": "https://www.openstreetmap.org/node/333125744"
+      "coordinateSource": "https://www.openstreetmap.org/node/333125744",
+      "image": {
+        "local": "images/pubs/london-the-old-dispensary.webp",
+        "post": 6550,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/11/20251014_182858.jpg"
+      }
     },
     {
       "id": "london-the-shanakee",
@@ -345,7 +465,13 @@
         6550
       ],
       "source": "https://www.openstreetmap.org/node/27476983",
-      "coordinateSource": "https://www.openstreetmap.org/node/27476983"
+      "coordinateSource": "https://www.openstreetmap.org/node/27476983",
+      "image": {
+        "local": "images/pubs/london-the-shanakee.webp",
+        "post": 6550,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/11/20251028_1904131.jpg"
+      }
     },
     {
       "id": "london-the-old-eagle",
@@ -360,7 +486,13 @@
         6550
       ],
       "source": "https://www.openstreetmap.org/way/844981115",
-      "coordinateSource": "https://www.openstreetmap.org/way/844981115"
+      "coordinateSource": "https://www.openstreetmap.org/way/844981115",
+      "image": {
+        "local": "images/pubs/london-the-old-eagle.webp",
+        "post": 6550,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/11/20251101_163134.jpg"
+      }
     },
     {
       "id": "london-ramble-inn",
@@ -375,7 +507,13 @@
         5834
       ],
       "source": "https://www.openstreetmap.org/node/8736085499",
-      "coordinateSource": "https://www.openstreetmap.org/node/8736085499"
+      "coordinateSource": "https://www.openstreetmap.org/node/8736085499",
+      "image": {
+        "local": "images/pubs/london-ramble-inn.webp",
+        "post": 5834,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/08/20250724_230709.jpg"
+      }
     },
     {
       "id": "london-the-lamb",
@@ -390,7 +528,13 @@
         5834
       ],
       "source": "https://www.openstreetmap.org/node/305415323",
-      "coordinateSource": "https://www.openstreetmap.org/node/305415323"
+      "coordinateSource": "https://www.openstreetmap.org/node/305415323",
+      "image": {
+        "local": "images/pubs/london-the-lamb.webp",
+        "post": 5834,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/08/20250730_1927211.jpg"
+      }
     },
     {
       "id": "london-the-ship",
@@ -405,7 +549,13 @@
         5834
       ],
       "source": "https://www.openstreetmap.org/way/95125312",
-      "coordinateSource": "https://www.openstreetmap.org/way/95125312"
+      "coordinateSource": "https://www.openstreetmap.org/way/95125312",
+      "image": {
+        "local": "images/pubs/london-the-ship.webp",
+        "post": 5834,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/08/videocapture_20250404-184756.jpg"
+      }
     },
     {
       "id": "london-brendan-the-navigator",
@@ -420,7 +570,13 @@
         5834
       ],
       "source": "https://www.openstreetmap.org/way/99431569",
-      "coordinateSource": "https://www.openstreetmap.org/way/99431569"
+      "coordinateSource": "https://www.openstreetmap.org/way/99431569",
+      "image": {
+        "local": "images/pubs/london-brendan-the-navigator.webp",
+        "post": 5834,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/08/videocapture_20250410-114416.jpg"
+      }
     },
     {
       "id": "london-the-faltering-fullback",
@@ -435,7 +591,13 @@
         5783
       ],
       "source": "https://www.openstreetmap.org/way/536515003",
-      "coordinateSource": "https://www.openstreetmap.org/way/536515003"
+      "coordinateSource": "https://www.openstreetmap.org/way/536515003",
+      "image": {
+        "local": "images/pubs/london-the-faltering-fullback.webp",
+        "post": 5783,
+        "kind": "named-section",
+        "source": "https://publicanenemy.com/wp-content/uploads/2025/08/20250603_185029.jpg"
+      }
     }
   ]
 }
