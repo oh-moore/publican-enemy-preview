@@ -202,7 +202,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  document.querySelectorAll('[data-region-select]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.regionSelect)));
  document.querySelectorAll('[data-collection]').forEach(b=>b.addEventListener('click',()=>{state.collection=b.dataset.collection;state.region=null;state.country=null;state.place=null;refresh();}));
  document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{state.city=null;setLayer(b.dataset.layer);reset();}));
- document.querySelector('#map-style').addEventListener('change',e=>{state.streetMode=e.target.value==='street';if(!state.streetMode){state.city=null;state.place=null;setLayer('stories');}refresh();});
+ document.querySelector('#map-style').addEventListener('change',e=>{state.streetMode=e.target.value==='street';if(!state.streetMode){stage.classList.remove('has-street-map');streetElement.hidden=true;cityActive=false;state.city=null;state.place=null;setLayer('stories');}refresh();});
  document.querySelector('#world-reset').addEventListener('click',reset);
  document.querySelector('#reset-view').addEventListener('click',()=>{if(cityActive&&cityMap){state.place=null;cityMap.reset();renderPanel();}else refresh();});
  document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1));document.querySelector('#zoom-out').addEventListener('click',()=>zoom(-1));
