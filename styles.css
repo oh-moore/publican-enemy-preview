@@ -61,3 +61,6 @@ body[data-theme="pub"] .pub-book .book-cover{width:235px;transform:rotate(5deg);
 [data-logo="signwriter"] .logo-art{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,0 10%,4% 10%)}
 [data-logo="rebel"] .logo-art{clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 8%,7% 8%)}
 [data-logo="local"] .logo-art{clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 9%,5% 9%)}
+
+.pub-map-section{padding:0 4% 56px;background:#f3e9cd;color:#173f33;scroll-margin-top:76px}
+@media(max-width:767px){.pub-map-section{padding:0 4% 36px}}
