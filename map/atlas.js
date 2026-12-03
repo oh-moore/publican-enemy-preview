@@ -8,7 +8,7 @@ const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=html=>{const d=document.createElement('textarea');d.innerHTML=html.replace(/<[^>]*>/g,' ');return d.value;};
 export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=false,mode='atlas'}){
- const responses=await Promise.all(['land','places','pubs'].map(name=>fetch(`map/${name}.json`)));
+ const responses=await Promise.all(['land','places','pubs'].map(name=>fetch(`map/${name}.json?v=22`)));
  if(responses.some(r=>!r.ok))throw Error('Map data could not load');
  const [land,catalog,pubCatalog]=await Promise.all(responses.map(r=>r.json()));
  let places=catalog.places;
