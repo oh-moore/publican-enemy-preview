@@ -215,3 +215,8 @@ body[data-theme="pub"]{background:var(--page-surface,#f6f5ef)}
 body[data-theme="pub"] #pub-map .atlas{box-shadow:0 18px 36px -24px #102e2955,0 4px 12px -6px #102e2926}
 
 body[data-theme="pub"] #pub-map .atlas{border-radius:10px;overflow:hidden;box-shadow:0 24px 44px -20px #102e2959,0 8px 18px -8px #102e2940,0 2px 4px #102e291a}
+
+body[data-theme="pub"] .site-header nav{font-size:15px;gap:26px}
+@media(max-width:767px){body[data-theme="pub"] .site-header nav{font-size:13px;gap:8px;row-gap:12px}}
+@media(min-width:900px) and (max-width:1100px){body[data-theme="pub"] .site-header{flex-wrap:nowrap;gap:24px}body[data-theme="pub"] .site-header nav{width:auto;flex-wrap:nowrap;gap:16px;font-size:15px}body[data-theme="pub"] .brand-review{width:168px;flex-shrink:0}body[data-theme="pub"] .brand-review .wordmark{width:168px!important;height:68px}body[data-theme="pub"] .site-header .header-socials{padding-left:10px}}
+@media(min-width:768px) and (max-width:899px){body[data-theme="pub"] .site-header{flex-wrap:wrap;gap:16px}body[data-theme="pub"] .site-header nav{width:100%;justify-content:space-between;gap:16px}}

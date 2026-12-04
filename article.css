@@ -55,3 +55,16 @@ body:has(.article-page) .wordmark{width:160px}
 .article-body>figure{max-width:850px}
 @media(max-width:900px){.article-opening{grid-template-columns:minmax(0,1fr) 230px;gap:28px;padding:24px 28px}.article-cover{max-width:230px}.article-heading:has(.article-deck) h1{font-size:48px}.article-body{padding:0 28px}}
 @media(max-width:600px){.article-opening{grid-template-columns:minmax(0,1fr) 105px;gap:16px;padding:24px 20px;align-items:start;margin-bottom:24px}.article-cover{margin-top:46px;padding:0 7px 7px 0}.article-cover:before{inset:10px 0 0 10px}.article-heading:has(.article-deck) h1,.article-heading h1{font-size:32px;letter-spacing:-.04em}.article-back{font-size:11px;margin-bottom:20px}.article-heading .eyebrow{font-size:8px;letter-spacing:.1em;margin-bottom:12px}.article-deck{font-size:16px;margin-top:12px}.article-meta{font-size:10px;margin-top:16px;padding-top:12px}.article-meta span{margin:0 4px}.article-body{padding:0 20px;font-size:17px}.article-opening.without-photo{grid-template-columns:1fr}}
+
+/* Keep photographs within the reading rhythm, including legacy Jetpack galleries. */
+.article-body>figure.wp-block-image{max-width:620px;margin:28px auto}
+.article-body>figure.wp-block-image img,.article-body>p img{display:block;width:auto;max-width:100%;height:auto;max-height:440px;object-fit:contain;margin:0 auto}
+.article-body .article-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin:28px 0}
+.article-body .article-photo-grid figure{margin:0;min-width:0}
+.article-body .article-photo-grid img{display:block;width:100%;height:260px;object-fit:contain;margin:0;background:#eceee6}
+.article-body .article-photo-grid a{display:block}
+.article-body .article-photo-grid figcaption{font-size:12px;margin-top:8px;text-align:left}
+@media(max-width:600px){.article-body>figure.wp-block-image img,.article-body>p img{max-height:320px}.article-body .article-photo-grid{gap:12px;margin:24px 0}.article-body .article-photo-grid img{height:180px}}
+@media(max-width:360px){.article-body .article-photo-grid img{height:150px}}
+
+.article-video{margin:28px 0}.article-video iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;background:#173d31}.article-video>a{display:inline-block;margin-top:10px;font:13px var(--sans)}

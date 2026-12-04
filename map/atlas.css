@@ -167,3 +167,5 @@ body[data-theme=atlas]{--paper:#fff6e6;--ink:#25324b;--accent:#a13a24;--muted:#6
 @media(max-width:480px){.map-controls-bar{top:12px;right:12px}}
 
 .atlas-panel .panel-heading[hidden]{display:none}.atlas-panel .atlas-search{display:flex;align-items:center;gap:12px;margin:0 0 24px;padding:14px 12px;background:#fffdf5;border:2px solid #607566;border-radius:2px}.atlas-panel .atlas-search:focus-within{border-color:#173f33;box-shadow:0 0 0 3px #173f3320}.atlas-panel .atlas-search svg{flex-shrink:0;width:20px;height:20px}.atlas-panel .atlas-search input{width:100%;min-width:0;font-size:14px;color:#173f33;background:transparent;padding:0;border:0}.atlas-panel .atlas-search input::placeholder{color:#566b60;opacity:1}.atlas-panel .atlas-search[hidden]{display:none}
+
+.atlas-story .story-location{display:block;font-size:12px;line-height:1.45;font-weight:600;letter-spacing:.015em;text-transform:none;margin-bottom:7px;color:#476452}

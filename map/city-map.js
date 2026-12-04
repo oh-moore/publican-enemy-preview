@@ -38,8 +38,8 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   const linked=pub.posts.map(id=>posts.find(p=>p.id===id)).filter(Boolean);
   const post=linked.find(p=>p.id===pub.image?.post)||linked[0];if(!post)return `<strong>${escape(pub.name)}</strong>`;
   const url=p=>articleUrl(p,mode,mentions(p,[pub],pub.name)[0]);
-  const photo=pub.image?.local||media[post.featured_media]?.local;const relationship=pub.articleRelationships?.find(r=>r.post===post.id)?.relationship||pub.relationship;
-  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3>${pub.statusNote?`<p class="pub-popup-status">${escape(pub.statusNote)}</p>`:''}<p class="pub-popup-source">${relationship==='reader-suggestion'?'Reader suggestion':relationship==='featured-non-irish'?'Other bar in the article':relationship==='recommended-non-irish'?'Recommended in the article':'From Colm’s article'}</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a>${pub.coordinatePrecision==='inferred-city'?'':`<button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button>`}</div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
+  const photo=pub.image?.local||media[post.featured_media]?.local;
+  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a></div></div></article>`;
  }
  function showStories(item){
   closePopup();
@@ -49,7 +49,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
    const place=places.find(d=>d.posts.includes(post.id))||item;
    const url=contextualUrl(post,mode,allPubs,place.mentionName||place.name);
    const photo=media[post.featured_media]?.local;
-   return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url}"><img src="${escape(photo)}" alt="" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(place.mentionContext||place.name)}</h3><p class="pub-popup-source">${escape(place.locationStatus||'Story location · no verified pub pin')}</p><a class="pub-popup-title" href="${url}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url}">Read the mention →</a></div></div></article>`;
+   return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url}"><img src="${escape(photo)}" alt="" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(place.mentionContext||place.name)}</h3><a class="pub-popup-title" href="${url}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url}">Read article →</a></div></div></article>`;
   }).join('');
   popup=new M.Popup({className:'pub-street-popup',offset:18,maxWidth:'270px',focusAfterOpen:false}).setLngLat([item.lon,item.lat]).setHTML(cards).addTo(map);
  }
@@ -127,6 +127,8 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  map.on('moveend',()=>{navigating=false;layoutPins();});
  updateDecoration();
  return {
+  snapshot(){return {center:map.getCenter().toArray(),zoom:map.getZoom(),target:currentTarget,targetKey,contentLayer};},
+  restore(view,selectedId){navigating=true;currentTarget=view.target;targetKey=view.targetKey;contentLayer=view.contentLayer;map.jumpTo({center:view.center,zoom:view.zoom});band=null;renderMarkers();updateDecoration();if(selectedId)show(selectedId);},
   update(target){currentTarget=target;contentLayer=target.layer||'stories';element.hidden=false;map.resize();const key=target.city?`city:${target.city.country}/${target.city.name}`:target.country?`country:${target.country}`:target.region?`region:${target.region}`:'world';if(key!==targetKey){targetKey=key;band=null;fitTarget(target);}else renderMarkers();if(target.selectedId){if(map.isMoving())map.once('moveend',()=>{if(targetKey===key)show(target.selectedId);});else show(target.selectedId);}onZoom(map.getZoom(),0,19);},
   zoom(direction){map.zoomTo(Math.max(0,Math.min(19,map.getZoom()+direction)),{duration:reduced?0:250});},
   reset(){if(currentTarget)fitTarget(currentTarget);},

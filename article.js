@@ -9,11 +9,24 @@ export async function mountArticle({app,posts,media,places,nav,footer,book,cta,m
  const locations=places.places.filter(p=>p.posts.includes(post.id));
  const label=[...new Set(locations.map(p=>p.country))].join(' / ')||'From the journal';
  const doc=new DOMParser().parseFromString(post.content.rendered,'text/html');
+ // Retain recognised video content before removing arbitrary embed markup.
+ const videos=[];
+ doc.querySelectorAll('iframe[src]').forEach(frame=>{
+  try{const source=new URL(frame.getAttribute('src'));const match=source.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})$/);
+   if(['www.youtube.com','youtube.com','www.youtube-nocookie.com'].includes(source.hostname)&&match){
+    const slot=doc.createElement('div');slot.className='article-video';frame.replaceWith(slot);videos.push({slot,id:match[1]});
+   }
+  }catch{}
+ });
  doc.querySelectorAll('script,style,iframe,object,embed,form,input,button,link,meta').forEach(el=>el.remove());
  const byLink=new Map(posts.map(p=>[new URL(p.link).pathname.replace(/\/$/,''),p]));
  doc.querySelectorAll('*').forEach(el=>{
   for(const a of [...el.attributes])if(a.name.startsWith('on')||a.name==='style'||a.name==='srcdoc')el.removeAttribute(a.name);
   for(const key of ['href','src'])if(/^\s*(javascript|data|vbscript):/i.test(el.getAttribute(key)||''))el.removeAttribute(key);
+ });
+ videos.forEach(({slot,id})=>{
+  const frame=doc.createElement('iframe');frame.src=`https://www.youtube-nocookie.com/embed/${id}`;frame.title='Publican Enemy video';frame.loading='lazy';frame.allow='fullscreen; picture-in-picture';frame.setAttribute('allowfullscreen','');slot.append(frame);
+  const link=doc.createElement('a');link.href=`https://www.youtube.com/watch?v=${id}`;link.textContent='Watch on YouTube ↗';slot.append(link);
  });
  doc.querySelectorAll('h1').forEach(el=>{const h=doc.createElement('h2');h.innerHTML=el.innerHTML;el.replaceWith(h);});
  doc.querySelectorAll('img').forEach(img=>{
@@ -26,11 +39,49 @@ export async function mountArticle({app,posts,media,places,nav,footer,book,cta,m
    if(local){a.href=url(local)+dest.hash;a.removeAttribute('target');}else {a.href=dest.href;a.target='_blank';a.rel='noopener';}
   }catch{a.removeAttribute('href');}
  });
+ // WordPress can give a cropped featured image a different attachment ID.
+ // Match the underlying upload filename as well as the attachment ID.
+ const imageKey=value=>{
+  if(!value)return '';
+  try{return decodeURIComponent(new URL(value,'https://publicanenemy.com').pathname.split('/').pop()).replace(/^cropped-/,'').replace(/-(?:\d+x\d+|scaled|rotated)(?=\.[^.]+$)/g,'').toLowerCase();}catch{return '';}
+ };
+ const featured=media[post.featured_media];
+ const featuredKeys=new Set([featured?.source,featured?.original,featured?.local].map(imageKey).filter(Boolean));
+ const opening=doc.body.firstElementChild;
+ const openingImage=opening?.matches('figure,p')&&opening.querySelectorAll('img').length===1?opening.querySelector('img'):null;
+ if(featured?.local&&openingImage){
+  const id=openingImage.getAttribute('data-attachment-id')||openingImage.className.match(/wp-image-(\d+)/)?.[1];
+  const variants=[openingImage.getAttribute('src'),openingImage.getAttribute('data-orig-file'),media[id]?.source,media[id]?.original];
+  if(String(id)===String(post.featured_media)||variants.some(value=>featuredKeys.has(imageKey(value)))){
+   if(opening.matches('p')){const link=openingImage.closest('a');if(link&&link.textContent.trim()==='')link.remove();else openingImage.remove();}
+   else {
+   const caption=opening.querySelector('figcaption');
+   if(caption?.textContent.trim()){const p=doc.createElement('p');p.className='article-photo-credit';p.append(...caption.childNodes);opening.replaceWith(p);}else opening.remove();
+   }
+  }
+ }
+ // Flatten legacy WordPress gallery wrappers while retaining photo order and captions.
+ doc.querySelectorAll('.wp-block-jetpack-tiled-gallery,.wp-block-gallery').forEach(gallery=>{
+  const tiles=[...gallery.querySelectorAll('img')].map(img=>{
+   const figure=doc.createElement('figure');
+   const original=img.closest('figure');
+   const caption=original?.querySelector('figcaption');
+   const link=img.closest('a');figure.append(link&&gallery.contains(link)?link:img);
+   if(caption)figure.append(caption);
+   return figure;
+  });
+  if(tiles.length){gallery.replaceChildren(...tiles);gallery.className='article-photo-grid';}
+ });
+ // Only group adjacent images, never move images across a paragraph or pub anchor.
+ const isPhoto=el=>el?.matches('figure.wp-block-image')&&el.querySelectorAll('img').length===1;
+ for(const node of [...doc.body.children]){
+  if(!isPhoto(node)||node.parentElement!==doc.body)continue;
+  const group=[node];let next=node.nextElementSibling;
+  while(isPhoto(next)){group.push(next);next=next.nextElementSibling;}
+  if(group.length>1){const grid=doc.createElement('div');grid.className='article-photo-grid';node.before(grid);group.forEach(figure=>grid.append(figure));}
+ }
  const {pubs}=await fetch('map/pubs.json').then(r=>r.json());
  anchorMentions(doc,post,pubs);
- // The featured photograph is already presented in the article header.
- const first=doc.querySelector('figure');
- if(first?.querySelector(`.wp-image-${post.featured_media}`))first.remove();
  const related=posts.filter(p=>p.id!==post.id&&locations.some(l=>l.posts.includes(p.id))).slice(0,3);
  const picks=related.length?related:posts.filter(p=>p.id!==post.id).slice(0,3);
  const photo=media[post.featured_media]?.local;

@@ -1,5 +1,5 @@
 import {articleUrl,mentions,contextualUrl} from '../article-links.js';
-import {createCityMap} from './city-map.js?v=35';
+import {createCityMap} from './city-map.js?v=37';
 const regions=['Europe','Asia','Africa','North America','South America','Oceania'];
 const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,6 +30,16 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
  if(embedded){const template=document.createElement('template');template.innerHTML=markup;app.replaceChildren(template.content.querySelector('.atlas'));}else app.innerHTML=markup;
  const stage=document.querySelector('#map-stage'),results=document.querySelector('#atlas-results');
  let cityMap=null,cityLoading=null,cityRequest=0;
+ let savedMap=history.state?.atlasView;
+ if(savedMap){Object.assign(state,savedMap.state);setLayer(state.layer);}
+ // Save on the originating history entry, so separate visits retain separate views.
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if(!link||!link.closest('.atlas')||!cityMap)return;
+  const url=new URL(link.href,location.href);
+  if(url.origin!==location.origin||!url.searchParams.has('post'))return;
+  history.replaceState({...history.state,atlasView:{state:{...state},view:cityMap.snapshot(),scrollY:window.scrollY,panelScroll:document.querySelector('.atlas-panel').scrollTop,resultsScroll:results.scrollTop}},'');
+ },{capture:true});
  const streetElement=document.querySelector('#street-map');
  async function syncCityMap(){
   const request=++cityRequest;
@@ -44,7 +54,12 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
     onZoom:(z,min,max)=>{document.querySelector('#zoom-out').disabled=z<=min;document.querySelector('#zoom-in').disabled=z>=max;}});
    cityMap=await cityLoading;
    if(request!==cityRequest)return;
-   cityMap.update({city,layer:state.layer,region:state.region,country:state.country,selectedId:selectedPub?.id});
+   if(savedMap){
+    const saved=savedMap;savedMap=null;
+    state.query=saved.state.query;document.querySelector('#atlas-query').value=state.query;renderResults();
+    cityMap.restore(saved.view,selectedPub?.id);
+    requestAnimationFrame(()=>{document.querySelector('.atlas-panel').scrollTop=saved.panelScroll;results.scrollTop=saved.resultsScroll;window.scrollTo({top:saved.scrollY,behavior:'instant'});});
+   }else cityMap.update({city,layer:state.layer,region:state.region,country:state.country,selectedId:selectedPub?.id});
   }catch(error){cityLoading=null;streetElement.innerHTML='<p class="map-unavailable">The map couldn’t load. You can still browse the stories alongside it.</p>';console.error(error);}
  }
  function activePlaces(){return places.filter(p=>(!state.region||p.region===state.region)&&(!state.country||p.country===state.country)&&(!state.city||p.city===state.city.name)&&(!state.place||state.city||p.id===state.place));}
@@ -67,7 +82,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   if(state.collection==='countries')found=found.filter(p=>!londonPostIds.has(p.id)&&!listPostIds.has(p.id)&&!readerPosts.has(p.id)&&postPlaces.get(p.id).some(place=>place.kind==='story'));
   if(state.collection==='london')found=found.filter(p=>londonPostIds.has(p.id));
   document.querySelector('#atlas-count').textContent=`${found.length} ${found.length===1?'story':'stories'}${q?' matching “'+state.query+'”':''}`;
-  results.innerHTML=found.length?found.map(p=>{const locs=postPlaces.get(p.id),image=media[p.featured_media]?.local;const label=readerPosts.has(p.id)?'READER SUGGESTIONS':locs.some(l=>l.kind==='culture')?'CULTURE & GUINNESS':locs.length?locs.length>1?'MULTIPLE DESTINATIONS':locs[0].name.toUpperCase():'AROUND THE WORLD';return `<a class="atlas-story" href="${contextualUrl(p,mode,pubs,q||(state.collection==='london'?'London':null)||state.city?.name||state.country||state.region)}">${image?`<img src="${escape(image)}" alt="" loading="lazy">`:'<span class="story-monogram" aria-hidden="true">PE.</span>'}<span><small>${escape(label)}</small><h3>${escape(p.displayTitle)}</h3><span class="read-story">Read the story ↗</span></span></a>`;}).join(''):`<div class="atlas-empty"><span>Still on the list.</span><p>${q?'No matching stories. Try a country, a pub or a different spelling.':'No mapped public stories here yet. There’s plenty to explore elsewhere.'}</p><button id="empty-reset">Explore all 88 stories ↗</button></div>`;
+  results.innerHTML=found.length?found.map(p=>{const locs=postPlaces.get(p.id),image=media[p.featured_media]?.local;const countryLabel=[...new Set(locs.map(l=>l.country===l.name?l.country:`${l.country} – ${l.name}`))].join(' · ');const label=state.collection==='countries'?countryLabel:readerPosts.has(p.id)?'READER SUGGESTIONS':locs.some(l=>l.kind==='culture')?'CULTURE & GUINNESS':locs.length?locs.length>1?'MULTIPLE DESTINATIONS':locs[0].name.toUpperCase():'AROUND THE WORLD';return `<a class="atlas-story" href="${contextualUrl(p,mode,pubs,q||(state.collection==='london'?'London':null)||state.city?.name||state.country||state.region)}">${image?`<img src="${escape(image)}" alt="" loading="lazy">`:'<span class="story-monogram" aria-hidden="true">PE.</span>'}<span><small class="story-location">${escape(label)}</small><h3>${escape(p.displayTitle)}</h3><span class="read-story">Read the story ↗</span></span></a>`;}).join(''):`<div class="atlas-empty"><span>Still on the list.</span><p>${q?'No matching stories. Try a country, a pub or a different spelling.':'No mapped public stories here yet. There’s plenty to explore elsewhere.'}</p><button id="empty-reset">Explore all 88 stories ↗</button></div>`;
   document.querySelector('#empty-reset')?.addEventListener('click',reset);
  }
  function renderPanel(){
