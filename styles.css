@@ -145,3 +145,73 @@ body[data-theme="pub"] .pub-hero{padding-top:48px}
 .discovery-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}.discovery-modes{display:flex;gap:20px}.discovery-modes button{padding:10px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font:inherit}.discovery-modes button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.discovery-arrows{display:flex;gap:8px}.discovery-arrows button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:24px}.discovery-arrows button:disabled{opacity:.3;cursor:default}.discovery-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#839581 transparent}.discovery-track .place-photo{display:block;width:100%;height:340px;scroll-snap-align:start;color:white;border:0;background:var(--ink);text-decoration:none}.discovery-track .place-photo strong{font-size:clamp(26px,3vw,44px);line-height:1.08}.discovery-track .discovery-list strong{font-size:clamp(25px,2.4vw,34px)}.discovery-track .place-photo>span{padding:24px}.discovery-track small{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}.discovery-placeholder{display:grid;place-items:center;height:100%;font:80px var(--serif);color:var(--paper)}
 @media(max-width:1023px){.discovery-track{grid-auto-columns:calc((100% - 24px)/2)}}
 @media(max-width:600px){.discovery-track{grid-auto-columns:86%;gap:24px}.discovery-track .place-photo{height:300px}.discovery-tools{align-items:flex-end;gap:8px}.discovery-modes{gap:14px}.discovery-modes button{font-size:12px}.discovery-arrows{gap:4px}.discovery-arrows button{width:36px;height:44px}.discovery-track .place-photo strong{font-size:34px}.discovery-track .discovery-list strong{font-size:29px}}
+
+/* Public House: shared alignment and a quieter editorial rhythm. */
+body[data-theme="pub"]{--page-surface:#f6f5ef}
+body[data-theme="pub"] .pub-hero{grid-template-columns:1.15fr 1fr;gap:64px;padding-top:48px;padding-bottom:52px}
+body[data-theme="pub"] .pub-side h1{font-size:clamp(48px,5.3vw,76px);line-height:1.05;letter-spacing:-.035em}
+body[data-theme="pub"] .pub-side>p:not(.release){font-size:15px;line-height:1.65;max-width:380px}
+body[data-theme="pub"] .pub-map-section{background:var(--page-surface);padding:40px 7% 32px;border-top:0}
+body[data-theme="pub"] .pub-map-heading{padding:0 0 24px}
+body[data-theme="pub"] .pub-map-heading h2{font-size:clamp(30px,3vw,42px)}
+body[data-theme="pub"] .pub-destinations{background:var(--page-surface);padding:36px 7% 48px;border:0}
+.pub-destinations .section-heading{margin-bottom:20px}
+.pub-destinations .section-heading h2{font-size:clamp(30px,3vw,42px)}
+.pub-destinations .discovery-tools{margin-bottom:20px}
+.pub-destinations .discovery-modes button{font-size:13px}
+.pub-destinations .discovery-modes button[aria-pressed=true]{font-weight:500}
+.pub-destinations .discovery-track .place-photo strong{font-weight:400}
+body[data-theme="pub"] .article-page{background:var(--page-surface)}
+/* An inset green note, rather than another full-width headline band. */
+.pub-quote{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:28px;margin:0;padding:24px calc(7% + 24px);background:#21483b;color:#f3eedd;border:0;border-left:solid var(--page-surface,#f6f5ef);border-right:solid var(--page-surface,#f6f5ef);border-left-width:7vw;border-right-width:7vw;padding-left:24px;padding-right:24px;text-align:left}
+.pub-quote .quote-photo{display:block;height:96px;overflow:hidden;border:0;padding:0;opacity:.9}
+.pub-quote .quote-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pub-quote .quote-copy{max-width:850px}
+.pub-quote blockquote{margin:0 0 12px}
+.pub-quote blockquote p{margin:0;max-width:850px;font:400 clamp(19px,1.65vw,23px)/1.5 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
+.pub-quote .quote-copy>a{font:400 11px/1.5 var(--sans);color:#cad5c5;text-decoration:none;border-bottom:1px solid #718a78;padding-bottom:3px}
+.pub-quote .quote-copy>a:hover{color:#fff5de;border-color:#fff5de}
+.pub-quote a:focus-visible{outline:2px solid #f3e8cd;outline-offset:4px}
+body[data-theme="pub"] .about-section{background:#e4e7dc;padding:48px 7%;border-top:1px solid #c5cdbf;gap:48px}
+body[data-theme="pub"] .about-section h2{font-size:clamp(32px,3vw,42px)}
+body[data-theme="pub"] .about-emblem .pint-drawing{width:84px}
+@media(max-width:767px){
+ body[data-theme="pub"] .pub-hero{grid-template-columns:1fr;gap:24px;padding-top:32px;padding-bottom:36px}
+ body[data-theme="pub"] .pub-side h1{font-size:clamp(44px,10.5vw,68px)}
+ body[data-theme="pub"] .pub-map-section{padding:28px 7% 24px}
+ body[data-theme="pub"] .pub-map-heading{padding-bottom:20px}
+ body[data-theme="pub"] .pub-destinations{padding:28px 7% 36px}
+ body[data-theme="pub"] .about-section{padding:36px 7%;gap:24px}
+ .pub-quote{grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 16px}
+ .pub-quote .quote-photo{height:80px;align-self:start}
+ .pub-quote blockquote p{font-size:17px;line-height:1.5}
+ .pub-quote .quote-copy>a{font-size:11px}
+ .pub-destinations .discovery-modes button{font-size:12px}
+}
+
+.site-header .header-socials{display:flex;align-items:center;gap:4px;padding-left:16px;margin-left:0;border-left:1px solid #a6b5a466}
+.site-header .header-socials a{display:grid!important;place-items:center;width:30px;height:36px;color:inherit;opacity:.75;transition:opacity .15s}
+.site-header .header-socials a:hover{opacity:1;color:inherit}
+.header-socials svg{width:17px;height:17px}
+@media(max-width:767px){.site-header .header-socials{padding-left:8px;gap:0}.site-header .header-socials a{width:26px;height:36px}.header-socials svg{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.site-header .header-socials a{transition:none}}
+
+/* A small speech tail makes the quote feel conversational. */
+.pub-quote{position:relative;margin:0 7% 14px;border:0;border-radius:18px;padding:24px;isolation:isolate}
+.pub-quote::after{content:"";position:absolute;left:52px;bottom:-12px;width:24px;height:24px;background:#21483b;clip-path:polygon(0 0,100% 0,0 100%)}
+.pub-quote .quote-photo{border-radius:8px}
+@media(max-width:767px){.pub-quote{padding:20px 16px;border-radius:14px}.pub-quote::after{left:36px}}
+
+/* A floating quotation on the same paper as its neighbouring sections. */
+body[data-theme="pub"]{background:var(--page-surface,#f6f5ef)}
+.pub-quote{width:calc(86% - 48px);max-width:1000px;margin:16px auto 28px;padding:28px 32px 28px 92px;grid-template-columns:minmax(0,1fr);min-height:144px;border-radius:20px 20px 20px 5px;background:#21483b;box-shadow:0 18px 32px -20px #102e2966,0 5px 12px -7px #102e2933}
+.pub-quote .quote-photo{position:absolute;left:-28px;top:24px;width:92px;height:100px;border-radius:5px;transform:rotate(-4deg);border:4px solid #f6f5ef;box-shadow:0 5px 12px #102e2933;opacity:1}
+.pub-quote::after{left:42px;bottom:-10px;width:20px;height:20px}
+.pub-quote blockquote p{font-weight:400;font-size:clamp(20px,1.8vw,25px);line-height:1.5;max-width:740px}
+.pub-quote .quote-copy>a{color:#c9d6c7;font-size:11px;border-bottom:0}
+.pub-quote .quote-copy>a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){.pub-quote{width:calc(86% - 12px);margin:20px auto 28px;padding:24px 20px 24px 68px;min-height:130px;border-radius:16px 16px 16px 4px}.pub-quote .quote-photo{width:64px;height:76px;left:-16px;top:24px;border-width:3px}.pub-quote blockquote p{font-size:18px;line-height:1.45}.pub-quote::after{left:32px}}
+
+body[data-theme="pub"] #pub-map .atlas{box-shadow:0 18px 36px -24px #102e2955,0 4px 12px -6px #102e2926}
+
+body[data-theme="pub"] #pub-map .atlas{border-radius:10px;overflow:hidden;box-shadow:0 24px 44px -20px #102e2959,0 8px 18px -8px #102e2940,0 2px 4px #102e291a}
