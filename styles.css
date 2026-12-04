@@ -93,3 +93,55 @@ body[data-theme="pub"] .pub-book .book-cover{width:min(235px,100%);margin:0;tran
 /* Keep the cover inside the central glass, clear of the cross and sill. */
 body[data-theme="pub"] .pub-book{padding:0;aspect-ratio:440/600;display:block}
 body[data-theme="pub"] .pub-book .book-cover{position:absolute;left:50%;top:30%;width:49%;margin:0;transform:translateX(-50%) rotate(3deg)}
+
+/* Cream interlude separates the book launch from the interactive atlas. */
+.pub-map-section{background:var(--paper);padding:0 4% 52px;border-top:5px solid #c3a46b}
+.pub-map-heading{display:flex;align-items:center;gap:24px;padding:36px 3%;color:var(--ink)}
+.pub-map-heading h2{font-size:clamp(30px,3.4vw,48px);flex:1}
+.pub-map-heading h2 em{color:#647454}
+.map-compass{font-size:46px;line-height:1;color:#86703e}
+.pub-map-heading .text-link{white-space:nowrap}
+.pub-map-section+.pub-destinations{border-top:1px solid var(--line)}
+@media(max-width:767px){.pub-map-section{padding:0 4% 28px}.pub-map-heading{padding:28px 2%;gap:14px;flex-wrap:wrap}.map-compass{font-size:32px}.pub-map-heading h2{font-size:32px}.pub-map-heading .text-link{margin-left:46px}}
+@media(max-width:767px){.pub-map-heading{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px 14px}.pub-map-heading .text-link{grid-column:2;margin-left:0;justify-self:start}.pub-map-heading h2{font-size:32px}}
+.pub-map-heading{display:block;padding:32px 0}
+@media(max-width:767px){.pub-map-heading{display:block;padding:24px 0}}
+
+/* Compact green masthead preserves the original cream identity. */
+body[data-theme="pub"] .site-header{background:var(--ink);color:var(--paper);padding:14px 7%;border-bottom:1px solid #ffffff26}
+body[data-theme="pub"] .brand-review{width:200px;color:#f7f0de}
+body[data-theme="pub"] .brand-review .wordmark{width:200px!important;height:81px}
+body[data-theme="pub"] .brand-established{font-size:9px;margin:3px 0 0}
+body[data-theme="pub"] .site-header nav a:hover,body[data-theme="pub"] .site-header nav button:hover{color:#edc987}
+body[data-theme="pub"] .pub-hero{padding-top:24px;padding-bottom:40px;min-height:0}
+body[data-theme="pub"] .pub-side h1{margin-top:0}
+@media(max-width:767px){
+ body[data-theme="pub"] .site-header{padding:14px 7%;gap:16px}
+ body[data-theme="pub"] .brand-review{width:168px}
+ body[data-theme="pub"] .brand-review .wordmark{width:168px!important;height:68px}
+ body[data-theme="pub"] .site-header nav{width:100%;justify-content:space-between;gap:8px}
+ body[data-theme="pub"] .pub-hero{padding-top:28px;padding-bottom:32px}
+}
+
+/* Pint-glass alternative to the stained-glass book surround. */
+body[data-theme="pub"] .pub-book::before{background-image:url('brand/book-pint.svg')}
+body[data-theme="pub"] .pub-book .book-cover{top:27%;width:51%;transform:translateX(-50%) rotate(-3deg);box-shadow:8px 12px 20px #0006}
+
+body[data-theme="pub"] .site-header{border-bottom:2px solid #bfa467}
+body[data-theme="pub"] .pub-hero{padding-left:7%;padding-right:7%}
+
+/* Let the book cover stand on its own. */
+body[data-theme="pub"] .pub-book{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;padding:24px 20px;filter:none}
+body[data-theme="pub"] .pub-book::before{display:none}
+body[data-theme="pub"] .pub-book .book-cover{position:relative;left:auto;top:auto;width:85%;max-width:340px;margin:0;transform:rotate(-3deg);box-shadow:16px 24px 32px #061c16a6,3px 5px 8px #061c1666}
+@media(max-width:767px){body[data-theme="pub"] .pub-book{padding:18px 20px 28px}body[data-theme="pub"] .pub-book .book-cover{width:90%;max-width:290px}}
+
+body[data-theme="pub"] .site-header{border-bottom:1px solid #839581}
+body[data-theme="pub"] .pub-hero{padding-top:48px}
+.pub-map-section{border-top:1px solid #839581}
+@media(max-width:767px){body[data-theme="pub"] .pub-hero{padding-top:40px}}
+
+/* Photo-led discovery: swipe, arrow through, or browse countries alphabetically. */
+.discovery-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}.discovery-modes{display:flex;gap:20px}.discovery-modes button{padding:10px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font:inherit}.discovery-modes button[aria-pressed=true]{border-color:var(--ink);font-weight:700}.discovery-arrows{display:flex;gap:8px}.discovery-arrows button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:24px}.discovery-arrows button:disabled{opacity:.3;cursor:default}.discovery-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#839581 transparent}.discovery-track .place-photo{display:block;width:100%;height:340px;scroll-snap-align:start;color:white;border:0;background:var(--ink);text-decoration:none}.discovery-track .place-photo strong{font-size:clamp(26px,3vw,44px);line-height:1.08}.discovery-track .discovery-list strong{font-size:clamp(25px,2.4vw,34px)}.discovery-track .place-photo>span{padding:24px}.discovery-track small{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}.discovery-placeholder{display:grid;place-items:center;height:100%;font:80px var(--serif);color:var(--paper)}
+@media(max-width:1023px){.discovery-track{grid-auto-columns:calc((100% - 24px)/2)}}
+@media(max-width:600px){.discovery-track{grid-auto-columns:86%;gap:24px}.discovery-track .place-photo{height:300px}.discovery-tools{align-items:flex-end;gap:8px}.discovery-modes{gap:14px}.discovery-modes button{font-size:12px}.discovery-arrows{gap:4px}.discovery-arrows button{width:36px;height:44px}.discovery-track .place-photo strong{font-size:34px}.discovery-track .discovery-list strong{font-size:29px}}

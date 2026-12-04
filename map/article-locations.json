@@ -5,7 +5,7 @@
     "articlesWithDestinations": 71,
     "countries": 38,
     "destinations": 65,
-    "mappedPubs": 178,
+    "mappedPubs": 185,
     "articlesWithPubPins": 68,
     "reviewCandidates": 319
   },
@@ -4271,17 +4271,19 @@
         },
         {
           "id": "dominican",
-          "name": "Dominican Republic",
+          "name": "Cabarete",
           "kind": "reader"
         }
       ],
       "pubs": [
         "tashkent-the-irish-pub",
-        "lijiang-stone-the-crows"
+        "lijiang-stone-the-crows",
+        "dominican-approximate-pub"
       ],
       "pubNames": [
         "The Irish Pub",
-        "Stone the Crows"
+        "Stone the Crows",
+        "Jose O’Shays"
       ],
       "venueRelationships": [
         {
@@ -4293,18 +4295,15 @@
           "id": "lijiang-stone-the-crows",
           "relationship": "reader-suggestion",
           "status": "not-assessed"
+        },
+        {
+          "id": "dominican-approximate-pub",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
         }
       ],
       "reviewed": true,
-      "unmappedVenues": [
-        {
-          "name": "Jose O’Shays",
-          "city": "Cabarete",
-          "country": "Dominican Republic",
-          "relationship": "reader-suggestion",
-          "reason": "Cabarete resort publication confirms named venue onPlayaCabarete. Exact coordinate/current trading status unresolved; reject unrelated USpubs."
-        }
-      ]
+      "unmappedVenues": []
     },
     {
       "id": 2641,
@@ -4339,28 +4338,27 @@
         }
       ],
       "pubs": [
-        "london-mcglynns-kings-cross"
+        "london-mcglynns-kings-cross",
+        "seoul-approximate-pub"
       ],
       "pubNames": [
-        "McGlynn’s"
+        "McGlynn’s",
+        "The Craic House"
       ],
       "venueRelationships": [
         {
           "id": "london-mcglynns-kings-cross",
           "relationship": "reader-suggestion",
           "status": "not-assessed"
+        },
+        {
+          "id": "seoul-approximate-pub",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
         }
       ],
       "reviewed": true,
-      "unmappedVenues": [
-        {
-          "name": "The Craic House",
-          "city": "Seoul",
-          "country": "South Korea",
-          "relationship": "reader-suggestion",
-          "reason": "Official pub site confirms identity/address and mapCID6021718871824040094. Photon returns unrelated Philippines venue; rejected. Need precise Seoul point."
-        }
-      ]
+      "unmappedVenues": []
     },
     {
       "id": 2587,
@@ -4381,7 +4379,7 @@
         },
         {
           "id": "hokkaido",
-          "name": "Hokkaido",
+          "name": "Sapporo",
           "kind": "reader"
         },
         {
@@ -4391,7 +4389,7 @@
         },
         {
           "id": "guatemala",
-          "name": "Guatemala",
+          "name": "Antigua Guatemala",
           "kind": "reader"
         },
         {
@@ -4402,11 +4400,15 @@
       ],
       "pubs": [
         "vang-vieng-garys",
-        "gili-trawangan-tir-na-nog"
+        "gili-trawangan-tir-na-nog",
+        "antigua-the-snug",
+        "hokkaido-approximate-pub"
       ],
       "pubNames": [
         "Gary’s Irish Bar",
-        "Tir na Nóg"
+        "Tir na Nóg",
+        "The Snug",
+        "Marman Irish Pub"
       ],
       "venueRelationships": [
         {
@@ -4418,25 +4420,20 @@
           "id": "gili-trawangan-tir-na-nog",
           "relationship": "reader-suggestion",
           "status": "not-assessed"
+        },
+        {
+          "id": "antigua-the-snug",
+          "relationship": "reader-suggestion",
+          "status": "historical-location"
+        },
+        {
+          "id": "hokkaido-approximate-pub",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
         }
       ],
       "reviewed": true,
-      "unmappedVenues": [
-        {
-          "name": "The Snug",
-          "city": "Antigua Guatemala",
-          "country": "Guatemala",
-          "relationship": "reader-suggestion",
-          "reason": "Venue official site confirms current address. OSM node4126944732 is on6aCallePoniente and explicitly says changed location; retained as unresolved until current address coordinate is established. Reader suggestion, not visit."
-        },
-        {
-          "name": "Marman Irish Pub",
-          "city": "Sapporo",
-          "country": "Japan",
-          "relationship": "reader-suggestion",
-          "reason": "Named venue identified in Sapporo, Hokkaido. Local report says closed18Dec2022 with hotel closure; Tabelog also marks closed. Coordinate unresolved; do not show as open."
-        }
-      ]
+      "unmappedVenues": []
     },
     {
       "id": 2572,
@@ -4473,12 +4470,14 @@
       "pubs": [
         "ardfert-kate-brownes",
         "cusco-paddys",
-        "ulaanbaatar-grand-khaan"
+        "ulaanbaatar-grand-khaan",
+        "phnom-penh-approximate-pub"
       ],
       "pubNames": [
         "Kate Brownes",
         "Paddy’s Pub",
-        "The Grand Khan"
+        "The Grand Khan",
+        "Shenanigans"
       ],
       "venueRelationships": [
         {
@@ -4495,18 +4494,15 @@
           "id": "ulaanbaatar-grand-khaan",
           "relationship": "reader-suggestion",
           "status": "not-assessed"
+        },
+        {
+          "id": "phnom-penh-approximate-pub",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
         }
       ],
       "reviewed": true,
-      "unmappedVenues": [
-        {
-          "name": "Shenanigans",
-          "city": "Phnom Penh",
-          "country": "Cambodia",
-          "relationship": "reader-suggestion",
-          "reason": "Operator-managed listing says nowTheOutposton13, formerlyShenanigans. Need exact historical/current coordinate; not assumed stillIrish."
-        }
-      ]
+      "unmappedVenues": []
     },
     {
       "id": 2506,
@@ -4530,32 +4526,39 @@
         },
         {
           "id": "colombia",
-          "name": "Colombia",
+          "name": "Bogotá",
           "kind": "reader"
         }
       ],
       "pubs": [
-        "uk-coach-and-horses"
+        "uk-coach-and-horses",
+        "colombia-el-irish-approximate",
+        "annecy-approximate-pub"
       ],
       "pubNames": [
-        "Coach and Horses"
+        "Coach and Horses",
+        "El Irish",
+        "Captain Pub"
       ],
       "venueRelationships": [
         {
           "id": "uk-coach-and-horses",
           "relationship": "reader-suggestion",
           "status": "not-assessed"
+        },
+        {
+          "id": "colombia-el-irish-approximate",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
+        },
+        {
+          "id": "annecy-approximate-pub",
+          "relationship": "reader-suggestion",
+          "status": "inferred-city"
         }
       ],
       "reviewed": true,
       "unmappedVenues": [
-        {
-          "name": "El Irish",
-          "city": "Bogotá",
-          "country": "Colombia",
-          "relationship": "reader-suggestion",
-          "reason": "Operator confirms multiple Bogotá branches, includingZonaT,Usaquén,QuintaCamacho,LaCandelaria. Article supplies no branch; cannot choose one arbitrarily."
-        },
         {
           "name": "Bono’s Lounge",
           "city": null,

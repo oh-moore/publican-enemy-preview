@@ -117,15 +117,16 @@
     },
     {
       "id": "hokkaido",
-      "name": "Hokkaido",
+      "name": "Sapporo",
       "country": "Japan",
       "region": "Asia",
-      "lon": 142.86,
-      "lat": 43.22,
+      "lon": 141.35,
+      "lat": 43.06,
       "posts": [
         2587
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "locationNote": "Reported closed in December 2022. Approximate Sapporo location; not an exact pub address."
     },
     {
       "id": "bergen",
@@ -416,15 +417,16 @@
     },
     {
       "id": "dominican",
-      "name": "Dominican Republic",
+      "name": "Cabarete",
       "country": "Dominican Republic",
       "region": "North America",
-      "lon": -70.16,
-      "lat": 18.73,
+      "lon": -70.41,
+      "lat": 19.75,
       "posts": [
         2662
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "locationNote": "Approximate Cabarete location; exact pub address and current status unverified."
     },
     {
       "id": "seoul",
@@ -436,7 +438,8 @@
       "posts": [
         2631
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "locationNote": "Approximate Seoul location. The pub is in Itaewon; this city pin is not its entrance."
     },
     {
       "id": "vang-vieng",
@@ -452,15 +455,19 @@
     },
     {
       "id": "guatemala",
-      "name": "Guatemala",
+      "name": "Antigua Guatemala",
       "country": "Guatemala",
       "region": "North America",
-      "lon": -90.23,
-      "lat": 15.78,
+      "lon": -90.7349313,
+      "lat": 14.555322,
       "posts": [
         2587
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "mentionName": "The Snug",
+      "mentionContext": "The Snug · Antigua Guatemala",
+      "locationStatus": "historical-location",
+      "locationNote": "Old recorded location — the pub has moved; current address not verified."
     },
     {
       "id": "gili",
@@ -484,7 +491,8 @@
       "posts": [
         2572
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "locationNote": "Reported renamed The Outpost on 13. Approximate Phnom Penh location; not an exact address."
     },
     {
       "id": "cusco",
@@ -520,19 +528,24 @@
       "posts": [
         2506
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "locationNote": "Approximate Annecy location. Published address: 11 Rue du Pont Morens; this pin is the city area."
     },
     {
       "id": "colombia",
-      "name": "Colombia",
+      "name": "Bogotá",
       "country": "Colombia",
       "region": "South America",
-      "lon": -74.3,
-      "lat": 4.57,
+      "lon": -74.0721,
+      "lat": 4.711,
       "posts": [
         2506
       ],
-      "kind": "reader"
+      "kind": "reader",
+      "mentionName": "El Irish",
+      "mentionContext": "El Irish · Bogotá",
+      "locationStatus": "inferred-city",
+      "locationNote": "Approximate Bogotá location, inferred from the operator’s branches. Colm’s article identifies only Colombia; this is not a pub address."
     },
     {
       "id": "malaysia",

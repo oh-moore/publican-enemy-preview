@@ -1,4 +1,4 @@
-import {articleUrl,mentions} from '../article-links.js';
+import {articleUrl,mentions,contextualUrl} from '../article-links.js';
 import {countryCentres} from './country-centres.js';
 import {artDefinitions} from './art.js';
 let rendererPromise;
@@ -23,7 +23,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  map.addSource('sign-anchors',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'sign-leaders',type:'line',source:'sign-anchors',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#173f33','line-width':1.3,'line-opacity':.65}});
  map.addLayer({id:'sign-points',type:'circle',source:'sign-anchors',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':3,'circle-color':'#173f33','circle-stroke-color':'#fffdf2','circle-stroke-width':1.5}});
- const markers=new Map();let popup=null,targetKey=null,currentTarget=null,band=null,displayed=[],contentLayer='stories';
+ const markers=new Map();let popup=null,targetKey=null,currentTarget=null,band=null,displayed=[],contentLayer='stories',navigating=false;
  const countries=[...new Set(destinations.map(d=>d.country))].map(country=>{const places=destinations.filter(d=>d.country===country);return {id:country,name:country,region:places[0].region,country,...countryCentres[country],posts:[...new Set(places.flatMap(p=>p.posts))],type:'country'};});
  const continentCenters={'Europe':[19,52],'Asia':[95,35],'Africa':[20,0],'North America':[-100,35],'South America':[-60,-20]};
  const continents=[...new Set(destinations.map(d=>d.region))].map(region=>{const places=destinations.filter(d=>d.region===region),center=continentCenters[region]||[135,-25];return {id:region,name:region,region,lon:center[0],lat:center[1],posts:[...new Set(places.flatMap(p=>p.posts))],type:'continent'};});
@@ -39,7 +39,19 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   const post=linked.find(p=>p.id===pub.image?.post)||linked[0];if(!post)return `<strong>${escape(pub.name)}</strong>`;
   const url=p=>articleUrl(p,mode,mentions(p,[pub],pub.name)[0]);
   const photo=pub.image?.local||media[post.featured_media]?.local;const relationship=pub.articleRelationships?.find(r=>r.post===post.id)?.relationship||pub.relationship;
-  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3>${pub.statusNote?`<p class="pub-popup-status">${escape(pub.statusNote)}</p>`:''}<p class="pub-popup-source">${relationship==='reader-suggestion'?'Reader suggestion':relationship==='featured-non-irish'?'Other bar in the article':relationship==='recommended-non-irish'?'Recommended in the article':'From Colm’s article'}</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a><button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button></div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
+  return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3>${pub.statusNote?`<p class="pub-popup-status">${escape(pub.statusNote)}</p>`:''}<p class="pub-popup-source">${relationship==='reader-suggestion'?'Reader suggestion':relationship==='featured-non-irish'?'Other bar in the article':relationship==='recommended-non-irish'?'Recommended in the article':'From Colm’s article'}</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a>${pub.coordinatePrecision==='inferred-city'?'':`<button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button>`}</div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
+ }
+ function showStories(item){
+  closePopup();
+  const places=item.type==='country'?destinations.filter(d=>d.country===item.country):[item];
+  const linked=item.posts.map(id=>posts.find(p=>p.id===id)).filter(Boolean);
+  const cards=linked.map(post=>{
+   const place=places.find(d=>d.posts.includes(post.id))||item;
+   const url=contextualUrl(post,mode,allPubs,place.mentionName||place.name);
+   const photo=media[post.featured_media]?.local;
+   return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url}"><img src="${escape(photo)}" alt="" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(place.mentionContext||place.name)}</h3><p class="pub-popup-source">${escape(place.locationStatus||'Story location · no verified pub pin')}</p><a class="pub-popup-title" href="${url}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url}">Read the mention →</a></div></div></article>`;
+  }).join('');
+  popup=new M.Popup({className:'pub-street-popup',offset:18,maxWidth:'270px',focusAfterOpen:false}).setLngLat([item.lon,item.lat]).setHTML(cards).addTo(map);
  }
  function closePopup(){popup?.remove();popup=null;}
  function layoutPins(){
@@ -74,28 +86,27 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
   map.getSource('sign-anchors')?.setData({type:'FeatureCollection',features});
  }
  function renderMarkers(){
-  const z=map.getZoom()+Math.log2(Math.max(1,700/element.clientWidth)),next=z<=2?'continents':z<=4.5?'countries':z<9?'destinations':'pubs';
+  const z=map.getZoom()+Math.log2(Math.max(1,700/element.clientWidth)),next=currentTarget?.city?'pubs':currentTarget?.country?'destinations':currentTarget?.region?'countries':z<=2?'continents':z<=4.5?'countries':z<9?'destinations':'pubs';
   const key=`${next}:${contentLayer}:${element.clientWidth<=480?'small':'large'}`;
   if(key===band){layoutPins();return;}
   band=key;closePopup();markers.forEach(m=>m.remove());markers.clear();
   const withoutPubs=destinations.filter(d=>!allPubs.some(p=>p.city===d.name&&p.country===d.country));
-  const items=next==='continents'?continents:next==='countries'?countries:next==='destinations'?destinations.map(d=>({...d,type:'destination'})):[...allPubs.map(p=>({...p,type:'pub'})),...withoutPubs.map(d=>({...d,type:'destination'}))];
-  displayed=items.filter(item=>contentLayer!=='pubs'||item.type==='pub'||allPubs.some(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country)).map(item=>({...item,key:`${item.type}:${item.id}`}));
+  const items=next==='continents'?continents:next==='countries'?countries:next==='destinations'?destinations.map(d=>({...d,type:'destination'})):[...allPubs.map(p=>({...p,type:'pub'})),...withoutPubs.filter(d=>d.name!==d.country).map(d=>({...d,type:'destination'}))];
+  displayed=items.filter(item=>(!currentTarget?.region||item.region===currentTarget.region)&&(!currentTarget?.country||item.country===currentTarget.country)&&(!currentTarget?.city||item.type!=='pub'||item.city===currentTarget.city.name&&item.country===currentTarget.city.country)).filter(item=>contentLayer!=='pubs'||item.type==='pub'||allPubs.some(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country)).map(item=>({...item,key:`${item.type}:${item.id}`}));
   displayed.forEach(item=>{
    const isPub=item.type==='pub';
    const count=isPub?allPubs.filter(p=>p.city===item.city&&p.country===item.country).findIndex(p=>p.id===item.id)+1:item.posts.length;
    const el=document.createElement('button');el.type='button';el.className=`unified-map-sign ${isPub?'unified-pub-sign':'unified-destination-sign'} unified-${item.type}-sign`;el.dataset.place=item.id;el.dataset.longitude=item.lon;el.dataset.latitude=item.lat;el.setAttribute('aria-label',item.name);const pubCount=allPubs.filter(p=>item.type==='continent'?p.region===item.region:item.type==='country'?p.country===item.country:p.city===item.name&&p.country===item.country).length;el.title=isPub?item.name:`${item.name}: ${item.posts.length} ${item.posts.length===1?'article':'articles'}, ${pubCount} mapped ${pubCount===1?'pub':'pubs'}`;el.innerHTML=`<span class="unified-sign-number">${count}</span><span class="unified-sign-name">${escape(item.name)}</span>`;
-   el.addEventListener('click',event=>{event.stopPropagation();if(isPub)show(item.id);else if(item.type==='continent')onRegion(item.region);else if(item.type==='country')onCountry(item);else onDestination(item.id);});
+   el.addEventListener('click',event=>{event.stopPropagation();if(isPub)show(item.id);else if(item.type==='continent')onRegion(item.region);else if(item.type==='country'){const children=destinations.filter(d=>d.country===item.country);if(!allPubs.some(p=>p.country===item.country)&&children.every(d=>d.name===d.country))showStories(item);else onCountry(item);}else if(!allPubs.some(p=>p.city===item.name&&p.country===item.country))showStories(item);else onDestination(item.id);});
    markers.set(item.key,new M.Marker({element:el}).setLngLat([item.lon,item.lat]).addTo(map));
   });
   element.dataset.mapLevel=next;layoutPins();
  }
  function fit(points,maxZoom){const bounds=new M.LngLatBounds();points.forEach(p=>bounds.extend([p.lon,p.lat]));map.fitBounds(bounds,{padding:45,maxZoom,duration:reduced?0:400});}
  function fitTarget(target){
-  closePopup();map.resize();
-  if(target.city){const points=allPubs.filter(p=>p.city===target.city.name&&p.country===target.city.country);if(points.length)fit(points,15);else map.easeTo({center:[target.city.lon,target.city.lat],zoom:12,duration:reduced?0:400});}
-  else if(target.region==='Europe'&&!target.country&&element.clientWidth<900){map.easeTo({center:[element.clientWidth<600?7:12,51],zoom:element.clientWidth<600?3:3.2,duration:reduced?0:400});}
-  else if(target.country||target.region){const points=destinations.filter(p=>(!target.country||p.country===target.country)&&(!target.region||p.region===target.region));if(points.length)fit(points,target.country?7:4);else world();}
+  closePopup();map.resize();navigating=true;
+  if(target.city){const points=allPubs.filter(p=>p.city===target.city.name&&p.country===target.city.country);if(points.length)fit(points,points.every(p=>p.coordinatePrecision==='inferred-city')?10:15);else map.easeTo({center:[target.city.lon,target.city.lat],zoom:target.city.name===target.city.country?4:9,duration:reduced?0:400});}
+  else if(target.country||target.region){const points=target.country?destinations.filter(p=>p.country===target.country):countries.filter(p=>p.region===target.region);if(points.length)fit(points,target.country?7:4);else world();}
   else world();
  }
  function world(){map.fitBounds([[-170,-55],[175,75]],{padding:25,duration:reduced?0:400});}
@@ -112,11 +123,11 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  }
  map.on('zoomstart',closePopup);
  map.on('zoom',updateDecoration);
- map.on('zoomend',()=>{const z=map.getZoom();const tierZoom=z+Math.log2(Math.max(1,700/element.clientWidth));if(tierZoom<9)contentLayer=onExplore(tierZoom)||contentLayer;renderMarkers();element.dataset.zoom=String(z);onZoom(z,0,19);});
- map.on('moveend',layoutPins);
+ map.on('zoomend',()=>{const z=map.getZoom();const tierZoom=z+Math.log2(Math.max(1,700/element.clientWidth));if(!navigating){contentLayer=onExplore(tierZoom)||contentLayer;currentTarget=null;targetKey=null;}band=null;renderMarkers();element.dataset.zoom=String(z);onZoom(z,0,19);});
+ map.on('moveend',()=>{navigating=false;layoutPins();});
  updateDecoration();
  return {
-  update(target){currentTarget=target;contentLayer=target.layer||'stories';element.hidden=false;map.resize();const key=target.city?`city:${target.city.country}/${target.city.name}`:target.country?`country:${target.country}`:target.region?`region:${target.region}`:'world';if(key!==targetKey){targetKey=key;fitTarget(target);}else renderMarkers();if(target.selectedId){if(map.isMoving())map.once('moveend',()=>{if(targetKey===key)show(target.selectedId);});else show(target.selectedId);}onZoom(map.getZoom(),0,19);},
+  update(target){currentTarget=target;contentLayer=target.layer||'stories';element.hidden=false;map.resize();const key=target.city?`city:${target.city.country}/${target.city.name}`:target.country?`country:${target.country}`:target.region?`region:${target.region}`:'world';if(key!==targetKey){targetKey=key;band=null;fitTarget(target);}else renderMarkers();if(target.selectedId){if(map.isMoving())map.once('moveend',()=>{if(targetKey===key)show(target.selectedId);});else show(target.selectedId);}onZoom(map.getZoom(),0,19);},
   zoom(direction){map.zoomTo(Math.max(0,Math.min(19,map.getZoom()+direction)),{duration:reduced?0:250});},
   reset(){if(currentTarget)fitTarget(currentTarget);},
   resize(){map.resize();renderMarkers();},

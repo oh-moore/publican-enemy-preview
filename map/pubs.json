@@ -8409,6 +8409,237 @@
         "kind": "article-cover"
       },
       "articleEvidence": []
+    },
+    {
+      "id": "antigua-the-snug",
+      "name": "The Snug",
+      "city": "Antigua Guatemala",
+      "country": "Guatemala",
+      "region": "North America",
+      "lat": 14.555322,
+      "lon": -90.7349313,
+      "address": "Previously recorded on 6a Calle Poniente, Antigua Guatemala",
+      "posts": [
+        2587
+      ],
+      "source": "https://thesnugantigua.netlify.app/",
+      "coordinateSource": "https://www.openstreetmap.org/node/4126944732",
+      "coordinatePrecision": "historical-location",
+      "statusNote": "Old recorded location — the pub has moved; current address not verified.",
+      "relationship": "reader-suggestion",
+      "checked": "2026-12-04",
+      "articleRelationships": [
+        {
+          "post": 2587,
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleEvidence": [
+        {
+          "post": 2587,
+          "url": "https://publicanenemy.com/2023/08/31/irish-pubs-of-the-week-283/",
+          "excerpt": "The Snug",
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "colombia-el-irish-approximate",
+      "name": "El Irish",
+      "city": "Bogotá",
+      "country": "Colombia",
+      "region": "South America",
+      "lat": 4.711,
+      "lon": -74.0721,
+      "address": "Bogotá city area — estimated, branch unknown",
+      "posts": [
+        2506
+      ],
+      "source": "https://www.poladelpub.com/pages/pubs",
+      "coordinateSource": "https://www.poladelpub.com/pages/pubs",
+      "coordinatePrecision": "inferred-city",
+      "statusNote": "Approximate Bogotá location, inferred from the operator’s branches. Colm’s article identifies only Colombia; this is not a pub address.",
+      "relationship": "reader-suggestion",
+      "checked": "2026-12-04",
+      "articleRelationships": [
+        {
+          "post": 2506,
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleEvidence": [
+        {
+          "post": 2506,
+          "url": "https://publicanenemy.com/2023/08/17/irish-pubs-of-the-week/",
+          "excerpt": "El Irish",
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-approximate-pub",
+      "name": "Marman Irish Pub",
+      "city": "Sapporo",
+      "country": "Japan",
+      "region": "Asia",
+      "lat": 43.06,
+      "lon": 141.35,
+      "address": "Sapporo — approximate city area",
+      "posts": [
+        2587
+      ],
+      "relationship": "reader-suggestion",
+      "coordinatePrecision": "inferred-city",
+      "coordinateSource": "https://sapporo-list.info/irish-pub-marman-heiten/",
+      "source": "https://sapporo-list.info/irish-pub-marman-heiten/",
+      "statusNote": "Reported closed in December 2022. Approximate Sapporo location; not an exact pub address.",
+      "checked": "2026-12-04",
+      "articleEvidence": [
+        {
+          "post": 2587,
+          "url": "https://publicanenemy.com/2023/08/31/irish-pubs-of-the-week-283/",
+          "excerpt": "Marman Irish Pub",
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleRelationships": [
+        {
+          "post": 2587,
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "dominican-approximate-pub",
+      "name": "Jose O’Shays",
+      "city": "Cabarete",
+      "country": "Dominican Republic",
+      "region": "North America",
+      "lat": 19.75,
+      "lon": -70.41,
+      "address": "Cabarete — approximate city area",
+      "posts": [
+        2662
+      ],
+      "relationship": "reader-suggestion",
+      "coordinatePrecision": "inferred-city",
+      "coordinateSource": "https://millenniumcabarete.com/downloads/millennium-magazine.pdf",
+      "source": "https://millenniumcabarete.com/downloads/millennium-magazine.pdf",
+      "statusNote": "Approximate Cabarete location; exact pub address and current status unverified.",
+      "checked": "2026-12-04",
+      "articleEvidence": [
+        {
+          "post": 2662,
+          "url": "https://publicanenemy.com/2023/09/29/random-irish-pubs-of-the-week-469/",
+          "excerpt": "Jose O’Shays",
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleRelationships": [
+        {
+          "post": 2662,
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "seoul-approximate-pub",
+      "name": "The Craic House",
+      "city": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "lat": 37.57,
+      "lon": 126.98,
+      "address": "Seoul — approximate city area",
+      "posts": [
+        2631
+      ],
+      "relationship": "reader-suggestion",
+      "coordinatePrecision": "inferred-city",
+      "coordinateSource": "https://craichousekorea.com/",
+      "source": "https://craichousekorea.com/",
+      "statusNote": "Approximate Seoul location. The pub is in Itaewon; this city pin is not its entrance.",
+      "checked": "2026-12-04",
+      "articleEvidence": [
+        {
+          "post": 2631,
+          "url": "https://publicanenemy.com/2023/09/08/irish-pub-of-the-week-312/",
+          "excerpt": "The Craic House",
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleRelationships": [
+        {
+          "post": 2631,
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "phnom-penh-approximate-pub",
+      "name": "Shenanigans",
+      "city": "Phnom Penh",
+      "country": "Cambodia",
+      "region": "Asia",
+      "lat": 11.56,
+      "lon": 104.92,
+      "address": "Phnom Penh — approximate city area",
+      "posts": [
+        2572
+      ],
+      "relationship": "reader-suggestion",
+      "coordinatePrecision": "inferred-city",
+      "coordinateSource": "https://www.tripadvisor.ca/Restaurant_Review-g293940-d18542939-Reviews-The_Outpost_on_13-Phnom_Penh.html",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g293940-d18542939-Reviews-The_Outpost_on_13-Phnom_Penh.html",
+      "statusNote": "Reported renamed The Outpost on 13. Approximate Phnom Penh location; not an exact address.",
+      "checked": "2026-12-04",
+      "articleEvidence": [
+        {
+          "post": 2572,
+          "url": "https://publicanenemy.com/2023/08/24/irish-pub-of-the-wek-275/",
+          "excerpt": "Shenanigans",
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleRelationships": [
+        {
+          "post": 2572,
+          "relationship": "reader-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "annecy-approximate-pub",
+      "name": "Captain Pub",
+      "city": "Annecy",
+      "country": "France",
+      "region": "Europe",
+      "lat": 45.9,
+      "lon": 6.13,
+      "address": "Annecy — approximate city area",
+      "posts": [
+        2506
+      ],
+      "relationship": "reader-suggestion",
+      "coordinatePrecision": "inferred-city",
+      "coordinateSource": "https://www.captain-pub.fr/nous-contacter/",
+      "source": "https://www.captain-pub.fr/nous-contacter/",
+      "statusNote": "Approximate Annecy location. Published address: 11 Rue du Pont Morens; this pin is the city area.",
+      "checked": "2026-12-04",
+      "articleEvidence": [
+        {
+          "post": 2506,
+          "url": "https://publicanenemy.com/2023/08/17/irish-pubs-of-the-week/",
+          "excerpt": "Captain Pub",
+          "relationship": "reader-suggestion"
+        }
+      ],
+      "articleRelationships": [
+        {
+          "post": 2506,
+          "relationship": "reader-suggestion"
+        }
+      ]
     }
   ]
 }
