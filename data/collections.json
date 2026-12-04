@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "types": [
+    {
+      "slug": "rankings",
+      "label": "Rankings"
+    },
+    {
+      "slug": "directories",
+      "label": "Directories"
+    },
+    {
+      "slug": "annual-awards",
+      "label": "Annual Awards"
+    },
+    {
+      "slug": "annual-reviews",
+      "label": "Annual Reviews"
+    },
+    {
+      "slug": "seasonal-picks",
+      "label": "Seasonal Picks"
+    },
+    {
+      "slug": "playlists",
+      "label": "Playlists"
+    }
+  ],
+  "articles": [
+    {
+      "postId": 7706,
+      "slug": "70-greatest-irish-pubs-in-the-world",
+      "collection": "lists",
+      "type": "rankings",
+      "year": 2026,
+      "series": null,
+      "menuLabel": "70 greatest Irish pubs"
+    },
+    {
+      "postId": 4623,
+      "slug": "50greatestirishpubs",
+      "collection": "lists",
+      "type": "rankings",
+      "year": 2025,
+      "series": null,
+      "menuLabel": "50 greatest Irish pubs"
+    },
+    {
+      "postId": 3231,
+      "slug": "the-33-greatest-irish-pubs-in-the-world",
+      "collection": "lists",
+      "type": "rankings",
+      "year": 2024,
+      "series": null,
+      "menuLabel": "33 greatest Irish pubs"
+    },
+    {
+      "postId": 1990,
+      "slug": "world-pub-2022-i-rank-and-rate-all-32-world-cup-nations-booze-for-science",
+      "collection": "lists",
+      "type": "rankings",
+      "year": 2022,
+      "series": null,
+      "menuLabel": "World Pub 2022 · 32 nations’ beers ranked"
+    },
+    {
+      "postId": 8657,
+      "slug": "every-irish-pub-in-london-2026",
+      "collection": "lists",
+      "type": "directories",
+      "year": 2026,
+      "series": null,
+      "menuLabel": "Every Irish pub in London · 2026"
+    },
+    {
+      "postId": 6762,
+      "slug": "irish-pub-of-the-year-2025",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2025,
+      "series": "peeypas",
+      "menuLabel": "Irish Pub of the Year"
+    },
+    {
+      "postId": 6639,
+      "slug": "pint-of-the-year-2025",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2025,
+      "series": "peeypas",
+      "menuLabel": "Pint of the Year"
+    },
+    {
+      "postId": 6570,
+      "slug": "irish-pub-top-10-must-try-pub-grub-2025",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2025,
+      "series": "peeypas",
+      "menuLabel": "Top 10 pub grub"
+    },
+    {
+      "postId": 4354,
+      "slug": "irishpuboftheyear2024",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2024,
+      "series": "peeypas",
+      "menuLabel": "Irish Pub of the Year"
+    },
+    {
+      "postId": 4311,
+      "slug": "pintoftheyear2024",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2024,
+      "series": "peeypas",
+      "menuLabel": "Pint of the Year"
+    },
+    {
+      "postId": 4232,
+      "slug": "top-10-unforgettable-pub-foods-of-2024",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2024,
+      "series": "peeypas",
+      "menuLabel": "Top 10 pub foods"
+    },
+    {
+      "postId": 3010,
+      "slug": "best-irish-pub-2023",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2023,
+      "series": "peeypas",
+      "menuLabel": "Best Irish Pub"
+    },
+    {
+      "postId": 2866,
+      "slug": "its-the-2023-p-e-e-y-p-as-the-publican-enemy-end-of-year-pub-awards-category-best-pint",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2023,
+      "series": "peeypas",
+      "menuLabel": "Best Pint"
+    },
+    {
+      "postId": 2907,
+      "slug": "its-the-2023-p-e-e-y-p-as-the-publican-enemy-end-of-year-pub-awards-category-2-best-pub-snack",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2023,
+      "series": "peeypas",
+      "menuLabel": "Best Pub Snack"
+    },
+    {
+      "postId": 2962,
+      "slug": "its-the-p-e-e-y-p-as-the-end-of-year-pub-awards-category-3-worst-irish-pub",
+      "collection": "lists",
+      "type": "annual-awards",
+      "year": 2023,
+      "series": "peeypas",
+      "menuLabel": "Worst Irish Pub"
+    },
+    {
+      "postId": 1994,
+      "slug": "2022-its-the-publican-enemy-peeypas-review",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2022,
+      "series": "peeypas",
+      "menuLabel": "2022 · The P.E.E.Y.P.A.s"
+    },
+    {
+      "postId": 1697,
+      "slug": "now-2021-variant-artists",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2021,
+      "series": null,
+      "menuLabel": "2021 · Variant Artists"
+    },
+    {
+      "postId": 1376,
+      "slug": "colms-plague-journal-of-2020-annus-craic-less",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2020,
+      "series": null,
+      "menuLabel": "2020 · Annus Craic-less"
+    },
+    {
+      "postId": 1047,
+      "slug": "pubs-pubs-pubs-2019-colms-end-of-year-pub-retrospective",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2019,
+      "series": null,
+      "menuLabel": "2019 · The pub retrospective"
+    },
+    {
+      "postId": 775,
+      "slug": "2018-a-very-good-year",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2018,
+      "series": null,
+      "menuLabel": "2018 · A Very Good Year"
+    },
+    {
+      "postId": 574,
+      "slug": "2017-a-pub-odyssey",
+      "collection": "lists",
+      "type": "annual-reviews",
+      "year": 2017,
+      "series": null,
+      "menuLabel": "2017 · A Pub Odyssey"
+    },
+    {
+      "postId": 6550,
+      "slug": "irish-pubs-of-autumn-winter-25",
+      "collection": "lists",
+      "type": "seasonal-picks",
+      "year": 2025,
+      "series": null,
+      "menuLabel": "Autumn / Winter · 2025"
+    },
+    {
+      "postId": 5834,
+      "slug": "london-irish-the-pubs-of-the-summer-2025-part-ii",
+      "collection": "lists",
+      "type": "seasonal-picks",
+      "year": 2025,
+      "series": null,
+      "menuLabel": "Pubs of the summer · 2025 · Part II"
+    },
+    {
+      "postId": 5783,
+      "slug": "london-irish-the-pubs-of-summer-2025-part-1",
+      "collection": "lists",
+      "type": "seasonal-picks",
+      "year": 2025,
+      "series": null,
+      "menuLabel": "Pubs of the summer · 2025 · Part I"
+    },
+    {
+      "postId": 4271,
+      "slug": "publican-enemy-playlist-2024-the-top-tunes",
+      "collection": "lists",
+      "type": "playlists",
+      "year": 2024,
+      "series": null,
+      "menuLabel": "The top tunes · 2024"
+    },
+    {
+      "postId": 2997,
+      "slug": "publican-playlist-2023",
+      "collection": "lists",
+      "type": "playlists",
+      "year": 2023,
+      "series": null,
+      "menuLabel": "Publican Playlist · 2023"
+    }
+  ]
+}

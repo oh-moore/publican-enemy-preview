@@ -1,4 +1,5 @@
-import {createCityMap} from './city-map.js?v=29';
+import {articleUrl,mentions,contextualUrl} from '../article-links.js';
+import {createCityMap} from './city-map.js?v=30';
 const regions=['Europe','Asia','Africa','North America','South America','Oceania'];
 const uniquePosts=places=>new Set(places.flatMap(p=>p.posts));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,7 +56,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   if(state.layer==='pubs'){
    const q=state.query.trim().toLowerCase();const found=activePlaces().filter(p=>`${p.name} ${p.city} ${p.country} ${p.address}`.toLowerCase().includes(q));
    document.querySelector('#atlas-count').textContent=`${found.length} mapped pubs · more being checked`;
-   results.innerHTML=found.length?found.map(p=>{const post=posts.find(x=>x.id===p.posts[0]);return `<article class="pub-map-result"><button data-pub-focus="${p.id}"><strong><span class="pub-pin-number">${activePlaces().findIndex(x=>x.id===p.id)+1}. </span>${escape(p.name)}</strong><span>${distanceLabel(p)} from London</span></button><p>${escape(p.address)}</p>${p.statusNote?`<p class="pub-popup-status">${escape(p.statusNote)}</p>`:''}${p.relationship==='reader-suggestion'?'<p>Reader suggestion</p>':''}<div><a href="?concept=${mode}&post=${encodeURIComponent(post.slug)}">Read story →</a><a href="https://www.google.com/maps/search/?api=1&query=${p.lat}%2C${p.lon}" target="_blank" rel="noopener">Open map ↗</a></div><details><summary>Location sources</summary><a href="${escape(p.source)}" target="_blank" rel="noopener">Address source ↗</a><a href="${escape(p.coordinateSource)}" target="_blank" rel="noopener">Map reference ↗</a></details></article>`;}).join(''):'<p class="atlas-empty">No verified pub pins here yet. Switch to Destinations for the full story archive.</p>';
+   results.innerHTML=found.length?found.map(p=>{const post=posts.find(x=>x.id===p.posts[0]);return `<article class="pub-map-result"><button data-pub-focus="${p.id}"><strong><span class="pub-pin-number">${activePlaces().findIndex(x=>x.id===p.id)+1}. </span>${escape(p.name)}</strong><span>${distanceLabel(p)} from London</span></button><p>${escape(p.address)}</p>${p.statusNote?`<p class="pub-popup-status">${escape(p.statusNote)}</p>`:''}${p.relationship==='reader-suggestion'?'<p>Reader suggestion</p>':''}<div><a href="${articleUrl(post,mode,mentions(post,pubs,p.name)[0])}">Read story →</a><a href="https://www.google.com/maps/search/?api=1&query=${p.lat}%2C${p.lon}" target="_blank" rel="noopener">Open map ↗</a></div><details><summary>Location sources</summary><a href="${escape(p.source)}" target="_blank" rel="noopener">Address source ↗</a><a href="${escape(p.coordinateSource)}" target="_blank" rel="noopener">Map reference ↗</a></details></article>`;}).join(''):'<p class="atlas-empty">No verified pub pins here yet. Switch to Destinations for the full story archive.</p>';
    results.querySelectorAll('[data-pub-focus]').forEach(b=>b.addEventListener('click',()=>{const p=pubs.find(p=>p.id===b.dataset.pubFocus);state.region=p.region;state.country=p.country;state.place=p.id;refresh();}));return;
   }
 
@@ -63,7 +64,7 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   let found=posts.filter(p=>allowed.has(p.id));
   if(q){found=posts.filter(p=>searchText.get(p.id).includes(q));}
   document.querySelector('#atlas-count').textContent=`${found.length} ${found.length===1?'story':'stories'}${q?' matching “'+state.query+'”':''}`;
-  results.innerHTML=found.length?found.map(p=>{const locs=postPlaces.get(p.id),image=media[p.featured_media]?.local;const label=readerPosts.has(p.id)?'READER SUGGESTIONS':locs.some(l=>l.kind==='culture')?'CULTURE & GUINNESS':locs.length?locs.length>1?'MULTIPLE DESTINATIONS':locs[0].name.toUpperCase():'AROUND THE WORLD';return `<a class="atlas-story" href="?concept=${mode}&post=${encodeURIComponent(p.slug)}">${image?`<img src="${escape(image)}" alt="" loading="lazy">`:'<span class="story-monogram" aria-hidden="true">PE.</span>'}<span><small>${escape(label)}</small><h3>${escape(p.displayTitle)}</h3><span class="read-story">Read the story ↗</span></span></a>`;}).join(''):`<div class="atlas-empty"><span>Still on the list.</span><p>${q?'No matching stories. Try a country, a pub or a different spelling.':'No mapped public stories here yet. There’s plenty to explore elsewhere.'}</p><button id="empty-reset">Explore all 88 stories ↗</button></div>`;
+  results.innerHTML=found.length?found.map(p=>{const locs=postPlaces.get(p.id),image=media[p.featured_media]?.local;const label=readerPosts.has(p.id)?'READER SUGGESTIONS':locs.some(l=>l.kind==='culture')?'CULTURE & GUINNESS':locs.length?locs.length>1?'MULTIPLE DESTINATIONS':locs[0].name.toUpperCase():'AROUND THE WORLD';return `<a class="atlas-story" href="${contextualUrl(p,mode,pubs,q||state.city||state.country||state.region)}">${image?`<img src="${escape(image)}" alt="" loading="lazy">`:'<span class="story-monogram" aria-hidden="true">PE.</span>'}<span><small>${escape(label)}</small><h3>${escape(p.displayTitle)}</h3><span class="read-story">Read the story ↗</span></span></a>`;}).join(''):`<div class="atlas-empty"><span>Still on the list.</span><p>${q?'No matching stories. Try a country, a pub or a different spelling.':'No mapped public stories here yet. There’s plenty to explore elsewhere.'}</p><button id="empty-reset">Explore all 88 stories ↗</button></div>`;
   document.querySelector('#empty-reset')?.addEventListener('click',reset);
  }
  function renderPanel(){
@@ -96,7 +97,8 @@ export async function mountAtlas({app,posts,media,nav,book,cta,footer,embedded=f
   renderTrail();
   stage.classList.toggle('is-zoomed',!!state.region||state.layer==='pubs');
   document.querySelectorAll('[data-region-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSelect===state.region));
-  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Location sources checked 3 Dec 2026. Historical articles do not confirm a pub is still open. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'Signs count articles. Select a destination to find its mapped pubs; distances in the pub list are measured from London.';
+  document.querySelector('.panel-footnote').hidden=state.layer!=='pubs';
+  document.querySelector('.panel-footnote').innerHTML=state.layer==='pubs'?'Location sources checked 3 Dec 2026. Historical articles do not confirm a pub is still open. OpenStreetMap coordinates © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.':'';
   renderPanel();syncCityMap();
  }
  function cityPubs(city){return pubs.filter(p=>p.city===city.name&&p.country===city.country);}

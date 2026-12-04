@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 600" fill="none">
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="440" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#76a88a"/><stop offset=".45" stop-color="#245f50"/><stop offset="1" stop-color="#153e38"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#f6d783" stop-opacity=".4"/><stop offset="1" stop-color="#f6d783" stop-opacity="0"/></radialGradient>
+ <clipPath id="window"><path d="M18 582V221Q18 86 220 14Q422 86 422 221V582Z"/></clipPath>
+ <pattern id="diamonds" width="76" height="110" patternUnits="userSpaceOnUse"><path d="M38 0L76 55L38 110L0 55Z" fill="#68977c" fill-opacity=".2" stroke="#122f2c" stroke-width="4"/><path d="M38 0L76 55H38Z" fill="#c5d5a5" fill-opacity=".13"/></pattern>
+</defs>
+<g clip-path="url(#window)">
+ <path fill="url(#glass)" d="M0 0H440V600H0Z"/>
+ <path d="M18 221L220 14L422 221L220 164Z" fill="#c89e4b" stroke="#122f2c" stroke-width="5"/>
+ <path d="M18 221L100 159L100 582H18ZM422 221L340 159V582H422Z" fill="#356d64"/>
+ <path d="M18 221L100 159V582H18ZM422 221L340 159V582H422Z" fill="url(#diamonds)"/>
+ <path d="M100 582V229Q100 156 220 103Q340 156 340 229V582" fill="#387354" stroke="#142f28" stroke-width="7"/>
+ <path d="M120 582V239Q120 177 220 128Q320 177 320 239V582" stroke="#c9ae68" stroke-width="3"/>
+ <path d="M18 302H100M340 302H422M18 412H100M340 412H422M18 522H100M340 522H422" stroke="#122f2c" stroke-width="6"/>
+ <path d="M18 302L57 247L100 302L57 357ZM340 412L381 357L422 412L381 467Z" fill="#bf954b" stroke="#122f2c" stroke-width="5"/>
+ <path d="M18 412L57 357L100 412L57 467ZM340 302L381 247L422 302L381 357Z" fill="#708ba0" stroke="#122f2c" stroke-width="5"/>
+ <path d="M18 522L57 467L100 522L57 577ZM340 522L381 467L422 522L381 577Z" fill="#8a593e" stroke="#122f2c" stroke-width="5"/>
+ <circle cx="220" cy="94" r="49" fill="#173f33" stroke="#152e28" stroke-width="8"/>
+ <circle cx="220" cy="94" r="43" stroke="#e1bd70" stroke-width="3"/>
+ <!-- Woven rush cross: four clockwise-offset bundles around a square centre. -->
+ <g stroke="#173d31" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M208 82V55H220V82H259V94H232V133H220V106H181V94H208Z" fill="#dbbd75" stroke-width="2.5"/>
+  <path d="M208 82H232V106H208Z" fill="#b38f4e"/>
+  <path d="M212 56V82M216 56V82M232 86H258M232 90H258M224 106V132M228 106V132M182 98H208M182 102H208"/>
+  <path d="M208 82H232V86H208ZM208 90H232V94H208ZM208 98H232V102H208Z" fill="#e8cd8a"/>
+  <path d="M212 82V106M220 82V106M228 82V106" stroke="#715a34" stroke-width="2"/>
+  <path d="M207 63H221M250 81V95M219 125H233M190 93V107" stroke="#f0dca2" stroke-width="3"/>
+ </g>
+ <path d="M18 570H422V600H18Z" fill="#b9934d" stroke="#122f2c" stroke-width="5"/>
+ <path d="M44 570V600M96 570V600M148 570V600M200 570V600M252 570V600M304 570V600M356 570V600M408 570V600" stroke="#122f2c" stroke-width="4"/>
+ <ellipse cx="220" cy="200" rx="220" ry="280" fill="url(#light)"/>
+</g>
+<path d="M18 582V221Q18 86 220 14Q422 86 422 221V582Z" stroke="#102e27" stroke-width="15"/>
+<path d="M18 582V221Q18 86 220 14Q422 86 422 221V582Z" stroke="#c3a46b" stroke-width="3"/>
+</svg>

@@ -1,3 +1,4 @@
+import {articleUrl,mentions} from '../article-links.js';
 import {countryCentres} from './country-centres.js';
 import {artDefinitions} from './art.js';
 let rendererPromise;
@@ -36,7 +37,7 @@ export async function createCityMap({element,posts,media,mode,pubs:allPubs,desti
  function preview(pub){
   const linked=pub.posts.map(id=>posts.find(p=>p.id===id)).filter(Boolean);
   const post=linked.find(p=>p.id===pub.image?.post)||linked[0];if(!post)return `<strong>${escape(pub.name)}</strong>`;
-  const url=p=>`?concept=${mode}&post=${encodeURIComponent(p.slug)}`;
+  const url=p=>articleUrl(p,mode,mentions(p,[pub],pub.name)[0]);
   const photo=pub.image?.local||media[post.featured_media]?.local;const relationship=pub.articleRelationships?.find(r=>r.post===post.id)?.relationship||pub.relationship;
   return `<article class="pub-popup">${photo?`<a class="pub-popup-image" href="${url(post)}" aria-label="Read ${escape(post.displayTitle)}"><img src="${escape(photo)}" alt="From Colm’s article about ${escape(pub.name)}" width="280" height="158"></a>`:''}<div class="pub-popup-copy"><h3>${escape(pub.name)}</h3>${pub.statusNote?`<p class="pub-popup-status">${escape(pub.statusNote)}</p>`:''}<p class="pub-popup-source">${relationship==='reader-suggestion'?'Reader suggestion':relationship==='featured-non-irish'?'Other bar in the article':relationship==='recommended-non-irish'?'Recommended in the article':'From Colm’s article'}</p><a class="pub-popup-title" href="${url(post)}">${escape(post.displayTitle)}</a><div class="pub-popup-actions"><a href="${url(post)}">Read article →</a><button type="button" data-street-detail="${escape(pub.id)}">Street detail +</button></div>${linked.length>1?`<details><summary>More stories featuring this pub</summary>${linked.filter(p=>p!==post).map(p=>`<a href="${url(p)}">${escape(p.displayTitle)}</a>`).join('')}</details>`:''}</div></article>`;
  }

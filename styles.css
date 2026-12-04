@@ -51,16 +51,41 @@ body[data-theme="pub"] .pub-book .book-cover{width:235px;transform:rotate(5deg);
 @media(max-width:767px){.guides-menu{position:static}#guides-dropdown{left:6%;right:6%;top:calc(100% - 8px);width:auto;max-height:65vh}}
 
 /* Temporary identity switcher for the design review. */
-.brand-review{flex-shrink:0;width:230px}.brand-review .wordmark{width:230px!important;height:92px;display:flex;align-items:center}.brand-review .wordmark>img{width:100%;height:auto}
-.logo-art{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:810/290;background:#fff8e8}
-.logo-art img{position:absolute;max-width:none;width:189.63%;height:auto;left:-23.46%;top:-11.03%}
-[data-logo="rebel"] .logo-art{aspect-ratio:820/320}[data-logo="rebel"] .logo-art img{width:187.32%;left:-19.51%;top:-114.06%}
-[data-logo="local"] .logo-art{aspect-ratio:800/270}[data-logo="local"] .logo-art img{width:192%;left:-21.25%;top:-268.52%}
-.logo-choice{display:flex;align-items:center;gap:8px;font-size:10px;margin-top:5px;line-height:1.4}.logo-choice>span{opacity:.7;white-space:nowrap}.logo-choice select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:3px;padding:3px;max-width:162px}.logo-choice option{background:#f7f0de;color:#173f33}.logo-choice select:focus-visible{outline:3px solid #ce632f;outline-offset:3px}
-@media(max-width:767px){.brand-review{width:200px}.brand-review .wordmark{width:200px!important;height:78px}.logo-choice{font-size:9px}.logo-choice select{max-width:145px}}
-[data-logo="signwriter"] .logo-art{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,0 10%,4% 10%)}
-[data-logo="rebel"] .logo-art{clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 8%,7% 8%)}
-[data-logo="local"] .logo-art{clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 9%,5% 9%)}
+/* Outlined lettering and an open pint, drawn directly into the header. */
+.brand-review{flex-shrink:0;width:250px;color:var(--ink)}
+[data-theme=pub] .brand-review{color:#f7f0de}
+.brand-review .wordmark{width:250px!important;height:100px;display:flex;align-items:center;color:inherit;background:none;border:0;padding:0}
+.brand-review .wordmark svg{display:block;width:100%;height:100%;overflow:visible}
+.brand-review:has([data-logo="long-bar"]){width:340px}
+.brand-review .wordmark[data-logo="long-bar"]{width:340px!important}
+@media(max-width:767px){
+ .brand-review{width:210px}.brand-review .wordmark{width:210px!important;height:84px}
+ .brand-review:has([data-logo="long-bar"]){width:min(290px,100%)}
+ .brand-review .wordmark[data-logo="long-bar"]{width:100%!important;height:64px}
+}
 
-.pub-map-section{padding:0 4% 56px;background:#f3e9cd;color:#173f33;scroll-margin-top:76px}
-@media(max-width:767px){.pub-map-section{padding:0 4% 36px}}
+.destination-result {border-bottom:1px solid var(--ink);}
+.destination-result .result {border-bottom:0;}
+.result-mentions {display:flex;flex-wrap:wrap;gap:10px 22px;padding:0 0 22px 100px;}
+.result-mentions a {font:500 15px/1.5 sans-serif;color:inherit;text-underline-offset:4px;}
+.article-mention-anchor {display:block;scroll-margin-top:32px;}
+.article-mention-anchor:target + * {background:rgba(209,174,103,.18);}
+@media(max-width:600px){.result-mentions{padding-left:0;}}
+
+#guides-dropdown .guide-category {border-bottom:1px solid var(--line);}
+#guides-dropdown summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;min-height:48px;padding:12px 0;font:600 14px/1.4 var(--sans);}
+#guides-dropdown summary::-webkit-details-marker {display:none;}
+#guides-dropdown summary::after {content:'+';font-size:20px;font-weight:400;flex-shrink:0;}
+#guides-dropdown details[open]>summary::after {content:'−';}
+#guides-dropdown summary small {display:block;font:400 12px/1.5 var(--sans);color:var(--muted);margin-top:4px;}
+#guides-dropdown summary:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+#guides-dropdown .guide-category-links {padding:0 0 12px 12px;}
+#guides-dropdown .guide-year>div {padding-left:12px;}
+
+.brand-established{display:block;font:500 10px/1.5 var(--sans);letter-spacing:.2em;margin:6px 0 10px;opacity:.8}
+
+/* A small stained-glass shrine for the book. */
+body[data-theme="pub"] .pub-book{isolation:isolate;aspect-ratio:440/600;padding:135px 54px 48px;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 12px 20px #071e2440)}
+body[data-theme="pub"] .pub-book::before{content:'';position:absolute;inset:0;z-index:-1;background:url('brand/book-stained-glass.svg') center/100% 100% no-repeat;pointer-events:none}
+body[data-theme="pub"] .pub-book .book-cover{width:min(235px,100%);margin:0;transform:rotate(4deg);box-shadow:10px 18px 22px #071c1bd9}
+@media(max-width:767px){body[data-theme="pub"] .pub-book{padding:110px 48px 42px;max-width:370px}body[data-theme="pub"] .pub-book .book-cover{width:min(220px,100%)}}

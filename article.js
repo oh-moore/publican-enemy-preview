@@ -1,5 +1,6 @@
+import {anchorMentions,scrollToMention} from './article-links.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function mountArticle({app,posts,media,places,nav,footer,book,cta,mode,slug}){
+export async function mountArticle({app,posts,media,places,nav,footer,book,cta,mode,slug}){
  const post=posts.find(p=>p.slug===slug);
  const home=`?concept=${mode}`;
  const url=p=>`${home}&post=${encodeURIComponent(p.slug)}`;
@@ -25,6 +26,8 @@ export function mountArticle({app,posts,media,places,nav,footer,book,cta,mode,sl
    if(local){a.href=url(local)+dest.hash;a.removeAttribute('target');}else {a.href=dest.href;a.target='_blank';a.rel='noopener';}
   }catch{a.removeAttribute('href');}
  });
+ const {pubs}=await fetch('map/pubs.json').then(r=>r.json());
+ anchorMentions(doc,post,pubs);
  // The featured photograph is already presented in the article header.
  const first=doc.querySelector('figure');
  if(first?.querySelector(`.wp-image-${post.featured_media}`))first.remove();
@@ -38,5 +41,6 @@ export function mountArticle({app,posts,media,places,nav,footer,book,cta,mode,sl
  };
  const editorial=editorialTitles[post.slug];
  app.innerHTML=`${nav()}<main id="main" class="article-page"><article><div class="article-opening ${photo?'':'without-photo'}"><header class="article-heading"><a class="article-back" href="${home}">← Publican Enemy</a><h1>${escape(editorial?.title||post.displayTitle)}</h1>${editorial?`<p class="article-deck">${escape(editorial.deck)}</p>`:''}<p class="article-meta">Colm Dalton <span>·</span> <time datetime="${escape(post.date)}">${date}</time></p></header>${photo?`<figure class="article-cover"><img src="${escape(photo)}" alt="" fetchpriority="high"></figure>`:''}</div><div class="article-body">${doc.body.innerHTML}</div></article><section class="article-book" id="book"><div>${book()}</div><div><h2>Stout of this World</h2><p>Coming March 2027.</p>${cta()}</div></section><section class="article-related"><h2>Keep exploring.</h2><div>${picks.map(p=>`<a href="${url(p)}">${media[p.featured_media]?.local?`<img src="${escape(media[p.featured_media].local)}" alt="" loading="lazy">`:''}<h3>${escape(p.displayTitle)}</h3><span>Read story →</span></a>`).join('')}</div></section></main>${footer}`;
+ scrollToMention();
 
 }
